@@ -20,7 +20,7 @@ is still open.
 
 | Item | Value | Source |
 | --- | --- | --- |
-| Battery | 3S Li-ion, 12.45 V charge voltage (EVM: 12.6 V) | [EVM] p.3 Table 3, eq. 1; lowered, see below |
+| Battery | 3S Li-ion, 12.45 V charge voltage (EVM: 12.58 V, eq. 1 with R13 499k, R15 100k; the guide rounds it to 12.6 V) | [EVM] p.3 eq. 1, BOM; lowered, see below |
 | Charge current | 2 A | [EVM] p.4 eq. 3 |
 | Panel | "12 V" class, Vmp about 18 V; MPP set 17.8 V | [EVM] p.3 eq. 2 |
 | Input range | 5–28 V | [EVM] p.3 Table 3 |
@@ -87,7 +87,7 @@ For a pack with its own BMS the block is left unpopulated and a 0 Ω link
 (R217) bridges the FETs.
 
 Variant BQ7791501 ([PROT] p.3 Table 6-1): OV 4.25 V, UV 2.8 V, OCD1 35 mV,
-OCD2 60 mV, SCD 120 mV, OCC 20 mV. Its OV is too close to the EVM's 12.6 V
+OCD2 60 mV, SCD 120 mV, OCC 20 mV. Its OV is too close to the EVM's 12.58 V
 charge: with 1 % divider resistors the worst case reached 4.30 V per cell.
 The charge voltage is therefore 12.45 V on a 0.1 % divider (4.151 V per
 cell, 4.195 V worst case with VFB leakage), 55 mV under OV for balanced
