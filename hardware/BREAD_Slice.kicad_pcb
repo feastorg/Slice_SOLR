@@ -5857,12 +5857,12 @@
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C203"
-			(at -14.8 9.8 0)
+			(at -0.75 -2.35 0)
 			(layer "F.SilkS")
 			(uuid "62a935fe-3416-4307-b45b-a41320e1db4a")
 			(effects
 				(font
-					(size 1 1)
+					(size 0.8 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -6157,12 +6157,12 @@
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R205"
-			(at 0 5.98 90)
+			(at 0 1.25 0)
 			(layer "F.SilkS")
 			(uuid "4add753e-986e-4d6a-83aa-d8791fefe341")
 			(effects
 				(font
-					(size 1 1)
+					(size 0.8 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -6457,7 +6457,7 @@
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C204"
-			(at -2.23 -1.48 270)
+			(at -3 -1.48 270)
 			(layer "F.SilkS")
 			(uuid "e4c95fff-294e-4b77-bc7f-697b1fac4504")
 			(effects
@@ -7842,12 +7842,12 @@
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C202"
-			(at -19.1 9.45 0)
+			(at -1.125 -2.7 0)
 			(layer "F.SilkS")
 			(uuid "b39e9b85-fec6-4e86-937c-cea551a523fd")
 			(effects
 				(font
-					(size 1 1)
+					(size 0.8 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -9469,12 +9469,12 @@
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R203"
-			(at 12.15 19.45 0)
+			(at -2.8 0.65 0)
 			(layer "F.SilkS")
 			(uuid "b8ecb562-4c94-478c-a351-68e120d88d86")
 			(effects
 				(font
-					(size 1 1)
+					(size 0.8 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -10148,12 +10148,12 @@
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C201"
-			(at 4.97 4.23 270)
+			(at 1.39 -2.7 0)
 			(layer "F.SilkS")
 			(uuid "4dd2da64-3ac2-472d-910e-8f3528832a84")
 			(effects
 				(font
-					(size 1 1)
+					(size 0.8 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -13314,12 +13314,12 @@
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R201"
-			(at -2.23 1.715 270)
+			(at 0 -1.115 0)
 			(layer "F.SilkS")
 			(uuid "512ae246-487b-4c48-a4e7-745dbff8d0e8")
 			(effects
 				(font
-					(size 1 1)
+					(size 0.8 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -14834,7 +14834,7 @@
 		(descr "TSSOP, 24 Pin (JEDEC MO-153 variation AD, 1.00mm body thickness, https://www.jedec.org/document_search?search_api_views_fulltext=MO-153)")
 		(tags "TSSOP SO")
 		(property "Reference" "U201"
-			(at 4.6 -4.9 180)
+			(at 0 0 0)
 			(layer "F.SilkS")
 			(uuid "24cbf80f-848d-4080-a31c-bcbf1958f54e")
 			(effects
@@ -15281,12 +15281,12 @@
 		(descr "Vishay WSLP1206 Power Metal Strip resistor, 0.002 to 0.0059 Ohm, Vishay recommended solder pads a 1.78 x b 1.93 mm, l 1.55 mm (https://www.vishay.com/docs/30122/wslp.pdf)")
 		(tags "resistor shunt current sense WSLP1206")
 		(property "Reference" "R206"
-			(at -3.56 0 0)
+			(at -1.7 2.6 0)
 			(layer "F.SilkS")
 			(uuid "f604320f-f61e-439c-a9cf-bc6d384b8e22")
 			(effects
 				(font
-					(size 1 1)
+					(size 0.8 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -15419,12 +15419,12 @@
 		(descr "SMD pad as test Point, diameter 1.5mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP105"
-			(at 2 0 90)
+			(at -2.8 0 0)
 			(layer "F.SilkS")
 			(uuid "262e1356-5874-4455-8e67-3c23eaf790cd")
 			(effects
 				(font
-					(size 1 1)
+					(size 0.8 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -16120,7 +16120,7 @@
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing)")
 		(tags "capacitor")
 		(property "Reference" "C205"
-			(at -0.6 -1.3 0)
+			(at -0.5 -1.3 0)
 			(layer "F.SilkS")
 			(uuid "25e7d256-aed6-4231-a0da-d6b5ba1942e8")
 			(effects
@@ -19499,12 +19499,12 @@
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R202"
-			(at 12.15 23 0)
+			(at 0 -1.12 0)
 			(layer "F.SilkS")
 			(uuid "41d5a3d4-6044-4cae-97e7-9c6003c88f40")
 			(effects
 				(font
-					(size 1 1)
+					(size 0.8 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -21972,12 +21972,12 @@
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R204"
-			(at 12.15 15.175 0)
+			(at 0 1.125 0)
 			(layer "F.SilkS")
 			(uuid "a3dc25e8-054e-4560-8076-0bd479a0cc89")
 			(effects
 				(font
-					(size 1 1)
+					(size 0.8 0.8)
 					(thickness 0.15)
 				)
 			)
