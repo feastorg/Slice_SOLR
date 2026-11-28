@@ -19,3 +19,6 @@ fp-lib-table
 *.log
 *.bak
 *.swp
+
+# Local vendor files (datasheets, models, footprints); never committed
+_local/
