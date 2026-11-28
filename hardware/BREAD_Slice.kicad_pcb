@@ -8,7 +8,7 @@
 	)
 	(paper "A4")
 	(title_block
-		(title "BREAD Slice Field Solar Power")
+		(title "BREAD Slice / Field Solar Power / SLC_SOLR")
 		(date "2026-11")
 		(rev "G3 r1")
 	)

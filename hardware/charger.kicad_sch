@@ -5,9 +5,10 @@
 	(uuid "6720943d-1fc5-4987-961b-7545a2568af6")
 	(paper "A3")
 	(title_block
-		(title "BREAD Slice Field Solar Power - BQ24650 Charger")
+		(title "BREAD Slice / Field Solar Power / SLC_SOLR")
 		(date "2026-11")
 		(rev "G3 r1")
+		(comment 1 "BQ24650 Charger")
 	)
 	(lib_symbols
 		(symbol "KMLib_IC_Power:BQ24650RVAT_Charger_Controller"
