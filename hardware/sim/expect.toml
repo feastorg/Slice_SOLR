@@ -10,7 +10,7 @@
 # VLTF 72.5 / 73.5 / 74.5 %, VLTF_HYS 0.2 / 0.4 / 0.6 %, VHTF 46.7 / 47.5 / 48.3 %,
 # VTCO 44.3 / 45 / 45.7 %. Charge starts with VHTF < TS < VLTF and continues with
 # VTCO < TS < VLTF ([DS] p.17, 8.3.17). Not in the bench: IVFB 100 nA max ([DS] p.6) adds up
-# to 100 nA x R113 = +49.9 mV to the charge voltage; IMPPSET 1 uA max ([DS] p.7, at 7 V)
+# to 100 nA x R113 = +49.3 mV to the charge voltage; IMPPSET 1 uA max ([DS] p.7, at 7 V)
 # adds up to 1 uA x R117 = +0.50 V to the MPP set point.
 #
 # rtol is the part spread: worst-case ratio error of a 1 % divider Rtop / Rbot is

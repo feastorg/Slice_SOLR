@@ -74,8 +74,8 @@ a 7 A inductor, 10 A Schottkys, and copper sized for the charge current.
   probed. From the [EVM] layout guideline (p.9) the board keeps thermal pad
   vias to GND, Kelvin sense at SRP/SRN, decouplers at their pins and the
   input capacitors beside Q1. It does not split power and signal ground:
-  there is one GND net, an F.Cu pour over a B.Cu plane, with three GND
-  vias each at Q1's low-side source and at C1 and C2.
+  there is one GND net, an F.Cu pour over a B.Cu plane, with six GND
+  vias each at Q1's low-side source and at C1, and eight at C2.
 
 ## Cell protection: BQ7791501, fit or leave off
 
