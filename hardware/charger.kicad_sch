@@ -12954,7 +12954,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 30.48 241.3 0)
+		(at 45.72 241.3 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12964,7 +12964,7 @@
 		(dnp no)
 		(uuid "064ed551-9bc7-44d1-bbd8-53256ceaa3a5")
 		(property "Reference" "R150"
-			(at 32.51 241.3 90)
+			(at 47.75 241.3 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12974,7 +12974,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 30.48 241.3 90)
+			(at 45.72 241.3 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12984,7 +12984,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 28.7 241.3 90)
+			(at 43.94 241.3 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(hide yes)
@@ -12995,7 +12995,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 30.48 241.3 0)
+			(at 45.72 241.3 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(hide yes)
@@ -13006,7 +13006,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 30.48 241.3 0)
+			(at 45.72 241.3 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(hide yes)
@@ -13143,7 +13143,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 45.72 241.3 0)
+		(at 30.48 241.3 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13153,7 +13153,7 @@
 		(dnp no)
 		(uuid "37eebfe1-9c7a-4a3a-8bef-d14a8dbb66f9")
 		(property "Reference" "R151"
-			(at 47.75 241.3 90)
+			(at 32.51 241.3 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13163,7 +13163,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 45.72 241.3 90)
+			(at 30.48 241.3 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13173,7 +13173,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 43.94 241.3 90)
+			(at 28.7 241.3 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(hide yes)
@@ -13184,7 +13184,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 45.72 241.3 0)
+			(at 30.48 241.3 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(hide yes)
@@ -13195,7 +13195,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 45.72 241.3 0)
+			(at 30.48 241.3 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(hide yes)
