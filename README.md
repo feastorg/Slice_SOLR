@@ -84,7 +84,10 @@ J201's pin 2 is the positive terminal; the silkscreen marks + and −.
 
 - **J202**: cell taps, 3S (JST XH, 4 pin), for the protector.
 - **J203**: 103AT NTC for the protector.
-- **J103**: 103AT NTC for the charger.
+- **J103**: 103AT NTC for the charger (JST PH, 2 pin), on the top edge
+  above JP101 and marked NTC on the silk; pin 1 is the NTC, pin 2 GND. Its
+  run to the TS network is 7 mm, clear of every power terminal. The
+  thermistor cable runs inside the case to the front wire slot.
 
 **VSYS is unregulated.** It follows the panel through D101 (up to the
 28 V input, less a diode drop), or the battery through D103 when the panel
