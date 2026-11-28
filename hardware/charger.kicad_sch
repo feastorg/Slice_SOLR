@@ -4211,7 +4211,7 @@
 		)
 		(uuid "3f6a1a16-d290-4d40-bf96-961c54fb631a")
 	)
-	(text "2.1 V x (1 + R113/R115) = 2.1 x (1 + 499k/100k) = 12.58 V (3S Li-ion)"
+	(text "2.1 V x (1 + R113/R115) = 2.1 x (1 + 493k/100k) = 12.45 V, 4.15 V/cell (3S Li-ion; EVM 499k, lowered under the BQ7791501 4.25 V OV)"
 		(exclude_from_sim no)
 		(at 25.4 182.88 0)
 		(effects
@@ -9513,7 +9513,7 @@
 				)
 			)
 		)
-		(property "Value" "499k 1%"
+		(property "Value" "493k 0.1%"
 			(at 45.72 195.58 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9757,7 +9757,7 @@
 				)
 			)
 		)
-		(property "Value" "100k 1%"
+		(property "Value" "100k 0.1%"
 			(at 76.2 195.58 90)
 			(show_name no)
 			(do_not_autoplace no)

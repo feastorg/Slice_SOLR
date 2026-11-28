@@ -20,7 +20,7 @@ is still open.
 
 | Item | Value | Source |
 | --- | --- | --- |
-| Battery | 3S Li-ion, 12.6 V charge voltage | [EVM] p.3 Table 3, eq. 1 |
+| Battery | 3S Li-ion, 12.45 V charge voltage (EVM: 12.6 V) | [EVM] p.3 Table 3, eq. 1; lowered, see below |
 | Charge current | 2 A | [EVM] p.4 eq. 3 |
 | Panel | "12 V" class, Vmp about 18 V; MPP set 17.8 V | [EVM] p.3 eq. 2 |
 | Input range | 5–28 V | [EVM] p.3 Table 3 |
@@ -29,13 +29,13 @@ is still open.
 | Stop | E_STOP (J1 pin 6) LOW or open disables charging | [SI1] E-stop |
 | Format | S 70 × 100 mm, 2 layers | [SI1], fleet G3 |
 
-## Charger: the EVM, unchanged
+## Charger: the EVM, one value changed
 
 Values from the [EVM] BOM (p.10) and schematic (p.17):
 
 | Function | Parts | Value | Check |
 | --- | --- | --- | --- |
-| Charge voltage (VFB) | R13 / R15 | 499 k / 100 k | 2.1 V × (1 + 4.99) = 12.58 V ([DS] p.12 eq. 1) |
+| Charge voltage (VFB) | R13 / R15 | **493 k / 100 k, 0.1 %** (EVM 499 k / 100 k, 1 %) | 2.1 V × (1 + 4.93) = 12.45 V, 4.151 V/cell ([DS] p.12 eq. 1). With the EVM values the worst case (VFB 2.1 V +0.5 %, 1 % resistors) is 12.86 V = 4.285 V/cell, above the BQ7791501 OV of 4.25 V. With these: 12.54 V worst case, 4.179 V/cell; 12.59 V, 4.195 V/cell with the 100 nA VFB leakage ([DS] p.6), 55 mV under OV. Checked in `hardware/sim/`. |
 | MPP voltage | R17 / R19 | 499 k / 36 k | 1.2 V × (1 + 13.86) = 17.83 V ([DS] p.14 eq. 2) |
 | Charge current | R6 | 20 mΩ, WSLP1206 | 40 mV / 20 mΩ = 2.0 A ([DS] p.14 eq. 3) |
 | Inductor | L1 | 10 µH, 7 A, IHLP2525CZ | [EVM] p.10 |
