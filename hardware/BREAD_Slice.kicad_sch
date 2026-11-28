@@ -5861,12 +5861,6 @@
 					(unit 1)
 				)
 			)
-			(project "Ingredients"
-				(path "/f365b6a7-e6ac-433f-bafa-d173330fa0b6"
-					(reference "C1")
-					(unit 1)
-				)
-			)
 		)
 	)
 	(symbol
@@ -5941,12 +5935,6 @@
 			(project "BREAD_Slice"
 				(path "/66043bca-a260-4915-9fce-8a51d324c687"
 					(reference "#PWR01")
-					(unit 1)
-				)
-			)
-			(project "Ingredients"
-				(path "/f365b6a7-e6ac-433f-bafa-d173330fa0b6"
-					(reference "#PWR02")
 					(unit 1)
 				)
 			)
@@ -6107,12 +6095,6 @@
 			(project "BREAD_Slice"
 				(path "/66043bca-a260-4915-9fce-8a51d324c687"
 					(reference "C3")
-					(unit 1)
-				)
-			)
-			(project "Ingredients"
-				(path "/f365b6a7-e6ac-433f-bafa-d173330fa0b6"
-					(reference "C2")
 					(unit 1)
 				)
 			)
@@ -7087,12 +7069,6 @@
 					(unit 1)
 				)
 			)
-			(project "Ingredients"
-				(path "/f365b6a7-e6ac-433f-bafa-d173330fa0b6"
-					(reference "L1")
-					(unit 1)
-				)
-			)
 		)
 	)
 	(symbol
@@ -7249,12 +7225,6 @@
 			(project "BREAD_Slice"
 				(path "/66043bca-a260-4915-9fce-8a51d324c687"
 					(reference "C4")
-					(unit 1)
-				)
-			)
-			(project "Ingredients"
-				(path "/f365b6a7-e6ac-433f-bafa-d173330fa0b6"
-					(reference "C3")
 					(unit 1)
 				)
 			)
@@ -7492,12 +7462,6 @@
 			(project "BREAD_Slice"
 				(path "/66043bca-a260-4915-9fce-8a51d324c687"
 					(reference "C1")
-					(unit 1)
-				)
-			)
-			(project "Ingredients"
-				(path "/f365b6a7-e6ac-433f-bafa-d173330fa0b6"
-					(reference "C4")
 					(unit 1)
 				)
 			)
@@ -8682,12 +8646,6 @@
 		)
 		(instances
 			(project "BREAD_Slice"
-				(path "/66043bca-a260-4915-9fce-8a51d324c687"
-					(reference "#PWR015")
-					(unit 1)
-				)
-			)
-			(project "Ingredients"
 				(path "/66043bca-a260-4915-9fce-8a51d324c687"
 					(reference "#PWR015")
 					(unit 1)
