@@ -71,10 +71,11 @@ a 7 A inductor, 10 A Schottkys, and copper sized for the charge current.
   shorted pack when the protector is left off.
 - **Mechanics.** The EVM's terminal blocks, jumpers and 3 × 3 in, 4-layer
   board become the slice format. Test points stay only where they would be
-  probed. The [EVM] layout guideline (p.9) still holds: thermal pad vias to
-  GND, power and signal grounds joined only at the thermal pad, Kelvin sense
-  at SRP/SRN, decouplers at their pins, input capacitors at Q1A drain and
-  Q1B source.
+  probed. From the [EVM] layout guideline (p.9) the board keeps thermal pad
+  vias to GND, Kelvin sense at SRP/SRN, decouplers at their pins and the
+  input capacitors beside Q1. It does not split power and signal ground:
+  there is one GND net, an F.Cu pour over a B.Cu plane, with three GND
+  vias each at Q1's low-side source and at C1 and C2.
 
 ## Cell protection: BQ7791501, fit or leave off
 

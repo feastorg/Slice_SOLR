@@ -62,6 +62,7 @@ BREAD bus.
 | Battery | 3S Li-ion, charge to 12.45 V (4.15 V/cell), 2.0 A |
 | Temperature (103AT NTC on J103) | starts a charge from 0.5 to 40.7 °C; continues up to 44.2 °C |
 | Protection (BQ7791501) | OV 4.25 V, UV 2.8 V per cell; charge over-current 4 A; discharge 7 A / 12 A / 24 A (short) |
+| Power paths | 5 A continuous on battery, VSYS OUT and PV IN (1 oz copper); battery fused (F201, 10 A) |
 | Logic | Nano on the bus +12V through an AP63205 5 V buck; works with no sun or battery |
 | Board | S, 70 × 100 mm, 2 layers, SI1 bus |
 
