@@ -8060,7 +8060,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+		(property "Footprint" "KMLib_Passives_SMD:R_1206_Vishay_WSLP_6mR-50mR"
 			(at 297.94 101.6 90)
 			(show_name no)
 			(do_not_autoplace no)
