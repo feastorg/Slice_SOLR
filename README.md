@@ -100,6 +100,13 @@ needs a regulator in between.
 3. Drive E_STOP (bus pin 6) HIGH to charge. LOW, or an open line, disables
    charging; VSYS stays live from the battery.
 
+   The open-line stop holds only on a stack that meets SI1's E-stop rule:
+   a pull-down on the Loaf and no pull-up on pin 6 anywhere
+   ([bread-infra#20](https://github.com/feastorg/bread-infra/issues/20)).
+   Today the DCMT and RLHT firmware enables the Nano's internal pull-up on
+   that pin, so with either slice in the stack an open line reads HIGH and
+   SOLR keeps charging.
+
 The Nano reads:
 
 | Pin | Signal | Meaning |

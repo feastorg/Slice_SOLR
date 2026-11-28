@@ -61,7 +61,14 @@ a 7 A inductor, 10 A Schottkys, and copper sized for the charge current.
 - **Logic.** The AP63205 5 V buck and the Nano run from bus +12V, so I²C
   works with no panel or battery.
 - **Stop.** E_STOP LOW, or an open line, turns Q2 on and disables charging.
-  VSYS stays live from the battery through D3.
+  VSYS stays live from the battery through D3. The open-line case relies on
+  R121 (100 kΩ) and on nothing else pulling the line up, as SI1 requires.
+  The DCMT and RLHT firmware's internal pull-up on that pin breaks it for
+  any stack they are in (bread-infra issue #20).
+- **Status.** The EVM's STAT LEDs (D4/D5, R20/R21) become 10 kΩ pull-ups to
+  5 V, read by the Nano on D6/D7.
+- **Battery fuse.** F201 in series with battery + at J201, for a reversed or
+  shorted pack when the protector is left off.
 - **Mechanics.** The EVM's terminal blocks, jumpers and 3 × 3 in, 4-layer
   board become the slice format. Test points stay only where they would be
   probed. The [EVM] layout guideline (p.9) still holds: thermal pad vias to
@@ -82,9 +89,14 @@ Variant BQ7791501 ([PROT] p.3 Table 6-1): OV 4.25 V, UV 2.8 V, OCD1 35 mV,
 OCD2 60 mV, SCD 120 mV, OCC 20 mV. Its OV is too close to the EVM's 12.6 V
 charge: with 1 % divider resistors the worst case reached 4.30 V per cell.
 The charge voltage is therefore 12.45 V on a 0.1 % divider (4.151 V per
-cell, 4.195 V worst case with VFB leakage), 55 mV under OV before the
-±10 mV OV accuracy. The device's balancing narrows cell spread during
-charge.
+cell, 4.195 V worst case with VFB leakage), 55 mV under OV for balanced
+cells. That margin is per cell on average only: the BQ7791501 balances
+when cells differ by its 100 mV step ([PROT] Table 9-2, VSTART 3.8 V), so
+the highest of three cells can sit up to about 67 mV above the average,
+about 4.26 V, and OV accuracy is −28/+26 mV from 0 to 60 °C ([PROT]
+electrical characteristics, ±10 mV only at 25 °C). An unbalanced pack can
+therefore trip OV near the end of charge. That stops charging, which is
+safe; balancing then narrows the spread.
 
 Sense resistor: OCC 20 mV must not trip at the 2 A charge current; 5 mΩ puts
 OCC at 4 A, OCD1 at 7 A, OCD2 at 12 A and SCD at 24 A, nominal.
