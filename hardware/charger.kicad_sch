@@ -4202,7 +4202,7 @@
 	)
 	(text "Charge voltage"
 		(exclude_from_sim no)
-		(at 25.4 177.8 0)
+		(at 25.4 170.18 0)
 		(effects
 			(font
 				(size 1.8 1.8) (bold yes)
@@ -4211,9 +4211,9 @@
 		)
 		(uuid "3f6a1a16-d290-4d40-bf96-961c54fb631a")
 	)
-	(text "2.1 V x (1 + R113/R115) = 2.1 x (1 + 493k/100k) = 12.45 V, 4.15 V/cell (3S Li-ion; EVM 499k, lowered under the BQ7791501 4.25 V OV)"
+	(text "2.1 V x (1 + R113/R115) = 2.1 x (1 + 493k/100k)\n= 12.45 V, 4.15 V/cell (3S Li-ion; EVM 499k,\nlowered under the BQ7791501 4.25 V OV)"
 		(exclude_from_sim no)
-		(at 25.4 182.88 0)
+		(at 25.4 177.8 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -4224,7 +4224,7 @@
 	)
 	(text "TS"
 		(exclude_from_sim no)
-		(at 93.98 177.8 0)
+		(at 93.98 172.72 0)
 		(effects
 			(font
 				(size 1.8 1.8) (bold yes)
@@ -4235,7 +4235,7 @@
 	)
 	(text "JP101 1-2: external 103AT on J103 (default).\n2-3: internal 10k, always valid."
 		(exclude_from_sim no)
-		(at 93.98 182.88 0)
+		(at 93.98 177.8 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -9514,7 +9514,7 @@
 			)
 		)
 		(property "Value" "493k 0.1%"
-			(at 45.72 195.58 90)
+			(at 43.688 195.58 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9758,7 +9758,7 @@
 			)
 		)
 		(property "Value" "100k 0.1%"
-			(at 76.2 195.58 90)
+			(at 80.264 195.58 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9946,7 +9946,7 @@
 			)
 		)
 		(property "Value" "5.23k 1%"
-			(at 99.06 195.58 90)
+			(at 97.028 195.58 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10067,7 +10067,7 @@
 			)
 		)
 		(property "Value" "30.1k 1%"
-			(at 114.3 195.58 90)
+			(at 112.268 195.58 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects

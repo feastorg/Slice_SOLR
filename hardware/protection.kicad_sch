@@ -3156,7 +3156,7 @@
 	)
 	(text "Current sense"
 		(exclude_from_sim no)
-		(at 25.4 167.64 0)
+		(at 25.4 160.02 0)
 		(effects
 			(font
 				(size 1.8 1.8) (bold yes)
@@ -3165,9 +3165,9 @@
 		)
 		(uuid "fecf9796-0f84-4266-a749-f7a357597ecf")
 	)
-	(text "R206 5 mOhm: OCC 20 mV = 4 A, OCD1 7 A, OCD2 12 A, SCD 24 A (nominal)."
+	(text "R206 5 mOhm: OCC 20 mV = 4 A, OCD1 7 A,\nOCD2 12 A, SCD 24 A (nominal)."
 		(exclude_from_sim no)
-		(at 25.4 172.72 0)
+		(at 25.4 165.1 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3178,7 +3178,7 @@
 	)
 	(text "BMS-pack build"
 		(exclude_from_sim no)
-		(at 119.38 167.64 0)
+		(at 119.38 160.02 0)
 		(effects
 			(font
 				(size 1.8 1.8) (bold yes)
@@ -3189,7 +3189,7 @@
 	)
 	(text "Pack with its own BMS: omit U201, Q201 and this sheet's passives,\nfit R217 (0 Ohm 2512) to join BAT_N to GND."
 		(exclude_from_sim no)
-		(at 119.38 172.72 0)
+		(at 119.38 165.1 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3209,7 +3209,7 @@
 		)
 		(uuid "92633f80-fa17-45a3-ae5b-a7821cf0f020")
 	)
-	(text "Q201A DSG (source at R206), Q201B CHG (source at PACK- = GND)."
+	(text "Q201A DSG (source at R206),\nQ201B CHG (source at PACK- = GND)."
 		(exclude_from_sim no)
 		(at 213.36 172.72 0)
 		(effects
