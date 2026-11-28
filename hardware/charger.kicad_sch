@@ -4736,7 +4736,7 @@
 				)
 			)
 		)
-		(property "Footprint" "KMLib_IC_SMD:RVA16_2P14X2P14"
+		(property "Footprint" "Package_DFN_QFN:Texas_RVA_VQFN-16-1EP_3.5x3.5mm_P0.5mm_EP2.14x2.14mm_ThermalVias"
 			(at 152.4 139.7 0)
 			(show_name no)
 			(do_not_autoplace no)
