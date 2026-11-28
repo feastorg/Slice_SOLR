@@ -45,4 +45,7 @@ _gate_out/
 # boardwright local spec and outputs (never committed)
 hardware/boardwright.py
 hardware/boardwright_out/
-hardware/__pycache__/
+__pycache__/
+
+# SPICE check outputs (hardware/sim/check.py): netlists, decks
+build/

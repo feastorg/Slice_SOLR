@@ -1,0 +1,354 @@
+# Expected DC set points of the SOLR charger, worked by hand from the schematic.
+#
+# Sources: [DS] BQ24650 SLUSA75B; [EVM] SLUU444A; [PROT] BQ77915 SLUSCU0L;
+# [Q] Diodes 2N7002 DS11303 Rev. 33-2. Pages are the printed page numbers.
+#
+# U101 (BQ24650) at DC: VREF 3.3 V (VVREF_REG 3.267 / 3.3 / 3.333 V, [DS] p.8); VFB regulates
+# to VREG = 2.1 V, +/-0.5 % at TJ 0-85 C ([DS] p.6); MPPSET regulates the input to
+# VMPPSET = 1.2 V, +/-0.6 % ([DS] p.7); MPPSET < VMPPSET_CD 75 mV disables charge and
+# > VMPPSET_CE 175 mV enables it ([DS] p.7); TS thresholds as a share of VREF ([DS] p.8):
+# VLTF 72.5 / 73.5 / 74.5 %, VLTF_HYS 0.2 / 0.4 / 0.6 %, VHTF 46.7 / 47.5 / 48.3 %,
+# VTCO 44.3 / 45 / 45.7 %. Charge starts with VHTF < TS < VLTF and continues with
+# VTCO < TS < VLTF ([DS] p.17, 8.3.17). Not in the bench: IVFB 100 nA max ([DS] p.6) adds up
+# to 100 nA x R113 = +49.9 mV to the charge voltage; IMPPSET 1 uA max ([DS] p.7, at 7 V)
+# adds up to 1 uA x R117 = +0.50 V to the MPP set point.
+#
+# rtol is the part spread: worst-case ratio error of a 1 % divider Rtop / Rbot is
+# 2 % x Rtop / (Rtop + Rbot), plus the U101 reference accuracy where it sets the figure.
+# Temperatures use min / max: the threshold's datasheet min / max, R109 / R112 1 %, and
+# the 103AT's R25 and B at +/-1 %, all at once (the worst corner of 32).
+
+mirrors = [
+  "U101", "R110", "R113", "C115", "R115", "R154", "R155", "C151", "R106",
+  "R117", "C117", "R119", "R152", "R153", "C150",
+  "R109", "R112", "R111", "JP101", "R114",
+  "R118", "R120", "R121", "Q102", "Q103",
+  "R418=R118", "R420=R120", "R421=R121", "Q402=Q102", "Q403=Q103", "R417=R117", "R419=R119",
+  "R518=R118", "R520=R120", "R521=R121", "Q502=Q102", "Q503=Q103", "R517=R117", "R519=R119",
+  "R618=R118", "R620=R120", "R621=R121", "Q602=Q102", "Q603=Q103", "R617=R117", "R619=R119",
+  "R206", "U201",
+]
+
+# ---------------------------------------------------------------- tab 0: V2 = VBAT 8 .. 14 V
+
+# Charge voltage, [DS] eq. 1 (pp.12-13): VBAT = 2.1 x (R110 + R113 + R115) / R115
+# = 2.1 x (0 + 493k + 100k) / 100k = 12.453 V (4.151 V per cell).
+# rtol: 0.5 % (VREG) + 0.2 % x 493 / 593 = 0.17 % (R113 / R115, 0.1 %) -> 0.7 %: 12.37 .. 12.54 V,
+# and IVFB can add +0.049 V on top (12.59 V, 4.195 V per cell, under the BQ7791501's
+# 4.25 V OV, [PROT] device comparison table, +/-10 mV). The EVM's 499k / 100k at 1 % reached 12.90 V, 4.30 V per cell.
+[[measure]]
+name = "vbat_at_vfb_2v1"
+analysis = "dc"
+tab = 0
+meas = "when v(/vfb)=2.1"
+expect = 12.453
+rtol = 0.007
+
+# Nano A1: VBAT x R155 / (R154 + R155) = 12.6 x 150k / 1.15M = 1.6435 V (1.74 % ratio spread)
+[[measure]]
+name = "vbat_sense_12v6"
+analysis = "dc"
+tab = 0
+meas = "find v(/vbat_sense) at=12.6"
+expect = 1.6435
+rtol = 0.018
+max = 5.0
+
+# 9 V x 150k / 1.15M = 1.1739 V
+[[measure]]
+name = "vbat_sense_9v"
+analysis = "dc"
+tab = 0
+meas = "find v(/vbat_sense) at=9"
+expect = 1.1739
+rtol = 0.018
+max = 5.0
+
+# ---------------------------------------------------------------- tab 1: V1 = PV_IN 4 .. 30 V
+# (V3 = E_STOP held at 5 V, so Q102 is off and MPPSET is the bare divider)
+
+# MPP set point, [DS] eq. 2 (p.14): PV_IN = 1.2 x (R117 + R119) / R119 = 1.2 x 535k / 36k
+# = 17.833 V. rtol: 0.6 % (VMPPSET) + 2 % x 499 / 535 = 1.87 % -> 2.5 %: 17.40 .. 18.28 V;
+# IMPPSET can add up to +0.50 V.
+[[measure]]
+name = "pv_at_mppset_1v2"
+analysis = "dc"
+tab = 1
+meas = "when v(/mppset)=1.2"
+expect = 17.833
+rtol = 0.025
+
+# Nano A0 at the top of the input range ([EVM] Table 3: 28 V): 28 x 150k / 1.15M = 3.6522 V
+# (worst case +1.74 % = 3.716 V, under the 5 V ADC). A0 reaches 5 V at PV_IN = 38.3 V.
+[[measure]]
+name = "vin_sense_28v"
+analysis = "dc"
+tab = 1
+meas = "find v(/vin_sense) at=28"
+expect = 3.6522
+rtol = 0.018
+max = 5.0
+
+# Bottom of the input range: 5 x 150k / 1.15M = 0.6522 V
+[[measure]]
+name = "vin_sense_5v"
+analysis = "dc"
+tab = 1
+meas = "find v(/vin_sense) at=5"
+expect = 0.6522
+rtol = 0.018
+max = 5.0
+
+# ---------------------------------------------------------------- tab 2: TEMP -20 .. 60 C
+# TS = VREF x Rp / (R109 + Rp), Rp = R112 || R_NTC (R111 carries only the TS pin's current,
+# none here). At a threshold k = TS / VREF: Rp = k x R109 / (1 - k),
+# R_NTC = 1 / (1 / Rp - 1 / R112), T = 1 / (1 / 298.15 + ln(R_NTC / 10k) / 3435) - 273.15.
+
+# 25 C: R_NTC = 10k, Rp = 7506 ohm, TS = 3.3 x 7506 / 12736 = 1.9449 V
+# (R109 / R112 / NTC 1 % and VREF 1 %: 1.910 .. 1.980 V)
+[[measure]]
+name = "ts_at_25c"
+analysis = "dc"
+tab = 2
+meas = "find v(/ts) at=25"
+expect = 1.9449
+rtol = 0.019
+
+# Cold limit LTF: k = 0.735 (2.4255 V): Rp = 14.506k, R_NTC = 28.00k, T = 0.54 C.
+# Spread -2.81 .. +3.66 C. Below it charge is suspended.
+[[measure]]
+name = "t_ltf"
+analysis = "dc"
+tab = 2
+meas = "when v(/ts)=2.4255"
+min = -2.81
+max = 3.66
+
+# Cold re-arm, LTF - LTF_HYS: k = 0.731 (2.4123 V): R_NTC = 26.93k, T = 1.40 C.
+# Spread (k 71.9 .. 74.3 %) -2.35 .. +4.84 C.
+[[measure]]
+name = "t_ltf_rearm"
+analysis = "dc"
+tab = 2
+meas = "when v(/ts)=2.4123"
+min = -2.35
+max = 4.84
+
+# Hot limit to start a charge, HTF: k = 0.475 (1.5675 V): Rp = 4.732k, R_NTC = 5.615k,
+# T = 40.73 C. Spread 38.81 .. 42.69 C.
+[[measure]]
+name = "t_htf"
+analysis = "dc"
+tab = 2
+meas = "when v(/ts)=1.5675"
+min = 38.81
+max = 42.69
+
+# Cut-off during a charge, TCO: k = 0.45 (1.485 V): Rp = 4.279k, R_NTC = 4.988k,
+# T = 44.16 C. Spread 42.33 .. 46.03 C.
+[[measure]]
+name = "t_tco"
+analysis = "dc"
+tab = 2
+meas = "when v(/ts)=1.485"
+min = 42.33
+max = 46.03
+
+# ---------------------------------------------------------------- tab 3: V3 = E_STOP 0 .. 5 V
+# PV_IN = 20 V (V1). Chain: E_STOP -> R120 1k -> Q103 gate, R121 100k to GND; Q103 pulls
+# ~CE (R118 100k to VREF) low; ~CE drives Q102, which shorts MPPSET to GND.
+# E_STOP HIGH: VGS(Q103) = V x 100k / 101k (3.267 V at 3.3 V, 4.950 V at 5 V), Q103 on,
+#   ~CE = 3.3 x Ron / (100k + Ron), Ron = 1 / (KP (VGS - VTO)) (KP 0.05131, VTO 2.401 / 0.901):
+#   0.74 / 0.25 mV (VTMAX, 3.3 / 5 V), 0.27 / 0.16 mV (VTMIN). Q102 off, so
+#   MPPSET = 20 x 36k / 535k = 1.3458 V (rtol 1.87 %), above VMPPSET_CE 175 mV: charging.
+# E_STOP LOW or open: VGS(Q103) = 0, ~CE = VREF = 3.3 V, Q102 on with VGS 3.3 V:
+#   Ron = 21.69 ohm (VTMAX) / 8.13 ohm (VTMIN), MPPSET = 20 x Ron / 499k = 0.87 / 0.33 mV,
+#   under VMPPSET_CD 75 mV: charge disabled.
+# ~CE limits: HIGH case must sit far below Q102's VGS(th) min 1.0 V ([Q] p.2): max 0.1 V.
+
+[[measure]]
+name = "ce_low_vtmax"
+analysis = "dc"
+tab = 3
+meas = "find v(/ce_n) at=0"
+expect = 3.3
+rtol = 0.01
+
+[[measure]]
+name = "mppset_low_vtmax"
+analysis = "dc"
+tab = 3
+meas = "find v(/mppset) at=0"
+max = 0.075
+
+[[measure]]
+name = "ce_high3v3_vtmax"
+analysis = "dc"
+tab = 3
+meas = "find v(/ce_n) at=3.3"
+max = 0.1
+
+[[measure]]
+name = "mppset_high3v3_vtmax"
+analysis = "dc"
+tab = 3
+meas = "find v(/mppset) at=3.3"
+expect = 1.3458
+rtol = 0.019
+min = 0.175
+
+[[measure]]
+name = "ce_high5_vtmax"
+analysis = "dc"
+tab = 3
+meas = "find v(/ce_n) at=5"
+max = 0.1
+
+[[measure]]
+name = "mppset_high5_vtmax"
+analysis = "dc"
+tab = 3
+meas = "find v(/mppset) at=5"
+expect = 1.3458
+rtol = 0.019
+min = 0.175
+
+[[measure]]
+name = "ce_low_vtmin"
+analysis = "dc"
+tab = 3
+meas = "find v(/ce_n_4) at=0"
+expect = 3.3
+rtol = 0.01
+
+[[measure]]
+name = "mppset_low_vtmin"
+analysis = "dc"
+tab = 3
+meas = "find v(/mppset_4) at=0"
+max = 0.075
+
+[[measure]]
+name = "ce_high3v3_vtmin"
+analysis = "dc"
+tab = 3
+meas = "find v(/ce_n_4) at=3.3"
+max = 0.1
+
+[[measure]]
+name = "mppset_high3v3_vtmin"
+analysis = "dc"
+tab = 3
+meas = "find v(/mppset_4) at=3.3"
+expect = 1.3458
+rtol = 0.019
+min = 0.175
+
+[[measure]]
+name = "ce_high5_vtmin"
+analysis = "dc"
+tab = 3
+meas = "find v(/ce_n_4) at=5"
+max = 0.1
+
+[[measure]]
+name = "mppset_high5_vtmin"
+analysis = "dc"
+tab = 3
+meas = "find v(/mppset_4) at=5"
+expect = 1.3458
+rtol = 0.019
+min = 0.175
+
+# E_STOP open (copies 5xx / 6xx: nothing drives E_STOP; R121 holds the gate at 0 V)
+[[measure]]
+name = "ce_open_vtmax"
+analysis = "dc"
+tab = 3
+meas = "find v(/ce_n_5) at=0"
+expect = 3.3
+rtol = 0.01
+
+[[measure]]
+name = "mppset_open_vtmax"
+analysis = "dc"
+tab = 3
+meas = "find v(/mppset_5) at=0"
+max = 0.075
+
+[[measure]]
+name = "ce_open_vtmin"
+analysis = "dc"
+tab = 3
+meas = "find v(/ce_n_6) at=0"
+expect = 3.3
+rtol = 0.01
+
+[[measure]]
+name = "mppset_open_vtmin"
+analysis = "dc"
+tab = 3
+meas = "find v(/mppset_6) at=0"
+max = 0.075
+
+# Informational: the E_STOP level where MPPSET rises through VMPPSET_CE 175 mV, i.e. the
+# lowest E_STOP HIGH that enables charging. By hand (both FETs in saturation): Q102 sinks
+# (20 - 0.175) / 499k - 0.175 / 36k = 34.9 uA, so ~CE = VTO + sqrt(2 x 34.9u / KP);
+# Q103 sinks (3.3 - ~CE) / 100k, so VGS(Q103) = VTO + sqrt(2 I / KP), E_STOP = 1.01 VGS:
+# 2.444 V (VTMAX), 0.941 V (VTMIN). Level-1 MOSFETs have no subthreshold current, so the
+# real crossing sits a little lower; printed, not checked.
+[[measure]]
+name = "estop_enable_vtmax"
+analysis = "dc"
+tab = 3
+meas = "when v(/mppset)=0.175"
+
+[[measure]]
+name = "estop_enable_vtmin"
+analysis = "dc"
+tab = 3
+meas = "when v(/mppset_4)=0.175"
+
+# ---------------------------------------------------------------- sense thresholds (arithmetic)
+# current = sense / R(ref), with R(ref) read from the real schematic (and mirrored above).
+
+# BQ24650 fast charge: VIREG_CHG 40 mV ([DS] p.6, eq. 3 p.14) / R106 20 mohm = 2.0 A;
+# rtol 3 % (charge current accuracy, [DS] p.6) + 1 % (R106) = 4 %.
+[[threshold]]
+name = "i_charge"
+ref = "R106"
+sense = 0.040
+expect = 2.0
+rtol = 0.04
+
+# BQ7791501 ([PROT] Table 6-1, p.3): OCC 20 mV, OCD1 35 mV, OCD2 60 mV, SCD 120 mV over R206
+# 5 mohm = 4 / 7 / 12 / 24 A. rtol: VCCAH +/-20 % (OCC, OCD2, SCD, and OCD1 > 20 mV,
+# [PROT] 7.5 p.8) + 1 % (R206) = 21 %. OCC at its low corner, 20 mV x 0.8 / 5.05 mohm =
+# 3.17 A, still clears the 2.06 A maximum charge current.
+[[threshold]]
+name = "i_occ"
+ref = "R206"
+sense = 0.020
+expect = 4.0
+rtol = 0.21
+
+[[threshold]]
+name = "i_ocd1"
+ref = "R206"
+sense = 0.035
+expect = 7.0
+rtol = 0.21
+
+[[threshold]]
+name = "i_ocd2"
+ref = "R206"
+sense = 0.060
+expect = 12.0
+rtol = 0.21
+
+[[threshold]]
+name = "i_scd"
+ref = "R206"
+sense = 0.120
+expect = 24.0
+rtol = 0.21

@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "filename": "solr_dc.kicad_pro",
+    "version": 3
+  },
+  "schematic": {
+    "ngspice": {
+      "model_mode": 4
+    }
+  },
+  "sheets": [
+    [
+      "5a1b0c3e-0d1c-4b6e-9f00-50150dc00001",
+      "Root"
+    ]
+  ]
+}
