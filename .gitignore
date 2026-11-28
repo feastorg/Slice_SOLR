@@ -41,3 +41,8 @@ _local/
 
 # Local gate outputs (ERC/DRC reports, netlists, plots)
 _gate_out/
+
+# boardwright local spec and outputs (never committed)
+hardware/boardwright.py
+hardware/boardwright_out/
+hardware/__pycache__/
