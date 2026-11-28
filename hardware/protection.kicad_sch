@@ -3081,7 +3081,7 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 22.86 48.26 270)
+		(at 22.86 45.72 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3091,7 +3091,7 @@
 		(dnp no)
 		(uuid "7f4bc093-37c6-44a7-96bc-86d606b7f0e0")
 		(property "Reference" "#FLG202"
-			(at 20.96 48.26 0)
+			(at 20.96 45.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3102,7 +3102,7 @@
 			)
 		)
 		(property "Value" "BAT_N"
-			(at 20.07 48.26 90)
+			(at 20.07 45.72 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(hide yes)
@@ -3114,7 +3114,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 22.86 48.26 0)
+			(at 22.86 45.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3125,7 +3125,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 22.86 48.26 0)
+			(at 22.86 45.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3136,7 +3136,7 @@
 			)
 		)
 		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 22.86 48.26 0)
+			(at 22.86 45.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3644,7 +3644,7 @@
 	)
 	(hierarchical_label "VBAT"
 		(shape bidirectional)
-		(at 22.86 45.72 180)
+		(at 22.86 48.26 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3665,7 +3665,7 @@
 		(uuid "a24def3b-69a7-4afc-9565-ee3ae4dd427e")
 	)
 	(label "BAT_N"
-		(at 22.86 48.26 180)
+		(at 22.86 45.72 180)
 		(effects
 			(font
 				(size 1.27 1.27)
