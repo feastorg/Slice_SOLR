@@ -3134,7 +3134,7 @@
 	)
 	(text "Configuration"
 		(exclude_from_sim no)
-		(at 233.68 121.92 0)
+		(at 233.68 119.6 0)
 		(effects
 			(font
 				(size 1.8 1.8) (bold yes)
@@ -3556,7 +3556,7 @@
 			)
 		)
 		(property "Value" "SI7288DP-T1-GE3"
-			(at 271.78 186.69 0)
+			(at 271.78 189.287 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3641,7 +3641,7 @@
 			)
 		)
 		(property "Value" "SI7288DP-T1-GE3"
-			(at 309.88 186.69 0)
+			(at 309.88 187.382 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3716,7 +3716,7 @@
 		(dnp no)
 		(uuid "22b860de-ff5e-428f-8576-13b871e246ea")
 		(property "Reference" "J201"
-			(at 30.48 43.18 0)
+			(at 34.71 43.18 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3837,7 +3837,7 @@
 		(dnp no)
 		(uuid "4f3fd236-5d56-4b82-a60d-32b9d8729fc9")
 		(property "Reference" "J202"
-			(at 55.88 40.64 0)
+			(at 60.11 40.64 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4006,7 +4006,7 @@
 		(dnp no)
 		(uuid "9a177ed7-5d02-4260-a66b-021275200ff7")
 		(property "Reference" "J203"
-			(at 81.28 43.18 0)
+			(at 85.51 43.18 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5481,7 +5481,7 @@
 			)
 		)
 		(property "Value" "0.005 1% 1W"
-			(at 30.48 185.42 90)
+			(at 27.494 185.42 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5967,7 +5967,7 @@
 			)
 		)
 		(property "Value" "4.53k"
-			(at 218.44 185.42 90)
+			(at 216.208 185.42 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6442,7 +6442,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 350.52 195.58 0)
+			(at 347.923 195.58 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6519,7 +6519,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 309.88 194.31 0)
+			(at 307.283 194.31 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6595,7 +6595,7 @@
 			)
 		)
 		(property "Value" "453k"
-			(at 365.76 185.42 90)
+			(at 363.528 185.42 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6707,7 +6707,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 365.76 195.58 0)
+			(at 363.163 195.58 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6783,7 +6783,7 @@
 			)
 		)
 		(property "Value" "100k 1%"
-			(at 238.76 149.86 90)
+			(at 236.528 149.86 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6904,7 +6904,7 @@
 			)
 		)
 		(property "Value" "10k 1%"
-			(at 254.0 149.86 90)
+			(at 251.768 149.86 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7025,7 +7025,7 @@
 			)
 		)
 		(property "Value" "DNP 10k"
-			(at 269.24 149.86 90)
+			(at 267.008 149.86 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7268,7 +7268,7 @@
 			)
 		)
 		(property "Value" "DNP 0"
-			(at 124.46 185.42 90)
+			(at 122.228 185.42 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7380,7 +7380,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 124.46 195.58 0)
+			(at 121.863 195.58 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7446,7 +7446,7 @@
 		(dnp no)
 		(uuid "3e92cd72-bb5f-484a-8574-c80394035aa9")
 		(property "Reference" "F201"
-			(at 257.302 35.56 90)
+			(at 257.7 35.56 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7456,7 +7456,7 @@
 			)
 		)
 		(property "Value" "10A fast 32V"
-			(at 253.365 35.56 90)
+			(at 251.7 35.56 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
