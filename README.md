@@ -82,8 +82,14 @@ Screw terminals (5.08 mm) on the right edge, top to bottom:
 
 J201's pin 2 is the positive terminal; the silkscreen marks + and −.
 
+Below the terminals on the same front edge, top to bottom:
+
 - **J202**: cell taps, 3S (JST XH, 4 pin), for the protector.
-- **J203**: 103AT NTC for the protector.
+- **J203**: 103AT NTC for the protector (JST PH, 2 pin), marked NTC on the
+  silk; pin 1 (lower) is the NTC, pin 2 BAT−.
+
+On the top edge:
+
 - **J103**: 103AT NTC for the charger (JST PH, 2 pin), on the top edge
   above JP101 and marked NTC on the silk; pin 1 is the NTC, pin 2 GND. Its
   run to the TS network is 7 mm, clear of every power terminal. The
