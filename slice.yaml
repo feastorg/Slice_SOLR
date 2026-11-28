@@ -2,7 +2,7 @@
 schema_version: '2.0'
 id: slice-solr
 name: Field Solar Power
-summary: 'Solar-powered field power slice: BQ24650 MPPT battery charger with AP63205 5 V buck.'
+summary: 'Field solar power slice: BQ24650 MPPT charger for a 3S Li-ion pack with optional BQ77915 protection; logic runs from the bus.'
 category: power
 status: development
 hardware:

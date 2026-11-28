@@ -48,25 +48,89 @@
 
 
 ## Introduction
-[Provide a brief introduction to the project, including the motivation and goals. Explain the significance and context of the research.]
+Slice SOLR charges a 3S Li-ion battery from a solar panel in the field. The
+charger is TI's BQ24650EVM-639 reference design (BQ24650 synchronous MPPT
+buck) on a BREAD S slice, with an optional BQ7791501 protector for bare cells.
+The Nano reports charge status and the panel and battery voltages over the
+BREAD bus.
 
 ## Project Overview
-[Describe the project in more detail. This section can be split into subsections if necessary.]
 
-## Installation
-[Provide instructions for installing any necessary software or hardware components.]
+| Item | Value |
+| --- | --- |
+| Panel | 12 V class, 5–28 V input; MPP regulation at 17.8 V |
+| Battery | 3S Li-ion, charge to 12.45 V (4.15 V/cell), 2.0 A |
+| Temperature (103AT NTC on J103) | starts a charge from 0.5 to 40.7 °C; continues up to 44.2 °C |
+| Protection (BQ7791501) | OV 4.25 V, UV 2.8 V per cell; charge over-current 4 A; discharge 7 A / 12 A / 24 A (short) |
+| Logic | Nano on the bus +12V through an AP63205 5 V buck; works with no sun or battery |
+| Board | S, 70 × 100 mm, 2 layers, SI1 bus |
+
+The charge voltage is 12.45 V rather than the EVM's 12.6 V so the charger's
+worst case stays under the protector's 4.25 V over-voltage trip
+([design study](documentation/design-study.md)).
+
+### Connections
+
+Screw terminals (5.08 mm) on the right edge, top to bottom:
+
+| Ref | Label | Pin 1 | Pin 2 |
+| --- | --- | --- | --- |
+| J101 | PV IN | PV + | PV − (GND) |
+| J102 | VSYS OUT | VSYS | GND |
+| J201 | BATTERY | BAT − | **BAT +** |
+
+J201's pin 2 is the positive terminal; the silkscreen marks + and −.
+
+- **J202**: cell taps, 3S (JST XH, 4 pin), for the protector.
+- **J203**: 103AT NTC for the protector.
+- **J103**: 103AT NTC for the charger.
+
+**VSYS is unregulated.** It follows the panel through D101 (up to the
+28 V input, less a diode drop), or the battery through D103 when the panel
+is down. It never connects to the bus (J1). A load fed from VSYS, or a Loaf
+fed by cable, must accept that range: a 12 V Loaf's 10.0–15.0 V input window
+needs a regulator in between.
 
 ## Usage
-[Explain how to use the project. Include examples and screenshots if applicable.]
 
 ### Basic Usage
-[Provide basic usage instructions.]
+1. Connect the battery to J201 (+ on pin 2), its cell taps to J202 and its
+   NTCs to J103 and J203.
+2. Connect the panel to J101.
+3. Drive E_STOP (bus pin 6) HIGH to charge. LOW, or an open line, disables
+   charging; VSYS stays live from the battery.
+
+The Nano reads:
+
+| Pin | Signal | Meaning |
+| --- | --- | --- |
+| D6 | STAT1 | LOW while charging |
+| D7 | STAT2 | LOW when charge is complete |
+| A0 | VIN_SENSE | panel volts × 0.1304 (28 V reads 3.65 V) |
+| A1 | VBAT_SENSE | battery volts × 0.1304 (12.45 V reads 1.62 V) |
+
+STAT1 and STAT2 are both HIGH when charging is suspended (temperature,
+over-voltage, sleep) or no battery is present.
 
 ### Advanced Usage
-[Provide advanced usage instructions, including any optional features or configurations.]
+- **Pack with its own BMS:** leave the protection block (U201, Q201 and
+  their parts) unpopulated and fit R217 (0 Ω) to bridge it. J202 and J203
+  are then unused.
+- **JP101** (TS): 1-2 uses the NTC on J103 (default); 2-3 puts R114
+  (10 kΩ) in its place, which reads as 25 °C and so turns off the charger's
+  temperature limits.
+- **JP102** (TERM_EN): 1-2 enables charge termination (default); 2-3
+  disables it.
+- **JP1–JP4**: bus links for I2C clock, I2C data, INT and SYNC, closed by
+  default.
 
 ## Documentation
-[Link to the detailed documentation if available. Provide instructions on how to access and navigate the documentation.]
+- [Design study](documentation/design-study.md): requirements, the EVM
+  values and every change from them, with datasheet citations.
+- SPICE check of the DC set points: `python3 hardware/sim/check.py` from the
+  repo root, with `kicad-cli` and `ngspice` on PATH. It covers the divider set
+  points, the temperature window, the sense scaling, the trip currents and the
+  E_STOP chain; it does not cover switching, loop stability or timers.
 
 ## Contributing
 [Explain how others can contribute to the project. Include guidelines for submitting issues, pull requests, and any coding standards.]

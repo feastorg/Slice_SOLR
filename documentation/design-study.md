@@ -75,14 +75,16 @@ Bare cells need protection the charger does not give. A BQ77915 block
 follows [PROT] §10.2 (pp.39–42), wired for three cells: CCFG to the 3-cell
 level ([PROT] p.11) and the unused VCx pins shorted to the highest unused VCx
 pin ([PROT] §11, p.44). It drives two low-side N-FETs on the battery negative.
-For a pack with its own BMS the block is left unpopulated and 0 Ω links
-bridge the FETs.
+For a pack with its own BMS the block is left unpopulated and a 0 Ω link
+(R217) bridges the FETs.
 
 Variant BQ7791501 ([PROT] p.3 Table 6-1): OV 4.25 V, UV 2.8 V, OCD1 35 mV,
-OCD2 60 mV, SCD 120 mV, OCC 20 mV. It is the only listed variant whose OV
-clears a 4.2 V/cell charge: 4.25 V − 10 mV accuracy against 4.2 V + 0.5 %
-leaves about 19 mV per cell, and the device's balancing narrows cell spread
-during charge.
+OCD2 60 mV, SCD 120 mV, OCC 20 mV. Its OV is too close to the EVM's 12.6 V
+charge: with 1 % divider resistors the worst case reached 4.30 V per cell.
+The charge voltage is therefore 12.45 V on a 0.1 % divider (4.151 V per
+cell, 4.195 V worst case with VFB leakage), 55 mV under OV before the
+±10 mV OV accuracy. The device's balancing narrows cell spread during
+charge.
 
 Sense resistor: OCC 20 mV must not trip at the 2 A charge current; 5 mΩ puts
 OCC at 4 A, OCD1 at 7 A, OCD2 at 12 A and SCD at 24 A, nominal.
@@ -94,12 +96,5 @@ OCC at 4 A, OCD1 at 7 A, OCD2 at 12 A and SCD at 24 A, nominal.
   the protector is left off.
 - Battery connector and cell-tap connector parts; the VSYS terminal part and
   its current rating.
-- Footprints for IHLP2525 and WSLP1206 (not in KiCad-Master-Lib); check
-  KiCad's stock libraries first.
 - Stock and lifecycle of every part, cited at the distributor before the
   schematic is final.
-- Placement fit on S 70 × 100 with EVM-style copper.
-- SPICE bench in `hardware/sim/` for the VFB and MPPSET dividers and the
-  sense thresholds.
-- PR #1's commits to carry: the schema 2.0 `slice.yaml` and the fleet CI and
-  KiCad 10 work. This branch supersedes #1.
