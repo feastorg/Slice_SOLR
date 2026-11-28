@@ -3567,13 +3567,14 @@
 		(dnp no)
 		(uuid "0c2cc52b-a3ae-44fc-be17-73dfdad75696")
 		(property "Reference" "Q201"
-			(at 271.78 179.07 0)
+			(at 275.59 182.88 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Value" "SI7288DP-T1-GE3"
@@ -3652,13 +3653,14 @@
 		(dnp no)
 		(uuid "51b66926-de9c-457d-8e1f-421109adc880")
 		(property "Reference" "Q201"
-			(at 309.88 179.07 0)
+			(at 313.69 182.88 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Value" "SI7288DP-T1-GE3"

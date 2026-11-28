@@ -4922,13 +4922,14 @@
 		(dnp no)
 		(uuid "adeff903-fc6d-4b16-af21-549000b66a0c")
 		(property "Reference" "Q101"
-			(at 228.6 85.09 0)
+			(at 232.41 88.9 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Value" "SI7288DP-T1-GE3"
@@ -5007,13 +5008,14 @@
 		(dnp no)
 		(uuid "62be7b4b-d449-450f-83d6-f3b23e96c9a7")
 		(property "Reference" "Q101"
-			(at 228.6 113.03 0)
+			(at 232.41 116.84 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Value" "SI7288DP-T1-GE3"
@@ -5368,13 +5370,14 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 203.2 135.289 0)
+			(at 210.82 139.7 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 		(property "Footprint" ""
@@ -5445,13 +5448,14 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 203.2 162.744 0)
+			(at 210.82 154.94 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 		(property "Footprint" ""

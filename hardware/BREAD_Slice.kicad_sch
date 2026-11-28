@@ -4658,7 +4658,7 @@
 	)
 	(wire
 		(pts
-			(xy 53.34 156.21) (xy 63.5 156.21)
+			(xy 53.34 156.21) (xy 55.88 156.21)
 		)
 		(stroke
 			(width 0.2032)
@@ -4713,7 +4713,7 @@
 	)
 	(wire
 		(pts
-			(xy 63.5 153.67) (xy 53.34 153.67)
+			(xy 55.88 153.67) (xy 53.34 153.67)
 		)
 		(stroke
 			(width 0.2032)
@@ -4889,12 +4889,12 @@
 		(uuid "9cb12cc8-7f1a-4a01-9256-c119f11a8a02")
 	)
 	(label "I2C_DAT{slash}A4"
-		(at 63.5 153.67 180)
+		(at 55.88 153.67 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify left bottom)
 		)
 		(uuid "babeabf2-f3b0-4ed5-8d9e-0215947e6cf3")
 	)
@@ -4909,12 +4909,12 @@
 		(uuid "dc3b3a9a-ca42-4342-9aed-073173dfd455")
 	)
 	(label "I2C_CLK{slash}A5"
-		(at 63.5 156.21 180)
+		(at 55.88 156.21 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify left bottom)
 		)
 		(uuid "df68c26a-03b5-4466-aecf-ba34b7dce6b7")
 	)
