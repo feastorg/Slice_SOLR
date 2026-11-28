@@ -1,51 +1,4 @@
-<div align="center">
-  <!-- Title: -->
-  <a href="https://github.com/uwo-fast">
-    <img src="https://github.com/uwo-fast/.github/blob/main/branding/FAST%20Logo%20Orange%20on%20White%20Transparent.png" height="100">
-  </a>
-  <h2><a href="https://github.com/uwo-fast/Slice_SOLR"> Slice SOLR </a></h2>
-  <!-- Labels: -->
-  <!-- First row: -->
-  <a href="https://github.com/uwo-fast/.github/blob/main/collaborating.md">
-    <img src="https://img.shields.io/badge/Collaborators-Welcome-lightgreen" alt="Collaborators">
-  </a>
-  <a href="https://github.com/uwo-fast/.github/blob/main/contributing.md">
-    <img src="https://img.shields.io/badge/Contributions-Welcome-lightgreen" alt="Contributions">
-  </a>
-  <a href="https://www.appropedia.org/Category:FAST_literature_reviews">
-    <img src="https://img.shields.io/badge/Appropedia-Lit_Review-white" alt="Appropedia">
-  </a>
-  <a href="https://certification.oshwa.org/">
-    <img src="https://img.shields.io/badge/OSHWA-Incomplete-cc3300?style=flat-square" height="20" alt="OSHWA">
-    <!-- img src="https://img.shields.io/badge/OSHWA-Certified-darkgreen?style=flat-square" height="20" alt="OSHWA" -->       <!-- img src="https://img.shields.io/badge/OSHWA-Pending-darkorange?style=flat-square" height="20" alt="OSHWA" -->
-  </a>
-  <a href="https://osf.io/">
-    <img src="https://img.shields.io/badge/OSF-Project-lightblue" alt="OSF">
-  </a>
-  <a href="https://doi.org">
-    <img src="https://img.shields.io/badge/Paper-Unsubmitted-ff0066" alt="Paper">
-  </a>
-  <!-- Second row: -->
-  <br>
-  <a href="https://github.com/uwo-fast/Slice_SOLR/blob/main/LICENSE">
-    <img src="https://img.shields.io/github/license/uwo-fast/Slice_SOLR" alt="License">
-  </a>
-  <a href="https://github.com/uwo-fast/Slice_SOLR">
-    <img src="https://img.shields.io/github/repo-size/uwo-fast/Slice_SOLR" alt="Repo Size">
-  </a>
-  <a href="https://github.com/uwo-fast/Slice_SOLR/issues">
-    <img src="https://img.shields.io/github/issues/uwo-fast/Slice_SOLR" alt="Issues">
-  </a>
-  <a href="https://github.com/uwo-fast/Slice_SOLR/network/members">
-    <img src="https://img.shields.io/github/forks/uwo-fast/Slice_SOLR?style=social" alt="Forks">
-  </a>
-  <a href="https://github.com/uwo-fast/Slice_SOLR/stargazers">
-    <img src="https://img.shields.io/github/stars/uwo-fast/Slice_SOLR?style=social" alt="Stars">
-  </a>
-  <!-- Short description: -->
-  <h3>Field Solar Power Slice for BREAD.</h3>
-</div>
-
+# Field Solar Power Slice (SOLR)
 
 ## Introduction
 Slice SOLR charges a 3S Li-ion battery from a solar panel in the field. The
@@ -66,7 +19,7 @@ BREAD bus.
 | Logic | Nano on the bus +12V through an AP63205 5 V buck; works with no sun or battery |
 | Board | S, 70 × 100 mm, 2 layers, SI1 bus |
 
-The charge voltage is 12.45 V rather than the EVM's 12.6 V so the charger's
+The charge voltage is 12.45 V rather than the EVM's 12.58 V so the charger's
 worst case stays under the protector's 4.25 V over-voltage trip
 ([design study](documentation/design-study.md)).
 
@@ -149,26 +102,11 @@ over-voltage, sleep) or no battery is present.
   points, the temperature window, the sense scaling, the trip currents and the
   E_STOP chain; it does not cover switching, loop stability or timers.
 
-## Contributing
-[Explain how others can contribute to the project. Include guidelines for submitting issues, pull requests, and any coding standards.]
-
-### Code of Conduct
-[Link to the project's code of conduct if available.]
-
-## License
-[State the license under which the project is distributed. Include a link to the full license text.]
-
-## Acknowledgements
-[Acknowledge any contributors, collaborators, funding sources, or organizations that supported the project.]
-
-## Contact
-[Provide contact information for the project maintainer(s) or lead researcher(s). Include an email address or a link to a contact form.]
-
 ---
 
 <div align="center">
   <p>
-    <img src="https://img.shields.io/badge/Developed_by-UWO--FAST-orange" alt="Developed by UWO-FAST">
+    <img src="https://img.shields.io/badge/Developed_by-UWO--FAST--et--al-orange" alt="Developed by UWO-FAST et al.">
     <img src="https://img.shields.io/badge/Powered_by-Open_Source-blue" alt="Powered by Open Source">
   </p>
 </div>
