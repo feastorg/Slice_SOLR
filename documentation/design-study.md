@@ -1,0 +1,105 @@
+# Design study — Slice_SOLR G3 r1
+
+The remake of the solar charger slice. The charger is a copy of TI's
+BQ24650EVM-639; everything around it follows the BREAD slice format. This
+file records what the board must do, where each value comes from, and what
+is still open.
+
+## Sources
+
+| Ref | Document |
+| --- | --- |
+| [DS] | BQ24650 datasheet, SLUSA75B (rev. January 2020) |
+| [EVM] | BQ24650EVM user guide, SLUU444A (HPA639 A, rev. October 2010) |
+| [PROT] | BQ77915 datasheet, SLUSCU0L (rev. August 2023) |
+| [SI1] | bread-infra `spec/slice/slice-interface-1.md` |
+| [SI2] | bread-infra `rfcs/0001-slice-interface-2/06-power.md` (draft) |
+| [REV-A] | `documentation/reviews/2025-03-29-motakabbir/README.md` |
+
+## Requirements
+
+| Item | Value | Source |
+| --- | --- | --- |
+| Battery | 3S Li-ion, 12.6 V charge voltage | [EVM] p.3 Table 3, eq. 1 |
+| Charge current | 2 A | [EVM] p.4 eq. 3 |
+| Panel | "12 V" class, Vmp about 18 V; MPP set 17.8 V | [EVM] p.3 eq. 2 |
+| Input range | 5–28 V | [EVM] p.3 Table 3 |
+| Logic supply | from bus +12V (J1 pins 2, 9) | [SI1] Power |
+| Charger output | slice's own terminal (VSYS), never J1 | [SI1] Power, [SI2] PWR-3 |
+| Stop | E_STOP (J1 pin 6) LOW or open disables charging | [SI1] E-stop |
+| Format | S 70 × 100 mm, 2 layers | [SI1], fleet G3 |
+
+## Charger: the EVM, unchanged
+
+Values from the [EVM] BOM (p.10) and schematic (p.17):
+
+| Function | Parts | Value | Check |
+| --- | --- | --- | --- |
+| Charge voltage (VFB) | R13 / R15 | 499 k / 100 k | 2.1 V × (1 + 4.99) = 12.58 V ([DS] p.12 eq. 1) |
+| MPP voltage | R17 / R19 | 499 k / 36 k | 1.2 V × (1 + 13.86) = 17.83 V ([DS] p.14 eq. 2) |
+| Charge current | R6 | 20 mΩ, WSLP1206 | 40 mV / 20 mΩ = 2.0 A ([DS] p.14 eq. 3) |
+| Inductor | L1 | 10 µH, 7 A, IHLP2525CZ | [EVM] p.10 |
+| Switches | Q1 | SI7288DP dual N-FET, 40 V | [EVM] p.10 |
+| Input block / system path | D1, D3 | PDS1040-13, 10 A 40 V | [EVM] p.10 |
+| Bootstrap | D2 | ZLLS350, REGN → BTST | [EVM] p.17, [REV-A] |
+| TS network | R9 / R12 | 5.23 k / 30.1 k, 103AT NTC | [EVM] p.10, [DS] p.17 eq. 7–8 |
+| Disable | Q2 | 2N7002 pulls MPPSET low | [EVM] p.3 Table 2 (JP4); [DS] p.7 V_MPPSET_CD 75 mV |
+
+Accuracy: charge voltage ±0.5 % ([DS] p.1), charge current ±3 %, MPPSET
+±0.6 % ([DS] pp.6–7).
+
+The [REV-A] findings are answered by the EVM values themselves: bootstrap
+diode REGN → BTST with the capacitor to PH, a 20 mΩ sense resistor for 2 A,
+a 7 A inductor, 10 A Schottkys, and copper sized for the charge current.
+
+### Changes from the EVM
+
+- **Load path.** The EVM's VSYS (VIN, or the battery through D3) goes to the
+  slice's own output terminal. It does not connect to J1: [SI1] has the Loaf
+  as the only source on pins 2 and 9, through a barrel jack with no fuse or
+  reverse protection, and [SI2] keeps that model.
+- **Logic.** The AP63205 5 V buck and the Nano run from bus +12V, so I²C
+  works with no panel or battery.
+- **Stop.** E_STOP LOW, or an open line, turns Q2 on and disables charging.
+  VSYS stays live from the battery through D3.
+- **Mechanics.** The EVM's terminal blocks, jumpers and 3 × 3 in, 4-layer
+  board become the slice format. Test points stay only where they would be
+  probed. The [EVM] layout guideline (p.9) still holds: thermal pad vias to
+  GND, power and signal grounds joined only at the thermal pad, Kelvin sense
+  at SRP/SRN, decouplers at their pins, input capacitors at Q1A drain and
+  Q1B source.
+
+## Cell protection: BQ7791501, fit or leave off
+
+Bare cells need protection the charger does not give. A BQ77915 block
+follows [PROT] §10.2 (pp.39–42), wired for three cells: CCFG to the 3-cell
+level ([PROT] p.11) and the unused VCx pins shorted to the highest unused VCx
+pin ([PROT] §11, p.44). It drives two low-side N-FETs on the battery negative.
+For a pack with its own BMS the block is left unpopulated and 0 Ω links
+bridge the FETs.
+
+Variant BQ7791501 ([PROT] p.3 Table 6-1): OV 4.25 V, UV 2.8 V, OCD1 35 mV,
+OCD2 60 mV, SCD 120 mV, OCC 20 mV. It is the only listed variant whose OV
+clears a 4.2 V/cell charge: 4.25 V − 10 mV accuracy against 4.2 V + 0.5 %
+leaves about 19 mV per cell, and the device's balancing narrows cell spread
+during charge.
+
+Sense resistor: OCC 20 mV must not trip at the 2 A charge current; 5 mΩ puts
+OCC at 4 A, OCD1 at 7 A, OCD2 at 12 A and SCD at 24 A, nominal.
+
+## Open
+
+- Thermistors: the charger TS and the protector TS each bias their own 103AT
+  NTC. Decide the harness: two NTC leads, or one NTC plus a fixed bias when
+  the protector is left off.
+- Battery connector and cell-tap connector parts; the VSYS terminal part and
+  its current rating.
+- Footprints for IHLP2525 and WSLP1206 (not in KiCad-Master-Lib); check
+  KiCad's stock libraries first.
+- Stock and lifecycle of every part, cited at the distributor before the
+  schematic is final.
+- Placement fit on S 70 × 100 with EVM-style copper.
+- SPICE bench in `hardware/sim/` for the VFB and MPPSET dividers and the
+  sense thresholds.
+- PR #1's commits to carry: the schema 2.0 `slice.yaml` and the fleet CI and
+  KiCad 10 work. This branch supersedes #1.
