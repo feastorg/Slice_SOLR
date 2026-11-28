@@ -6861,7 +6861,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "79912780-4f88-4d9e-9312-8a20f8e6929e")
 		(property "Reference" "R218"
 			(at 271.27 149.86 90)
@@ -7104,7 +7104,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "30e5e693-9d4f-453e-a626-1bc373dbbed0")
 		(property "Reference" "R217"
 			(at 126.49 185.42 90)

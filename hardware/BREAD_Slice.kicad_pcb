@@ -8051,7 +8051,7 @@
 		(path "/307fb6c2-2a3d-4226-b7b3-8a84e6c4998e/79912780-4f88-4d9e-9312-8a20f8e6929e")
 		(sheetname "/protection/")
 		(sheetfile "protection.kicad_sch")
-		(attr smd)
+		(attr smd dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -0.237258 -0.5225)
@@ -14193,7 +14193,7 @@
 		(path "/938a6b4c-0304-492d-996a-2726b2062158/e41317aa-5e04-4d9f-9eb2-a1a087d892e8")
 		(sheetname "/charger/")
 		(sheetfile "charger.kicad_sch")
-		(attr smd)
+		(attr smd dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -0.14058 -0.51)
@@ -14493,7 +14493,7 @@
 		(path "/307fb6c2-2a3d-4226-b7b3-8a84e6c4998e/30e5e693-9d4f-453e-a626-1bc373dbbed0")
 		(sheetname "/protection/")
 		(sheetfile "protection.kicad_sch")
-		(attr smd)
+		(attr smd dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -2.177064 -1.71)
@@ -15725,7 +15725,7 @@
 		(path "/938a6b4c-0304-492d-996a-2726b2062158/58cbd40c-3d72-47e2-943f-22e8abec8a57")
 		(sheetname "/charger/")
 		(sheetfile "charger.kicad_sch")
-		(attr smd)
+		(attr smd dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -0.14058 -0.51)
@@ -16025,7 +16025,7 @@
 		(path "/938a6b4c-0304-492d-996a-2726b2062158/2c274524-68d1-46b0-a7d5-a9ae5b66d432")
 		(sheetname "/charger/")
 		(sheetfile "charger.kicad_sch")
-		(attr smd)
+		(attr smd dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -0.227064 0.735)
@@ -18353,7 +18353,7 @@
 		(path "/938a6b4c-0304-492d-996a-2726b2062158/458d7311-01fa-4aa3-884d-4b10120e9c31")
 		(sheetname "/charger/")
 		(sheetfile "charger.kicad_sch")
-		(attr smd)
+		(attr smd dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -0.227064 -0.735)
