@@ -4661,7 +4661,7 @@
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing)")
 		(tags "capacitor")
 		(property "Reference" "C116"
-			(at 2.3 0.1 0)
+			(at 2.3 -0.3 0)
 			(layer "F.SilkS")
 			(uuid "5845f6ee-284c-4f76-802a-f0a0dc0cc30b")
 			(effects
@@ -6607,14 +6607,13 @@
 		(descr "Vishay PowerPAK SO-8 Dual, Vishay pin numbering (1 S1, 2 G1, 3 S2, 4 G2, 5-6 D2, 7-8 D1), land pattern per Vishay doc 72600 Rev A 2024 (https://www.vishay.com/docs/72600/pad_pattern_recommended_landpattern_ppakso-8_dual.pdf)")
 		(tags "PowerPAK SO-8 Dual")
 		(property "Reference" "Q101"
-			(at 11.3 -10.5 90)
+			(at -0.4 3.25 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "89ba6558-b5a8-4af8-9095-89cce829dee3")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.8 0.8)
+					(thickness 0.12)
 				)
 			)
 		)
@@ -11767,14 +11766,13 @@
 		(descr "Texas RVA VQFN, 16 Pin (https://www.ti.com/lit/pdf/MPQF232)")
 		(tags "Texas VQFN NoLead")
 		(property "Reference" "U101"
-			(at 0 -3.38 270)
+			(at -2.65 0.7 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "4a934a29-96f6-43bb-9755-bf3229808a20")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.8 0.8)
+					(thickness 0.12)
 				)
 			)
 		)
@@ -21471,13 +21469,13 @@
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing)")
 		(tags "capacitor")
 		(property "Reference" "C110"
-			(at 3.45 0.65 0)
+			(at 3.45 0.8 0)
 			(layer "F.SilkS")
 			(uuid "f64af6a1-6a92-4a77-b9aa-7db23e304237")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.8 0.8)
+					(thickness 0.12)
 				)
 			)
 		)
