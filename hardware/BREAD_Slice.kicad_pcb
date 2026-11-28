@@ -18444,7 +18444,7 @@
 		(descr "Littelfuse NANO2 https://www.littelfuse.com/~/media/electronics/datasheets/fuses/littelfuse_fuse_451_453_datasheet.pdf.pdf")
 		(tags "Fuse Nano2")
 		(property "Reference" "F201"
-			(at 0 2.58 180)
+			(at 0 2.58 0)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "0379ec17-5554-4459-8ca1-30709331f25e")
