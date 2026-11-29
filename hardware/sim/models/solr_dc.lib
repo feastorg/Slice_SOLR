@@ -1,0 +1,65 @@
+* STAND-INS for the Slice_SOLR DC set-point bench - NOT VENDOR MODELS.
+* Each one says what it does and what it does not cover. DC only: no switching,
+* no loop, no timers, no delays.
+*
+* BQ24650_DC: the BQ24650 (TI SLUSA75B) as its DC pins only. VREF is an ideal 3.3 V
+*   source (VVREF_REG 3.267 / 3.3 / 3.333 V, 0-35 mA, p.8). Every other pin is a 1 Gohm
+*   input to GND, so the bench's dividers set the pin voltages alone. Not modelled: VFB
+*   leakage (IVFB 100 nA max at 2.1 V, p.6), MPPSET leakage (IMPPSET 1 uA max at 7 V, p.7),
+*   TS input current, the PWM, the VFB/MPPSET regulation loops, termination, timers,
+*   deglitch times, REGN, the gate drivers. The comparator thresholds the checks use
+*   (VREG 2.1 V p.6, VMPPSET 1.2 V and VMPPSET_CD 75 mV p.7, VLTF/VHTF/VTCO p.8) live in
+*   expect.toml as numbers, each with its page.
+*   Ports in symbol pin order 1..17.
+.subckt BQ24650_DC vcc mppset stat1 ts stat2 vref term_en vfb srn srp gnd regn lodrv ph hidrv btst epad
+Vref vref gnd 3.3
+R1 vcc gnd 1G
+R2 mppset gnd 1G
+R3 stat1 gnd 1G
+R4 ts gnd 1G
+R5 stat2 gnd 1G
+R7 term_en gnd 1G
+R8 vfb gnd 1G
+R9 srn gnd 1G
+R10 srp gnd 1G
+R12 regn gnd 1G
+R13 lodrv gnd 1G
+R14 ph gnd 1G
+R15 hidrv gnd 1G
+R16 btst gnd 1G
+R17 epad gnd 1G
+.ends BQ24650_DC
+
+* NTC_103AT: Semitec 103AT as the beta equation R(T) = R25 exp(B (1/T - 1/298.15 K)),
+*   R25 = 10 kohm, B25/85 = 3435 K, evaluated at the simulator temperature (sweep it with
+*   .dc TEMP). B value from the Semitec AT-series catalogue (103AT-2 / -4: 10 kohm, 3435 K,
+*   +/-1 %); the maker's PDF was not fetched (see the bench note). The beta equation is a
+*   fit through 25 C and 85 C: below 25 C it drifts from the maker's R-T table (not in
+*   hand), so the cold (LTF) temperature is the least certain figure. No self-heating, no
+*   tolerance (R25 and B are each +/-1 %; the checks carry it in their limits).
+.subckt NTC_103AT a b
+B1 a b I = V(a,b) / (10k * exp(3435 * (1 / (temper + 273.15) - 1 / 298.15)))
+.ends NTC_103AT
+
+* JP3_BRIDGED12: a 3-pad solder jumper in its default state, pads 1-2 bridged (1 mohm),
+*   pad 3 open. Ports in symbol pin order: A (1), C (2), B (3).
+.subckt JP3_BRIDGED12 a c b
+R1 a c 1m
+.ends JP3_BRIDGED12
+
+* 2N7002 (Diodes 2N7002-7-F, DS11303 Rev. 33-2, p.2): a level-1 NMOS at the two ends of
+*   VGS(th) = 1.0 .. 2.5 V (VDS = VGS, ID = 250 uA). KP = 0.05131 A/V^2 is fitted so the
+*   VTMAX part gives ID = 250 uA at VGS = 2.5 V in saturation and RDS(on) = 7.5 ohm (the
+*   datasheet maximum at VGS = 5 V, ID = 50 mA); VTO = VGS(th) - sqrt(2 x 250 uA / KP).
+*   The VTMIN part uses the same KP. Not modelled: subthreshold conduction, IDSS
+*   (1 uA max at 60 V), IGSS (10 nA max), capacitances, the body diode, temperature.
+*   Ports in symbol pin order: G (1), S (2), D (3).
+.subckt N2N7002_VTMAX g s d
+M1 d g s s nmod L=1u W=1u
+.model nmod NMOS(LEVEL=1 VTO=2.4013 KP=0.051307 LAMBDA=0)
+.ends N2N7002_VTMAX
+
+.subckt N2N7002_VTMIN g s d
+M1 d g s s nmod L=1u W=1u
+.model nmod NMOS(LEVEL=1 VTO=0.9013 KP=0.051307 LAMBDA=0)
+.ends N2N7002_VTMIN
