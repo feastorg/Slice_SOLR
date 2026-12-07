@@ -43,7 +43,7 @@ _local/
 _gate_out/
 
 # boardwright local spec and outputs (never committed)
-hardware/boardwright.py
+hardware/boardwright_spec.py
 hardware/boardwright_out/
 __pycache__/
 
