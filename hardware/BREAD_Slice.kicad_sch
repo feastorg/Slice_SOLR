@@ -8409,7 +8409,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 282.7 185.42 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8432,6 +8432,17 @@
 			)
 		)
 		(property "Description" "Resistor"
+			(at 284.48 185.42 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0805FR-071KL"
 			(at 284.48 185.42 0)
 			(show_name no)
 			(do_not_autoplace no)
