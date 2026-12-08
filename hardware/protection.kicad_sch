@@ -5,8 +5,8 @@
 	(uuid "455c9afe-dc16-4fae-8289-eba26fb55947")
 	(paper "A3")
 	(title_block
-		(title "BREAD Slice / Field Solar Power / SLC_SOLR")
-		(date "2026-11")
+		(title "SLC_SOLR G3 r1")
+		(date "2026-12")
 		(rev "G3 r1")
 		(comment 1 "BQ77915 3S Cell Protection")
 	)
