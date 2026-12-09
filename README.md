@@ -9,7 +9,7 @@ and the panel and battery voltages over the BREAD bus, and runs from the bus
 **Board:** S, 70 × 100 mm, 2 layers · **MCU:** Arduino Nano, socketed ·
 **Generation:** G3 · details in [`slice.yaml`](slice.yaml)
 
-**Site:** [schematic, board renders, fab outputs and case](https://feastorg.github.io/Slice_SOLR/)
+**Site:** [schematic, board renders, fab outputs and case](https://feastorg.github.io/hardware/Slice_SOLR/)
 
 | Item | Value |
 | --- | --- |
