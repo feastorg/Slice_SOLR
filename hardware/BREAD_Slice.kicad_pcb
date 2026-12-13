@@ -15291,13 +15291,13 @@
 		(descr "Resistor SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R102"
-			(at 5.78 4.63 90)
+			(at -3.95 0 90)
 			(layer "F.SilkS")
 			(uuid "ab41e2ad-dfa3-4ecb-96e7-a3d1d84ff7bf")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.8 0.8)
+					(thickness 0.12)
 				)
 			)
 		)
@@ -24315,7 +24315,7 @@
 	)
 	(gr_line
 		(start 124.75 111.9)
-		(end 124.75 130.4)
+		(end 124.75 128)
 		(stroke
 			(width 0.12)
 			(type dash)
@@ -24334,8 +24334,8 @@
 		(uuid "bf026587-d088-4338-b621-ec4856503ac0")
 	)
 	(gr_line
-		(start 124.75 130.4)
-		(end 140.6 130.4)
+		(start 124.75 128)
+		(end 140.6 128)
 		(stroke
 			(width 0.12)
 			(type dash)
@@ -24364,7 +24364,7 @@
 		(uuid "0f4d2d75-61fe-4f4c-9d96-c182e8dee720")
 	)
 	(gr_line
-		(start 140.6 130.4)
+		(start 140.6 128)
 		(end 140.6 111.9)
 		(stroke
 			(width 0.12)
