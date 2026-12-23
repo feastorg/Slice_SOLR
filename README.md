@@ -13,13 +13,13 @@ and the panel and battery voltages over the BREAD bus, and runs from the bus
 
 | Item | Value |
 | --- | --- |
-| Panel | 12 V class, 5–28 V input; MPP regulation at 17.8 V |
-| Battery | 3S Li-ion, charge to 12.45 V (4.15 V/cell), 2.0 A |
+| Panel | 12 V class, 28 V at most open circuit; MPP regulation at 17.8 V (17.4 to 18.3 V). A panel that cannot hold about 17.4 V under load does not charge, although the charger IC runs from 5 V |
+| Battery | 3S Li-ion, charge to 12.25 V (4.08 V/cell; 4.18 V at most, for 0 to 85 °C at the charger IC), 2.0 A |
 | Temperature (103AT NTC on J103) | starts a charge from 0.5 to 40.7 °C; continues up to 44.2 °C |
-| Protection (BQ7791501) | OV 4.25 V, UV 2.8 V per cell; charge over-current 4 A; discharge 7 A / 12 A / 24 A (short) |
-| Power paths | 5 A continuous on battery, VSYS OUT and PV IN (1 oz copper); battery fused (F201, 10 A) |
+| Protection (BQ7791501) | OV 4.25 V, UV 2.8 V per cell; charge over-current 4 A; discharge 7 A after 180 ms, 12 A after 180 ms, 24 A (short) after 0.96 ms. [Clearing a trip](#clearing-a-trip) takes the charger |
+| Power paths | 5 A continuous on battery, 5 A in total at VSYS OUT, 4 A on PV IN, at 40 °C air; calculated, not measured. Battery fused (F201, 10 A). See [Load limit](#load-limit) |
 
-The charge voltage is 12.45 V rather than the EVM's 12.58 V so the charger's
+The charge voltage is 12.25 V rather than the EVM's 12.58 V so the charger's
 worst case stays under the protector's 4.25 V over-voltage trip
 ([design study](documentation/design-study.md)).
 
@@ -29,18 +29,62 @@ Front (right) edge, top to bottom, then the top edge:
 
 | Ref | Label on the board | What it carries |
 | --- | --- | --- |
-| J101 | PV, + and − | 5.08 mm screw terminal. Pin 1 PV +, pin 2 PV − (GND) |
+| J101 | PV, + and − | 5.08 mm screw terminal. Pin 1 PV +, pin 2 PV − (GND). D101 blocks a reversed panel up to its 40 V: at 28 V with a full battery it sees over 40 V |
 | J102 | VSYS, + and − | 5.08 mm screw terminal. Pin 1 VSYS, pin 2 GND |
-| J201 | BAT, + and − | 5.08 mm screw terminal. Pin 1 BAT −, **pin 2 BAT +** |
-| J202 | none | JST XH, 4 pin: the 3S cell taps for the protector |
+| J201 | BAT+ and BAT- | 5.08 mm screw terminal. Pin 1 BAT −, **pin 2 BAT +: the reverse of J101 and J102. A reversed pack is not proven safe; check with a meter before tightening** |
+| J202 | CELLS: B-, 1+, 2+, 3+ | JST XH, 4 pin: the 3S cell taps for the protector. Pin 1 is pack −, then the + of cells 1, 2 and 3 |
 | J203 | NTC | JST PH, 2 pin: the protector's 103AT NTC. Pin 1 (lower) NTC, pin 2 BAT − |
 | J103 | NTC | JST PH, 2 pin, on the top edge above JP101: the charger's 103AT NTC. Pin 1 NTC, pin 2 GND. The cable runs inside the case to the front wire slot |
 
 **VSYS is unregulated.** It follows the panel through D101 (up to the
-28 V input, less a diode drop), or the battery through D103 when the panel
-is down. It never connects to the bus (J1). A load fed from VSYS, or a Loaf
-fed by cable, must accept that range: a 12 V Loaf's 10.0–15.0 V input window
-needs a regulator in between.
+28 V input, less a diode drop), or the battery through Q104 when the panel
+is down. Q104 and U102 act as a diode and draw about 0.1 mA from the battery.
+VSYS never connects to the bus (J1). A load fed from VSYS, or a Loaf fed by
+cable, must accept that range: a 12 V Loaf's 10.0–15.0 V input window needs a
+regulator in between.
+
+## Load limit
+
+At 40 °C air, calculated and not yet measured:
+
+- **Battery: 5 A continuous.** The protector cuts an overload somewhere from
+  5.5 to 8.5 A. The FETs and copper carry 8.5 A, but F201 is a 10 A fuse, and
+  a fuse is not run at its rating for long: about 75 % of it is the usual
+  practice. Between about 7 and 8.5 A it may age or open, which fails safe.
+- **VSYS OUT: 5 A in total.** The panel (4 A) and the battery (up to 8.5 A)
+  together could reach 12.5 A there, and nothing cuts that.
+- **PV IN: 4 A.** D101, a Schottky diode, sets this limit. Use a panel whose
+  short-circuit current is 4 A or less; nothing on the board cuts it.
+- **A pack with its own BMS** (U201 not fitted) has only F201 on this board.
+  Its BMS must cut at 8.5 A or less.
+
+F201's breaking capacity is not confirmed yet
+([#8](https://github.com/feastorg/Slice_SOLR/issues/8)). In a hard short it may
+open before the protector does, so this matters with the protector fitted too.
+
+**A fuse rated for the pack's short-circuit current is required at the pack.**
+The board is not shown to survive a hard short, and nothing about one has been
+measured. In my model, at about 165 A with up to 3 µH of battery lead, the FETs'
+VDS and VGS stay inside their limits, but Q201's turn-off passes TI's 100 µs
+safe-area curve for about 20 µs. The model also assumes that C205 keeps 2 µF of
+its 10 µF at 12 V. A stiffer pack or longer leads go past the limits.
+
+**Keep the battery leads short and twist them together:** a metre or less.
+Two loose leads of a metre each come to about 3 µH.
+
+Keep capacitance added on VSYS under about 2000 µF. Charging more can look like
+a short to the protector.
+
+The arithmetic is in the [design study](documentation/design-study.md#current-limits).
+
+## Clearing a trip
+
+Unplugging the load does not clear an under-voltage, over-current or short
+trip. The board's own dividers and ICs then hold the protector's load-detect
+pin near 1.7 to 3 V, above its 1.25 to 1.35 V threshold, so VSYS stays off.
+Run the charger from the panel (E_STOP HIGH), or disconnect the pack from J201
+and J202 for a few seconds. An under-voltage trip also needs the cells back
+above 3.2 V.
 
 ## Nano pin map
 
@@ -53,7 +97,7 @@ needs a regulator in between.
 | D6 | STAT1 | LOW while charging |
 | D7 | STAT2 | LOW when charge is complete |
 | A0 | VIN_SENSE | panel volts × 0.1304 (28 V reads 3.65 V) |
-| A1 | VBAT_SENSE | battery volts × 0.1304 (12.45 V reads 1.62 V) |
+| A1 | VBAT_SENSE | battery volts × 0.1304 (12.25 V reads 1.60 V) |
 | A4 | I2C_DAT | bus I2C data, through JP2 |
 | A5 | I2C_CLK | bus I2C clock, through JP1 |
 
@@ -63,19 +107,45 @@ over-voltage, sleep) or no battery is present.
 ## Status
 
 - Built: not yet built. The silkscreen title reads G3 r1 11-2026.
-- Tested: no bench records yet. A SPICE check of the DC set points runs with
+- Assembly: snap the JLC panel's rails off and sand the edge before soldering
+  the hand parts; a break-off tab sits partly in front of D1.
+- Hand parts (11): A1, J1, J101-J103, J201-J203, D1, R106 and R206.
+- Inspect the solder joints of Q201, Q202 and Q104 on the first boards: their
+  footprint is close to TI's land, not the same.
+- Tested: no bench records yet; see [Bench tests](#bench-tests). A SPICE
+  check of the DC set points runs with
   `python3 hardware/sim/check.py` from the repo root, with `kicad-cli` and
   `ngspice` on PATH. It covers the divider set points, the temperature
   window, the sense scaling, the trip currents and the E_STOP chain; it does
-  not cover switching, loop stability or timers.
+  not cover switching, loop stability or timers. `hardware/sim/hard_short.py`
+  is a separate estimate of a hard short, from my own model.
 - Known issues: [open issues](https://github.com/feastorg/Slice_SOLR/issues),
-  including [#3](https://github.com/feastorg/Slice_SOLR/issues/3) (signal
-  tracks on the B.Cu ground plane).
+  including [#8](https://github.com/feastorg/Slice_SOLR/issues/8) (F201's
+  breaking capacity).
+
+## Bench tests
+
+The board must not run unattended, or with a real pack at full current, before
+these pass:
+
+1. Bring-up with dummy cells (a resistor string) and a current-limited supply:
+   rails, charge voltage, and each NTC unplugged.
+2. Each trip: OV, UV, OCC, OCD1, OCD2 and SCD, value and delay.
+3. Recovery from each trip, by the charger and by disconnecting the pack.
+4. Temperatures of Q201, Q202, Q104, D101 and F201 at 5, 7 and 8.5 A on the
+   battery path, and of D101 at 4 A from the panel side.
+5. A hard short with the current stepped up from a limited source, with VDS
+   and VGS of Q201 and Q202 on a scope.
+6. A reversed pack at J201, from a supply limited to a few hundred mA.
+7. The switching node (TP101) and charger stability at 18 V and 28 V input.
+8. One full charge and discharge, watched throughout, with a fuse at the pack.
 
 ## Use
 
-1. Connect the battery to J201 (+ on pin 2), its cell taps to J202 and its
-   NTCs to J103 and J203.
+1. **Check J201's polarity: BAT+ is pin 2, the screw nearer VSYS, the other
+   way round from J101 and J102.** Connect the battery to J201 through a fuse
+   at the pack, with short twisted leads, its cell taps to J202 and its NTCs to
+   J103 and J203.
 2. Connect the panel to J101.
 3. Drive E_STOP (bus pin 6) HIGH to charge. LOW, or an open line, disables
    charging in hardware (Q103 and Q102 pull MPPSET low); VSYS stays live from
@@ -87,9 +157,16 @@ over-voltage, sleep) or no battery is present.
 
 Settings:
 
-- **Pack with its own BMS:** leave the protection block (U201, Q201 and
-  their parts) unpopulated and fit R217 (0 Ω) to bridge it. J202 and J203
-  are then unused.
+- **Bare cells:** fit the protection block and both 103AT NTCs, on the cells.
+  With J103 open the charger stays suspended (TS sits at 85 % of VREF, above
+  the 74.5 % cold limit). With J203 open the protector turns off charge and
+  discharge after about 4.5 s. R218 (10 kΩ) stands in for the J203 NTC and
+  removes the protector's temperature limits.
+- **Pack with its own BMS:** leave the protection block (U201, Q201, Q202
+  and their R and C parts) unpopulated and fit R217 (Vishay WSL251200000ZEA9, a
+  0 Ω copper jumper rated 200 A) to bridge it. Keep J201 and F201. J202 and
+  J203 are then unused; J103 still needs its NTC, or JP101 at 2-3. Nothing on
+  the board but F201 then limits the battery current.
 - **JP101** (TS): 1-2 uses the NTC on J103 (default); 2-3 puts R114
   (10 kΩ) in its place, which reads as 25 °C and so turns off the charger's
   temperature limits.

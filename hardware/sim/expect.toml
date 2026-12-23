@@ -10,7 +10,7 @@
 # VLTF 72.5 / 73.5 / 74.5 %, VLTF_HYS 0.2 / 0.4 / 0.6 %, VHTF 46.7 / 47.5 / 48.3 %,
 # VTCO 44.3 / 45 / 45.7 %. Charge starts with VHTF < TS < VLTF and continues with
 # VTCO < TS < VLTF ([DS] p.17, 8.3.17). Not in the bench: IVFB 100 nA max ([DS] p.6) adds up
-# to 100 nA x R113 = +49.3 mV to the charge voltage; IMPPSET 1 uA max ([DS] p.7, at 7 V)
+# to 100 nA x (R110 + R113) = +48.3 mV to the charge voltage; IMPPSET 1 uA max ([DS] p.7, at 7 V)
 # adds up to 1 uA x R117 = +0.50 V to the MPP set point.
 #
 # rtol is the part spread: worst-case ratio error of a 1 % divider Rtop / Rbot is
@@ -32,17 +32,17 @@ mirrors = [
 # ---------------------------------------------------------------- tab 0: V2 = VBAT 8 .. 14 V
 
 # Charge voltage, [DS] eq. 1 (pp.12-13): VBAT = 2.1 x (R110 + R113 + R115) / R115
-# = 2.1 x (0 + 493k + 100k) / 100k = 12.453 V (4.151 V per cell).
-# rtol: 0.5 % (VREG) + 0.2 % x 493 / 593 = 0.17 % (R113 / R115, 0.1 %) -> 0.7 %: 12.37 .. 12.54 V,
-# and IVFB can add +0.049 V on top (12.59 V, 4.195 V per cell, under the BQ7791501's
+# = 2.1 x (30.1k + 453k + 100k) / 100k = 12.245 V (4.082 V per cell).
+# rtol: 0.5 % (VREG) + 1.1 % x 483.1 / 583.1 = 0.91 % (R110 and R113 1 %, R115 0.1 %) -> 1.5 %: 12.06 .. 12.43 V,
+# and IVFB can add +0.048 V on top (12.47 V, 4.156 V per cell, under the BQ7791501's
 # 4.25 V OV, [PROT] device comparison table, +/-10 mV). The EVM's 499k / 100k at 1 % reached 12.90 V, 4.30 V per cell.
 [[measure]]
 name = "vbat_at_vfb_2v1"
 analysis = "dc"
 tab = 0
 meas = "when v(/vfb)=2.1"
-expect = 12.453
-rtol = 0.007
+expect = 12.245
+rtol = 0.015
 
 # Nano A1: VBAT x R155 / (R154 + R155) = 12.6 x 150k / 1.15M = 1.6435 V (1.74 % ratio spread)
 [[measure]]
