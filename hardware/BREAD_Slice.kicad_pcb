@@ -18286,7 +18286,7 @@
 				)
 			)
 		)
-		(property "Value" "1u 25V X7R"
+		(property "Value" "10u 50V X5R"
 			(at 0 1.68 0)
 			(layer "F.Fab")
 			(uuid "fbb90ac3-d273-4eaa-9117-96135a6d95ee")
@@ -18332,7 +18332,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL21B105KBFNNNE"
+		(property "MPN" "GRM21BR61H106KE43L"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -18345,7 +18345,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C28323"
+		(property "LCSC" "C440198"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")

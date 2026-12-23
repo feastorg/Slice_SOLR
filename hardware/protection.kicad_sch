@@ -2745,6 +2745,17 @@
 		)
 		(uuid "cdcb5bfe-e8cc-45d9-8d38-998cb3bd7914")
 	)
+	(text "C205 holds U201's supply, and so both gate drives, through the\n1.45 ms SCD delay: it needs at least 1.5 uF left at 12 V bias."
+		(exclude_from_sim no)
+		(at 251.46 88.9 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "78e23d7f-98f7-466e-b4c8-bc24c8773396")
+	)
 	(text "Supply"
 		(exclude_from_sim no)
 		(at 233.68 88.9 0)
@@ -4975,7 +4986,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1u 25V X7R"
+		(property "Value" "10u 50V X5R"
 			(at 254.63 106.68 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5019,7 +5030,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL21B105KBFNNNE"
+		(property "MPN" "GRM21BR61H106KE43L"
 			(at 254.0 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -5030,7 +5041,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C28323"
+		(property "LCSC" "C440198"
 			(at 254.0 104.14 0)
 			(hide yes)
 			(show_name no)

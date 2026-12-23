@@ -62,7 +62,9 @@ F201's breaking capacity is not confirmed yet
 ([#8](https://github.com/feastorg/Slice_SOLR/issues/8)). In a hard short it may
 open before the protector does, so this matters with the protector fitted too.
 Until it is settled, put a fuse rated for the pack's short-circuit current at
-the pack. The board is not shown to survive a hard short.
+the pack. The board is not shown to survive a hard short: C205 now keeps the
+FETs on until the protector acts, but the turn-off can exceed their ratings
+with about 3 µH of lead (a metre each way).
 
 The arithmetic is in the [design study](documentation/design-study.md#current-limits).
 
@@ -106,7 +108,8 @@ over-voltage, sleep) or no battery is present.
   `python3 hardware/sim/check.py` from the repo root, with `kicad-cli` and
   `ngspice` on PATH. It covers the divider set points, the temperature
   window, the sense scaling, the trip currents and the E_STOP chain; it does
-  not cover switching, loop stability or timers.
+  not cover switching, loop stability or timers. `hardware/sim/hard_short.py`
+  is a separate estimate of a hard short, from my own model.
 - Known issues: [open issues](https://github.com/feastorg/Slice_SOLR/issues),
   including [#8](https://github.com/feastorg/Slice_SOLR/issues/8) (F201's
   breaking capacity).
