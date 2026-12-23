@@ -14977,7 +14977,7 @@
 				)
 			)
 		)
-		(property "Value" "0"
+		(property "Value" "30.1k 1%"
 			(at 0 1.43 180)
 			(layer "F.Fab")
 			(uuid "f81876b5-6218-4686-ad5c-7226d87e51f4")
@@ -15023,7 +15023,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF0000T5E"
+		(property "MPN" "RCT0330K1FLF"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -15036,7 +15036,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C21189"
+		(property "LCSC" "C177516"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -22839,7 +22839,7 @@
 				)
 			)
 		)
-		(property "Value" "493k 0.1%"
+		(property "Value" "453k 1%"
 			(at 0 1.43 0)
 			(layer "F.Fab")
 			(uuid "f387bb00-484f-4701-806d-d91b2dffe51b")
@@ -22885,7 +22885,7 @@
 				)
 			)
 		)
-		(property "MPN" "RN73R1JTTD4933B25"
+		(property "MPN" "0603WAF4533T5E"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -22898,7 +22898,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C25818"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")

@@ -4292,7 +4292,7 @@
 		)
 		(uuid "3f6a1a16-d290-4d40-bf96-961c54fb631a")
 	)
-	(text "2.1 V x (1 + R113/R115) = 2.1 x (1 + 493k/100k)\n= 12.45 V, 4.15 V/cell (3S Li-ion; EVM 499k,\nlowered under the BQ7791501 4.25 V OV)"
+	(text "2.1 V x (1 + (R110 + R113)/R115) = 2.1 x (1 + 483.1k/100k)\n= 12.25 V, 4.08 V/cell; at most 4.18 V/cell (3S Li-ion;\nEVM 499k, lowered under the BQ7791501 4.25 V OV)"
 		(exclude_from_sim no)
 		(at 25.4 177.8 0)
 		(effects
@@ -10059,7 +10059,7 @@
 				)
 			)
 		)
-		(property "Value" "0"
+		(property "Value" "30.1k 1%"
 			(at 30.48 195.58 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10102,7 +10102,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF0000T5E"
+		(property "MPN" "RCT0330K1FLF"
 			(at 30.48 195.58 0)
 			(hide yes)
 			(show_name no)
@@ -10113,7 +10113,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C21189"
+		(property "LCSC" "C177516"
 			(at 30.48 195.58 0)
 			(hide yes)
 			(show_name no)
@@ -10203,7 +10203,7 @@
 				)
 			)
 		)
-		(property "Value" "493k 0.1%"
+		(property "Value" "453k 1%"
 			(at 43.307 195.58 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10246,7 +10246,7 @@
 				)
 			)
 		)
-		(property "MPN" "RN73R1JTTD4933B25"
+		(property "MPN" "0603WAF4533T5E"
 			(at 45.72 195.58 0)
 			(hide yes)
 			(show_name no)
@@ -10257,7 +10257,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C25818"
 			(at 45.72 195.58 0)
 			(hide yes)
 			(show_name no)

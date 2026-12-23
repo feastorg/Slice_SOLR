@@ -14,12 +14,12 @@ and the panel and battery voltages over the BREAD bus, and runs from the bus
 | Item | Value |
 | --- | --- |
 | Panel | 12 V class, 5–28 V input; MPP regulation at 17.8 V |
-| Battery | 3S Li-ion, charge to 12.45 V (4.15 V/cell), 2.0 A |
+| Battery | 3S Li-ion, charge to 12.25 V (4.08 V/cell; 4.18 V at most), 2.0 A |
 | Temperature (103AT NTC on J103) | starts a charge from 0.5 to 40.7 °C; continues up to 44.2 °C |
 | Protection (BQ7791501) | OV 4.25 V, UV 2.8 V per cell; charge over-current 4 A; discharge 7 A / 12 A / 24 A (short) |
 | Power paths | 3 A continuous on battery, VSYS OUT and PV IN, calculated, not measured; battery fused (F201, 10 A). See [Load limit](#load-limit) |
 
-The charge voltage is 12.45 V rather than the EVM's 12.58 V so the charger's
+The charge voltage is 12.25 V rather than the EVM's 12.58 V so the charger's
 worst case stays under the protector's 4.25 V over-voltage trip
 ([design study](documentation/design-study.md)).
 
@@ -66,7 +66,7 @@ The arithmetic is in the [design study](documentation/design-study.md#current-li
 | D6 | STAT1 | LOW while charging |
 | D7 | STAT2 | LOW when charge is complete |
 | A0 | VIN_SENSE | panel volts × 0.1304 (28 V reads 3.65 V) |
-| A1 | VBAT_SENSE | battery volts × 0.1304 (12.45 V reads 1.62 V) |
+| A1 | VBAT_SENSE | battery volts × 0.1304 (12.25 V reads 1.60 V) |
 | A4 | I2C_DAT | bus I2C data, through JP2 |
 | A5 | I2C_CLK | bus I2C clock, through JP1 |
 
@@ -78,7 +78,7 @@ over-voltage, sleep) or no battery is present.
 - Built: not yet built. The silkscreen title reads G3 r1 11-2026.
 - Assembly: snap the JLC panel's rails off and sand the edge before soldering
   the hand parts; a break-off tab sits partly in front of D1.
-- Hand parts: A1, J1, J101-J103, J201-J203, D1, R106, R113 and R206.
+- Hand parts: A1, J1, J101-J103, J201-J203, D1, R106 and R206.
 - Tested: no bench records yet. A SPICE check of the DC set points runs with
   `python3 hardware/sim/check.py` from the repo root, with `kicad-cli` and
   `ngspice` on PATH. It covers the divider set points, the temperature

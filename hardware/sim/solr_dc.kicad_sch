@@ -3466,7 +3466,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "0"
+		(property "Value" "30.1k 1%"
 			(at 80.01 104.14 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3525,7 +3525,7 @@
 				(justify left)
 			)
 		)
-		(property "Sim.Params" "r=0"
+		(property "Sim.Params" "r=30.1k"
 			(at 80.01 101.60 0)
 			(hide yes)
 			(show_name no)
@@ -3614,7 +3614,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "493k 0.1%"
+		(property "Value" "453k 1%"
 			(at 80.01 119.38 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3673,7 +3673,7 @@
 				(justify left)
 			)
 		)
-		(property "Sim.Params" "r=493k"
+		(property "Sim.Params" "r=453k"
 			(at 80.01 116.84 0)
 			(hide yes)
 			(show_name no)

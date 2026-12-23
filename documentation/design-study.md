@@ -20,7 +20,7 @@ is still open.
 
 | Item | Value | Source |
 | --- | --- | --- |
-| Battery | 3S Li-ion, 12.45 V charge voltage (EVM: 12.58 V, eq. 1 with R13 499k, R15 100k; the guide rounds it to 12.6 V) | [EVM] p.3 eq. 1, BOM; lowered, see below |
+| Battery | 3S Li-ion, 12.25 V charge voltage (EVM: 12.58 V, eq. 1 with R13 499k, R15 100k; the guide rounds it to 12.6 V) | [EVM] p.3 eq. 1, BOM; lowered, see below |
 | Charge current | 2 A | [EVM] p.4 eq. 3 |
 | Panel | "12 V" class, Vmp about 18 V; MPP set 17.8 V | [EVM] p.3 eq. 2 |
 | Input range | 5–28 V | [EVM] p.3 Table 3 |
@@ -35,7 +35,7 @@ Values from the [EVM] BOM (p.10) and schematic (p.17):
 
 | Function | Parts | Value | Check |
 | --- | --- | --- | --- |
-| Charge voltage (VFB) | R13 / R15 | **493 k / 100 k, 0.1 %** (EVM 499 k / 100 k, 1 %) | 2.1 V × (1 + 4.93) = 12.45 V, 4.151 V/cell ([DS] p.12 eq. 1). With the EVM values the worst case (VFB 2.1 V +0.5 %, 1 % resistors) is 12.86 V = 4.285 V/cell, above the BQ7791501 OV of 4.25 V. With these: 12.54 V worst case, 4.179 V/cell; 12.59 V, 4.195 V/cell with the 100 nA VFB leakage ([DS] p.6), 55 mV under OV. 25 ppm/°C on both resistors over 60 K, opposed, brings it to 4.206 V. Checked in `hardware/sim/`. |
+| Charge voltage (VFB) | R10 + R13 / R15 | **30.1 k + 453 k, 1 % / 100 k, 0.1 %** (EVM 0 + 499 k / 100 k, 1 %) | 2.1 V × (1 + 4.831) = 12.25 V, 4.082 V/cell ([DS] p.12 eq. 1). Worst case (VFB 2.1 V +0.5 %, resistor tolerances, 100 nA VFB leakage, [DS] p.6): 12.47 V, 4.156 V/cell. With 100 ppm/°C on R10 and R13 and 25 ppm/°C on R15 over 60 K, all opposed: 4.18 V/cell, under the 4.20 V cell limit. The EVM values reach 4.30 V/cell. Checked in `hardware/sim/`. |
 | MPP voltage | R17 / R19 | 499 k / 36 k | 1.2 V × (1 + 13.86) = 17.83 V ([DS] p.14 eq. 2) |
 | Charge current | R6 | 20 mΩ, WSLP1206 | 40 mV / 20 mΩ = 2.0 A ([DS] p.14 eq. 3) |
 | Inductor | L1 | 10 µH, IHLP2525CZ: 7 A saturation, 3 A for a 40 °C rise | [EVM] p.10. Peak 2.9 A at 28 V in, 8 µH, 510 kHz and 2.08 A |
@@ -89,14 +89,15 @@ For a pack with its own BMS the block is left unpopulated and a 0 Ω link
 Variant BQ7791501 ([PROT] p.3 Table 6-1): OV 4.25 V, UV 2.8 V, OCD1 35 mV,
 OCD2 60 mV, SCD 120 mV, OCC 20 mV. Its OV is too close to the EVM's 12.58 V
 charge: with 1 % divider resistors the worst case reached 4.30 V per cell.
-The charge voltage is therefore 12.45 V on a 0.1 % divider (4.151 V per
-cell, 4.195 V worst case with VFB leakage), 55 mV under OV for balanced
-cells. That margin is per cell on average only: the BQ7791501 balances
+The charge voltage is therefore 12.25 V (4.082 V per cell, 4.156 V worst
+case with VFB leakage), 94 mV under OV for balanced cells. A 493 k 0.1 %
+resistor in one piece gave 12.45 V, but its worst case with drift was 4.206 V
+per cell and no JLC part matches it; the lower voltage costs some capacity. That margin is per cell on average only: the BQ7791501 balances
 when cells differ by its 100 mV step ([PROT] Table 9-2, VSTART 3.8 V), so
 the highest of three cells can sit up to about 67 mV above the average,
-about 4.26 V, and OV accuracy is −28/+26 mV from 0 to 60 °C ([PROT]
-electrical characteristics, ±10 mV only at 25 °C). An unbalanced pack can
-therefore trip OV near the end of charge. That stops charging, which is
+about 4.22 V, and OV accuracy is −28/+26 mV from 0 to 60 °C ([PROT]
+electrical characteristics, ±10 mV only at 25 °C). A badly unbalanced pack
+can still trip OV near the end of charge. That stops charging, which is
 safe; balancing then narrows the spread.
 
 Sense resistor: OCC 20 mV must not trip at the 2 A charge current; 5 mΩ puts
