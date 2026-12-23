@@ -78,9 +78,7 @@ over-voltage, sleep) or no battery is present.
 - Built: not yet built. The silkscreen title reads G3 r1 11-2026.
 - Assembly: snap the JLC panel's rails off and sand the edge before soldering
   the hand parts; a break-off tab sits partly in front of D1.
-- Hand parts: A1, J1, J101-J103, J201-J203 and D1; R106, R113 and R206; and,
-  until I have JLC numbers for them, U101, U201, Q101, Q201, D101-D103 and
-  F201. U101 has a thermal pad and needs hot air or a hot plate.
+- Hand parts: A1, J1, J101-J103, J201-J203, D1, R106, R113 and R206.
 - Tested: no bench records yet. A SPICE check of the DC set points runs with
   `python3 hardware/sim/check.py` from the repo root, with `kicad-cli` and
   `ngspice` on PATH. It covers the divider set points, the temperature

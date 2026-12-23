@@ -3485,7 +3485,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C2876947"
 			(at 152.4 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -3653,7 +3653,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C126988"
 			(at 271.78 182.88 0)
 			(hide yes)
 			(show_name no)
@@ -3761,7 +3761,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C126988"
 			(at 309.88 182.88 0)
 			(hide yes)
 			(show_name no)
@@ -8181,7 +8181,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C44479"
 			(at 255.27 35.56 0)
 			(hide yes)
 			(show_name no)

@@ -136,5 +136,4 @@ two single FETs of a few milliohms in place of Q201, with more copper.
 
 - F201's breaking capacity at 12.6 V DC against the pack's fault current (#8).
 - The over-current trip and Q201, for more than 3 A (#7).
-- JLC numbers for U101, U201, Q101, Q201, D101-D103 and F201, and stock of
-  every part before an order.
+- Stock of every part before an order: JLC had 51 of U201 on 2026-12-23.
