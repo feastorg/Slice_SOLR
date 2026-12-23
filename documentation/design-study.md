@@ -40,7 +40,7 @@ Values from the [EVM] BOM (p.10) and schematic (p.17):
 | Charge current | R6 | 20 mΩ, WSLP1206 | 40 mV / 20 mΩ = 2.0 A ([DS] p.14 eq. 3) |
 | Inductor | L1 | 10 µH, IHLP2525CZ: 7 A saturation, 3 A for a 40 °C rise | [EVM] p.10. Peak 2.9 A at 28 V in, 8 µH, 510 kHz and 2.08 A |
 | Switches | Q1 | SI7288DP dual N-FET, 40 V | [EVM] p.10 |
-| Input block / system path | D1, D3 | PDS1040-13, 10 A 40 V | [EVM] p.10 |
+| Input block | D1 | PDS1040-13, 10 A 40 V; D3 is replaced, see below | [EVM] p.10 |
 | Bootstrap | D2 | ZLLS350, REGN → BTST | [EVM] p.17, [REV-A] |
 | TS network | R9 / R12 | 5.23 k / 30.1 k, 103AT NTC | [EVM] p.10, [DS] p.17 eq. 7–8 |
 | Disable | Q2 | 2N7002 pulls MPPSET low | [EVM] p.3 Table 2 (JP4); [DS] p.7 V_MPPSET_CD 75 mV |
@@ -54,14 +54,16 @@ a 7 A inductor, 10 A Schottkys, and copper sized for the charge current.
 
 ### Changes from the EVM
 
-- **Load path.** The EVM's VSYS (VIN, or the battery through D3) goes to the
+- **Battery to VSYS.** The EVM's D3 becomes an ideal diode, Q104 and U102; see
+  [Current limits](#current-limits).
+- **Load path.** The EVM's VSYS (VIN, or the battery) goes to the
   slice's own output terminal. It does not connect to J1: [SI1] has the Loaf
   as the only source on pins 2 and 9, through a barrel jack with no fuse or
   reverse protection, and [SI2] keeps that model.
 - **Logic.** The AP63205 5 V buck and the Nano run from bus +12V, so I²C
   works with no panel or battery.
 - **Stop.** E_STOP LOW, or an open line, turns Q2 on and disables charging.
-  VSYS stays live from the battery through D3. The open-line case relies on
+  VSYS stays live from the battery through Q104. The open-line case relies on
   R121 (100 kΩ) and on nothing else pulling the line up, as SI1 requires.
   The DCMT and RLHT firmware's internal pull-up on that pin breaks it for
   any stack they are in (bread-infra issue #20).
@@ -115,26 +117,56 @@ and R206's 1 % and 110 ppm/°C over 60 K:
 | OCD2 | 9.4 A | 12 A | 14.6 A |
 | SCD | 18.9 A | 24 A | 29.3 A |
 
-OCC clears the 2.08 A maximum charge current. OCD1 is above what the FETs can
-carry. Q201 has both 19 mΩ (maximum, 25 °C) FETs in series in one PowerPAK
-SO-8, 80 °C/W at steady state on 1 in² of copper (Vishay 65366, p.1, and the
-RDS(on) curve on p.3). Junction temperature, worst part:
+OCC clears the 2.08 A maximum charge current. OCD1's least trip sets the
+rating: 5 A continuous, 10 % under it. Everything in the battery path must then
+carry 8.5 A, the most that OCD1 lets through.
 
-| Air | 2 A | 3 A | 4 A | 5 A |
-| --- | --- | --- | --- | --- |
-| 25 °C | 38 °C | 57 °C | 94 °C | over 150 °C |
-| 40 °C | 54 °C | 75 °C | 117 °C | over 150 °C |
-| 60 °C | 76 °C | 100 °C | 150 °C | over 150 °C |
+**FETs.** Q201 (discharge), Q202 (charge) and Q104 (battery to VSYS) are
+CSD18512Q5B, 40 V, one die each (TI SLPS624A). RDS(on) is 1.6 mΩ maximum at
+10 V and 2.3 mΩ at 4.5 V. The BQ77915 drives at least VDD − 1.5 V ([PROT]
+8.5), 6.9 V at the 8.4 V cut-off; I take 1.8 mΩ there. Junction temperature
+with the 125 °C/W minimum-pad maximum and Fig. 8 for the rise with temperature:
 
-The board gives Q201's drains 22 mm² of copper, so the real figures are higher.
-D103 carries the same current: about 0.75 W at 3 A and 1.5 W at 5 A (Diodes
-DS30538, Fig. 1), at 50 to 95 °C/W. I rate the board at 3 A continuous, which
-leaves 84 % under OCD1's least trip. An overload from 3 to 8.5 A is not cut by
-the protector or by F201 (10 A), so the VSYS lead needs its own fuse. 5 A needs
-two single FETs of a few milliohms in place of Q201, with more copper.
+| Air | 5 A | 8.5 A |
+| --- | --- | --- |
+| 25 °C | 31 °C | 43 °C |
+| 40 °C | 46 °C | 59 °C |
+| 60 °C | 66 °C | 80 °C |
+
+The common drain has 92 mm² of F.Cu and Q104's drain about 200 mm². The drains
+have no thermal vias: the B.Cu under them is the GND plane, and an island
+there would cut it to save a degree or two.
+
+**Gate drive.** Ciss is 7.1 nF at most, inside the 10 nF load the BQ77915's
+rise and fall times are given for ([PROT] 8.5). Through R209 (4.53 kΩ) Q201's
+gate takes about 50 µs to fall to its plateau, then about 25 µs to turn off.
+
+**Hard short.** SCD waits 400 µs (610 µs at most) before that. A stiff pack
+can push about 200 A through this board and a metre of 1.5 mm² lead each way.
+At 200 A a FET heats by about 15 °C in the delay (0.17 × 0.9 °C/W, Fig. 1) and
+Q201 by about 55 °C more while it turns off, and 1 µH of lead adds about 22 V,
+which leaves VDS near 35 V of its 40 V. A longer lead or a larger pack takes
+that margin. It is a bench test, not a proven result.
+
+**Ideal diode.** Q104 and U102 (LM74700-Q1, SNOSD17G) replace the EVM's D3. A
+PDS1040 dissipates about 3 W at 8.5 A (Diodes DS30538, Fig. 1), which at its
+best 50 °C/W is a 150 °C rise. Q104 dissipates about 0.15 W. U102 blocks
+reverse current within 0.75 µs and draws 80 µA (130 µA at most).
+
+**D101** stays a PDS1040 and limits PV IN: about 1.1 W at 4 A, a 55 to 104 °C
+rise at 50 to 95 °C/W. A panel cannot exceed its short-circuit current, so I
+rate the input at 4 A and nothing on the board cuts it.
+
+**F201** (10 A) covers a short ahead of the protector and is the only cut on
+the board when the protector is left off. It carries 10 A for good, and so
+does Q104.
+
+The narrowest copper in the path is 1.6 mm, for about 1 mm between R206 and
+Q201, then 2.2 mm between F201 and Q104.
 
 ## Open
 
 - F201's breaking capacity at 12.6 V DC against the pack's fault current (#8).
-- The over-current trip and Q201, for more than 3 A (#7).
+- Bench proof of the current limits: temperatures at 5 A and 8.5 A, and a
+  hard short (#7).
 - Stock of every part before an order: JLC had 51 of U201 on 2026-12-23.
