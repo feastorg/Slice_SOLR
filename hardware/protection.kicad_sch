@@ -2745,7 +2745,7 @@
 		)
 		(uuid "cdcb5bfe-e8cc-45d9-8d38-998cb3bd7914")
 	)
-	(text "C205 holds U201's supply, and so both gate drives, through the\n1.45 ms SCD delay: it needs at least 1.5 uF left at 12 V bias."
+	(text "C205 is meant to hold U201's supply through the 1.45 ms SCD delay.\nThat needs 1.5 uF left at 12 V bias: assumed, not confirmed.\nA hard short is not shown to be safe: fuse the pack."
 		(exclude_from_sim no)
 		(at 251.46 88.9 0)
 		(effects

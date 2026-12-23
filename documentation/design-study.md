@@ -146,7 +146,8 @@ there would cut it to save a degree or two.
 rise and fall times are given for ([PROT] 8.5). R209 and R211 are 10 kΩ, against
 4.5 kΩ and 1 kΩ in TI's table, which tells the designer to set both for the rise
 and fall time wanted ([PROT] 8.3, Table 10-1; TI also shows 1 MΩ for the CHG
-gate). I chose 10 kΩ for the hard short below. In the same model it costs:
+gate). I chose 10 kΩ for the hard short below. The other runs of
+`hardware/sim/hard_short.py` (turn-on, trips, panel) give what it costs:
 
 - *Normal running.* R210 (1 MΩ) takes 1 % and R212 (3.3 MΩ) 0.4 % of the gate
   voltage: 6.9 V instead of 6.94 V at a 9 V pack. The FET's 100 nA of gate
@@ -154,16 +155,19 @@ gate). I chose 10 kΩ for the hard short below. In the same model it costs:
 - *OCD1 and OCD2.* At 8.5, 15 and 29 A Q201 turns off about 65 µs later, after
   a delay of 180 ms, and heats by 3 °C at most.
 - *Turn-on.* Into the board's own capacitors, or 5 A with up to 4700 µF, the
-  FETs heat by less than 2 °C. An added 2200 µF draws more than SCD's least
+  FETs heat by less than 5 °C and stay under a third of TI's 100 µs curve
+  (SLPS624A Fig. 10). An added 2200 µF draws more than SCD's least
   trip for about 0.4 ms, against its least delay of 0.53 ms, so more than that
   can trip SCD, with either resistor.
 - *Charge FET with a failed charger.* With 28 V behind a shorted Q101 and 4.9 A,
-  Q202 blocks in 8 to 11 ms instead of 5 to 8 ms and heats by 25 °C. R212 sets
-  most of that time. An OV trip in normal charging costs nothing.
+  Q202 blocks in 7.5 to 11 ms instead of 4 to 8 ms and heats by 25 °C, at 83 %
+  of TI's 10 ms curve with either resistor. R212 sets most of that time.
+  An OV trip in normal charging costs nothing.
 - *Load detection and recovery* go through R213 and do not change.
 
-A lower R209 is not enough: at 8.2 kΩ the 285 A case below passes 40 V with 3 µH.
-At R211 = 4.7 kΩ Q202's gate still passes 20 V in that case.
+A lower R209 is not enough: at 8.2 kΩ the stiffer pack below passes 40 V with
+3 µH, and at R211 = 4.7 kΩ Q202's gate still passes 20 V there. Those two are
+estimates from runs of the same model that are not in the repo.
 
 **Hard short: better, but still not shown to be safe.** `hardware/sim/hard_short.py`
 models it in ngspice: a 12.2 V pack behind 55 mΩ, my own fit of TI's FET sheet,
@@ -190,12 +194,20 @@ What the model says about the limits, with the fitted parts:
 
 - **Up to 3 µH at 165 A** VDS stays under 40 V, 35 V with gate capacitances 25 %
   low. At 5 µH it reaches 36 to 39 V, and avalanches with the low capacitances.
-- **A stiffer pack**, 25 mΩ and about 285 A, keeps VDS at 37 V with 3 µH, but
+- **A stiffer pack**, 25 mΩ and 276 A at turn-off, keeps VDS at 37 V with 3 µH, but
   Q201 heats by 125 °C, over its 150 °C limit in warm air. At 1 µH it heats by
   74 °C, and Q104 by 98 °C.
 - **The cell taps** still move against U201's VSS, because of the drop and the
-  kick in the negative lead: to −3 V or more during the short and 8 to 10 V at
-  turn-off (15 V before), behind R204's 100 Ω. VC0's limits are −0.3 and 3.6 V.
+  kick in the negative lead: about −4.5 V during the short and 8 to 10 V at
+  turn-off (15 V before), behind R204's 100 Ω. The model puts half the pack's and
+  leads' resistance there. VC0's limits are −0.3 and 3.6 V, and the model assumes
+  that U201 still works with VC0 outside them.
+
+**Safe operating area.** At 3 µH Q201's turn-off spends about 20 µs above TI's
+100 µs curve (Fig. 10), at up to about twice its current, and stays under the
+10 µs one. The junction rises above assume an evenly heated die, which that curve
+does not. At 1 µH and 165 A it stays under the 100 µs curve, or touches it with the
+low capacitances.
 
 Nothing of this is measured. C205 must keep about 1.5 µF of its 10 µF at 12 V
 bias to hold Q201 on for 1.45 ms. I have no maker's bias curve, so the model
@@ -203,7 +215,8 @@ takes 2 µF at worst, and the bench must check it. 10 µF is outside TI's 1 µF
 recommendation; TI states no maximum. The longer time constant costs:
 
 - Power-up: VDD reaches the 4 V POR level in a few ms, then U201 holds both
-  drivers off for 5 ms, by when VDD is 7 V or more.
+  drivers off for 5 ms, by when VDD is at least 5.7 V with an 8.4 V pack and
+  7.4 V with 12.6 V.
 - A real loss of the pack is seen later by up to about 20 ms. UV and open wire
   are read at the cell pins with 1 s and 4.5 s delays, so they do not change.
 - Customer test mode needs VDD 8.5 V above VC5 for 50 ms, far longer than the
@@ -212,6 +225,18 @@ recommendation; TI states no maximum. The longer time constant costs:
 
 F201 may open first and end this sooner, so its breaking capacity (#8) counts
 with the protector fitted too. A current-stepped bench test must settle it.
+
+**Load detection.** After a UV, OCD or SCD trip U201 waits for its LD pin to
+fall below 1.25 to 1.35 V. With both FETs off the board's own load pulls GND
+up towards VBAT: the two dividers (583 kΩ and 1.15 MΩ), U102 (80 µA) and U101
+(15 µA at most). Through R213 and the 200 kΩ inside U201 the dividers alone
+leave LD at 1.7 V (8.4 V pack, UV) to 2.3 V (12.6 V), and with the ICs 1.7 to
+3.0 V; R209 and R211 play no part. So unplugging the load clears nothing. The
+charger does, because it brings GND back to BAT −. Dividers of ten times
+the value would not fix it, because U102 still draws. About 22 kΩ from GND to
+BAT −, across R217's pads, would bring LD to about 1.1 V, but the ICs would then
+go on drawing up to about 0.2 mA from an empty pack after a UV trip. I leave
+that for the next layout.
 
 **Ideal diode.** Q104 and U102 (LM74700-Q1, SNOSD17G) replace the EVM's D3. A
 PDS1040 dissipates about 3 W at 8.5 A (Diodes DS30538, Fig. 1), which at its

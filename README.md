@@ -61,10 +61,13 @@ At 40 °C air, calculated and not yet measured:
 F201's breaking capacity is not confirmed yet
 ([#8](https://github.com/feastorg/Slice_SOLR/issues/8)). In a hard short it may
 open before the protector does, so this matters with the protector fitted too.
-Until it is settled, put a fuse rated for the pack's short-circuit current at
-the pack. The board is not shown to survive a hard short. In my
-unmeasured model the FETs stay within their ratings at about 165 A with up to
-3 µH of battery lead, not with a stiffer pack or longer leads.
+
+**A fuse rated for the pack's short-circuit current is required at the pack.**
+The board is not shown to survive a hard short, and nothing about one has been
+measured. In my model, at about 165 A with up to 3 µH of battery lead, the FETs'
+VDS and VGS stay inside their limits, but Q201's turn-off passes TI's 100 µs
+safe-area curve for about 20 µs. The model also assumes that C205 keeps 2 µF of
+its 10 µF at 12 V. A stiffer pack or longer leads go past the limits.
 
 **Keep the battery leads short and twist them together:** a metre or less.
 Two loose leads of a metre each come to about 3 µH.
@@ -141,7 +144,8 @@ these pass:
 
 1. **Check J201's polarity: BAT+ is pin 2, the screw nearer VSYS, the other
    way round from J101 and J102.** Connect the battery to J201 through a fuse
-   at the pack, with short twisted leads, its cell taps to J202 and its NTCs to J103 and J203.
+   at the pack, with short twisted leads, its cell taps to J202 and its NTCs to
+   J103 and J203.
 2. Connect the panel to J101.
 3. Drive E_STOP (bus pin 6) HIGH to charge. LOW, or an open line, disables
    charging in hardware (Q103 and Q102 pull MPPSET low); VSYS stays live from
