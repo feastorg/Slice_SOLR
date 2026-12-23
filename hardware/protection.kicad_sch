@@ -6267,7 +6267,7 @@
 				)
 			)
 		)
-		(property "Value" "1M"
+		(property "Value" "3.3M"
 			(at 350.52 185.42 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6310,7 +6310,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF1004T5E"
+		(property "MPN" "0603WAF3304T5E"
 			(at 350.52 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -6321,7 +6321,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C22935"
+		(property "LCSC" "C26096"
 			(at 350.52 185.42 0)
 			(hide yes)
 			(show_name no)

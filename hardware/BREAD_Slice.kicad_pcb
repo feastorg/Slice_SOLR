@@ -14384,7 +14384,7 @@
 				)
 			)
 		)
-		(property "Value" "2.2u 35V X7R"
+		(property "Value" "2.2u 50V X7R"
 			(at 0 2.3 0)
 			(layer "F.Fab")
 			(uuid "b5fcfaf8-17cb-42b2-9cf8-e0712639af4a")
@@ -14430,7 +14430,7 @@
 				)
 			)
 		)
-		(property "MPN" "TCC1210X7R225K500MT"
+		(property "MPN" "C3225X7R1H225KT000N"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -14443,7 +14443,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C45071203"
+		(property "LCSC" "C76683"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -17223,7 +17223,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C2941042"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -18814,7 +18814,7 @@
 				)
 			)
 		)
-		(property "Value" "1M"
+		(property "Value" "3.3M"
 			(at 0 1.43 90)
 			(layer "F.Fab")
 			(uuid "f9eb56a7-bb57-4a41-bf45-49988347da33")
@@ -18860,7 +18860,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF1004T5E"
+		(property "MPN" "0603WAF3304T5E"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -18873,7 +18873,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C22935"
+		(property "LCSC" "C26096"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -24419,7 +24419,7 @@
 				)
 			)
 		)
-		(property "MPN" "SCR0603F499K"
+		(property "MPN" "0603WAF4993T5E"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -24432,7 +24432,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C3016412"
+		(property "LCSC" "C26751"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")

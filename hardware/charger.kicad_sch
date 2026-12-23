@@ -6444,7 +6444,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "2.2u 35V X7R"
+		(property "Value" "2.2u 50V X7R"
 			(at 76.83 48.26 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6488,7 +6488,7 @@
 				)
 			)
 		)
-		(property "MPN" "TCC1210X7R225K500MT"
+		(property "MPN" "C3225X7R1H225KT000N"
 			(at 76.2 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -6499,7 +6499,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C45071203"
+		(property "LCSC" "C76683"
 			(at 76.2 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -12731,7 +12731,7 @@
 				)
 			)
 		)
-		(property "MPN" "SCR0603F499K"
+		(property "MPN" "0603WAF4993T5E"
 			(at 226.06 195.58 0)
 			(hide yes)
 			(show_name no)
@@ -12742,7 +12742,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C3016412"
+		(property "LCSC" "C26751"
 			(at 226.06 195.58 0)
 			(hide yes)
 			(show_name no)
@@ -16560,7 +16560,7 @@
 				)
 			)
 		)
-		(property "LCSC" "hand"
+		(property "LCSC" "C2941042"
 			(at 381 88.9 0)
 			(hide yes)
 			(show_name no)
