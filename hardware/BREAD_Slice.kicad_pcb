@@ -3544,7 +3544,7 @@
 				)
 			)
 		)
-		(property "Value" "4.53k"
+		(property "Value" "10k"
 			(at 0 1.43 0)
 			(layer "F.Fab")
 			(uuid "b243991e-6785-4919-a631-b9dfd6497073")
@@ -3590,7 +3590,7 @@
 				)
 			)
 		)
-		(property "MPN" "RS-03K4531FT"
+		(property "MPN" "0603WAF1002T5E"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -3603,7 +3603,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C321916"
+		(property "LCSC" "C25804"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -10963,7 +10963,7 @@
 				)
 			)
 		)
-		(property "Value" "1k"
+		(property "Value" "10k"
 			(at 0 1.43 90)
 			(layer "F.Fab")
 			(uuid "e59c20db-c27a-464a-8e7f-a59cc96ba14c")
@@ -11009,7 +11009,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF1001T5E"
+		(property "MPN" "0603WAF1002T5E"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -11022,7 +11022,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C21190"
+		(property "LCSC" "C25804"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")

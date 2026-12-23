@@ -3,7 +3,7 @@
 
 My own model, for comparing parts, not a proof: it is not TI's, and nothing here has been measured.
 
-- Pack 12.2 V behind 55 mohm of cells, leads and fuse, and 1 or 3 uH of lead, half in each lead. F201 never opens.
+- Pack 12.2 V behind 55 mohm of cells, leads and fuse, and 1 to 5 uH of lead, half in each lead. F201 never opens.
 - FET fitted to TI's CSD18512Q5B sheet (SLPS624A): Figs. 3 and 7 (channel), 5 (capacitances), 9 (body diode),
   1 (ZthJC, 0.9 C/W), BVDSS at its 40 V minimum. Junction rises are over the case.
 - U201 from SLUSCU0L: gate output VDD less 0.75 V (typ) or 1.5 V (worst, VFETON), DSG 18 ohm on and 16 ohm off,
@@ -11,6 +11,8 @@ My own model, for comparing parts, not a proof: it is not TI's, and nothing here
 - U102 is off (its anode is under 2.2 V to PACK-), so Q104 carries the short in its body diode.
 - C205 is what is left at about 12 V bias: 0.85 / 0.6 uF of the 1 uF part, 4 / 2 uF of the 10 uF part (typ / worst).
   Those are assumptions: I have no maker's bias curve. "worst" also takes the FET's highest threshold.
+- "low C": gate capacitances 25 % down. "stiff": 25 mohm of pack, leads and fuse, about 285 A.
+- The first two sets of parts are what the board had before: C205, R209, R211.
 
 Usage: python3 hardware/sim/hard_short.py            (needs ngspice on PATH)
        python3 hardware/sim/hard_short.py --deck     (write build/hard_short.cir and stop)
@@ -26,23 +28,28 @@ BUILD = Path(__file__).resolve().parents[2] / "build"
 TF = 20e-6  # time of the short
 TAIL = 0.3e-3
 
+TYP = {"drop": 0.75, "dvt": 0, "tscd": 0.96e-3}
+WORST = {"drop": 1.5, "dvt": 0.6, "tscd": 1.45e-3}
+PARTS = [  # name, C205 left at 12 V (typ, worst), R209, R211
+    ("1u 4.53k 1k", 0.85e-6, 0.6e-6, 4530, 1000),
+    ("10u 4.53k 1k", 4e-6, 2e-6, 4530, 1000),
+    ("10u 10k 10k", 4e-6, 2e-6, 10000, 10000),
+]
 CASES = [
-    (f"{name} {corner} {lead * 1e6:.0f} uH {delay * 1e3:.2f} ms",
-     {"c205": c, "drop": drop, "dvt": dvt, "ltot": lead, "tscd": delay})
-    for name, typ, worst in (("1u", 0.85e-6, 0.6e-6), ("10u", 4e-6, 2e-6))
-    for corner, c, drop, dvt in (("typ", typ, 0.75, 0), ("worst", worst, 1.5, 0.6))
-    for lead in (1e-6, 3e-6)
-    for delay in (0.53e-3, 0.96e-3, 1.45e-3)
+    (f"{name} {corner} {lead * 1e6:.0f} uH", {"c205": c, "r209": r209, "r211": r211, "ltot": lead, "kc": 1, "rsrc": 0.0275} | base | extra)
+    for name, typ, worst, r209, r211 in PARTS
+    for corner, c, base, extra in (("typ", typ, TYP, {}), ("worst", worst, WORST, {}), ("low C", worst, WORST, {"kc": 0.75}), ("stiff", worst, WORST, {"rsrc": 0.0125}))
+    for lead in (1e-6, 3e-6, 5e-6)
 ]
 
 MODEL = '''SOLR hard short
-.param c205=0.85u tscd=0.96m ltot=3u drop=1.5 dvt=0 r209=4.53k bv=40 r211=1k tf=20u vpk=12.2
-* pack, leads, fuse: 55 mohm and ltot, half in each lead
+.param kc=1 rsrc=27.5m c205=0.85u tscd=0.96m ltot=3u drop=1.5 dvt=0 r209=4.53k bv=40 r211=1k tf=20u vpk=12.2
+* pack, leads, fuse: 2 x rsrc and ltot, half in each lead
 Vpack pp pm {vpk}
-R1 pp a1 27.5m
+R1 pp a1 {rsrc}
 L1 a1 vbat {ltot/2}
 L2 0 a2 {ltot/2}
-R2 a2 pm 27.5m
+R2 a2 pm {rsrc}
 Rsh sns 0 5m
 * U201 supply
 R205 vbat vdd 1k
@@ -76,8 +83,8 @@ Bov ov 0 V = 0.05*(max((V(g,s)-({2.49+dvt}-0.0055*V(tc)))/0.05,0)+ln(1+exp(-abs(
 Bch d s I = 231*V(ov)*V(ov)*tanh(2*V(d,s)/(V(ov)+1e-3))/(1+0.005*V(tc))
 Db s d DB
 .model DB D(IS=2.6e-10 N=1.1 RS=0.8m BV={bv} IBV=10m CJO=600p)
-Cgs g s 5.2n
-Cgd d g Q = '0.25n*V(d,g) - 1n*(max(-(V(d,g)-0.3)/0.5,0)+ln(1+exp(-abs((V(d,g)-0.3)/0.5))))'
+Cgs g s {5.2n*kc}
+Cgd d g Q = '{kc}*(0.25n*V(d,g) - 1n*(max(-(V(d,g)-0.3)/0.5,0)+ln(1+exp(-abs((V(d,g)-0.3)/0.5)))))'
 Bp 0 p1 I = V(dx,s)*I(Vm)
 Vm mm 0 0
 Bi 0 mm I = (V(dx,d)/1m)
@@ -130,7 +137,7 @@ def main() -> int:
             return 0
         subprocess.run(["ngspice", "-b", "-o", log.name, "hard_short.cir"], cwd=BUILD, check=True, stdout=subprocess.DEVNULL)
     rows = re.findall(r"^CASE (\d+) (.*)$", log.read_text(encoding="utf-8", errors="replace"), re.MULTILINE)
-    print(f"{'C205, corner, lead, delay':28}" + "".join(f"{c:>12}" for c in COLUMNS))
+    print(f"{'C205 R209 R211, corner, lead':28}" + "".join(f"{c:>12}" for c in COLUMNS))
     for i, values in rows:
         v = [float(x) for x in values.split()]
         v[10] *= 1e3

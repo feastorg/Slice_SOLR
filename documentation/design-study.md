@@ -143,34 +143,64 @@ have no thermal vias: the B.Cu under them is the GND plane, and an island
 there would cut it to save a degree or two.
 
 **Gate drive.** Ciss is 7.1 nF at most, inside the 10 nF load the BQ77915's
-rise and fall times are given for ([PROT] 8.5). Through R209 (4.53 kΩ) Q201's
-gate takes about 50 µs to fall to its plateau, then about 25 µs to turn off.
+rise and fall times are given for ([PROT] 8.5). R209 and R211 are 10 kΩ, against
+4.5 kΩ and 1 kΩ in TI's table, which tells the designer to set both for the rise
+and fall time wanted ([PROT] 8.3, Table 10-1; TI also shows 1 MΩ for the CHG
+gate). I chose 10 kΩ for the hard short below. In the same model it costs:
+
+- *Normal running.* R210 (1 MΩ) takes 1 % and R212 (3.3 MΩ) 0.4 % of the gate
+  voltage: 6.9 V instead of 6.94 V at a 9 V pack. The FET's 100 nA of gate
+  leakage drops 1 mV.
+- *OCD1 and OCD2.* At 8.5, 15 and 29 A Q201 turns off about 65 µs later, after
+  a delay of 180 ms, and heats by 3 °C at most.
+- *Turn-on.* Into the board's own capacitors, or 5 A with up to 4700 µF, the
+  FETs heat by less than 2 °C. An added 2200 µF draws more than SCD's least
+  trip for about 0.4 ms, against its least delay of 0.53 ms, so more than that
+  can trip SCD, with either resistor.
+- *Charge FET with a failed charger.* With 28 V behind a shorted Q101 and 4.9 A,
+  Q202 blocks in 8 to 11 ms instead of 5 to 8 ms and heats by 25 °C. R212 sets
+  most of that time. An OV trip in normal charging costs nothing.
+- *Load detection and recovery* go through R213 and do not change.
+
+A lower R209 is not enough: at 8.2 kΩ the 285 A case below passes 40 V with 3 µH.
+At R211 = 4.7 kΩ Q202's gate still passes 20 V in that case.
 
 **Hard short: better, but still not shown to be safe.** `hardware/sim/hard_short.py`
-models it in ngspice: a 12.2 V pack behind 55 mΩ and 3 µH, my own fit of TI's
-FET sheet, and U201 as a delay and two drivers. The current is about 165 A. The
-short pulls the VBAT node down to about 3 V, so U201 lives on C205 through R205
-(1 kΩ) until SCD acts. C205 was 1 µF, TI's recommended value; it is now 10 µF.
+models it in ngspice: a 12.2 V pack behind 55 mΩ, my own fit of TI's FET sheet,
+and U201 as a delay and two drivers. The current is about 165 A. The short pulls
+the VBAT node down to about 3 V, so U201 lives on C205 through R205 (1 kΩ) until
+SCD acts. C205 was 1 µF, which TI recommends; it is now 10 µF.
 
-At the end of the delay and at turn-off, 3 µH, typical part to worst part:
+With 3 µH of battery lead, typical part at 0.96 ms / worst part at 1.45 ms:
 
-| | 1 µF, 0.96 ms | 1 µF, 1.45 ms | 10 µF, 0.96 ms | 10 µF, 1.45 ms |
-| --- | --- | --- | --- | --- |
-| U201's VDD | 6.1 to 5.8 V | 5.1 to 5.7 V | 10.2 to 8.7 V | 9.4 to 7.6 V |
-| VGS of Q201 | 4.6 to 3.7 V | 3.7 to 3.6 V | 8.7 to 6.5 V | 7.9 to 5.3 V |
-| VDS of Q201, still on | 0.3 to 2.7 V | 0.5 to 2.5 V | 0.2 to 0.3 V | 0.2 to 0.3 V |
-| Q201's junction rise before turn-off | 9 to 26 °C | 13 to 53 °C | 7 to 8 °C | 10 to 12 °C |
-| Q201's highest junction rise | 49 to 51 °C | 50 to 77 °C | 48 to 49 °C | 50 to 52 °C |
-| Q104's rise, in its body diode | 35 to 31 °C | 44 to 36 °C | 36 to 35 °C | 47 to 46 °C |
+| | 1 µF, 4.53 k, 1 k | 10 µF, 4.53 k, 1 k | 10 µF, 10 k, 10 k (fitted) |
+| --- | --- | --- | --- |
+| U201's VDD | 6.1 / 5.7 V | 10.2 / 7.6 V | 10.2 / 7.5 V |
+| VGS of Q201, still on | 4.6 / 3.6 V | 8.7 / 5.3 V | 8.7 / 5.3 V |
+| Q201's junction rise before turn-off | 9 / 53 °C | 7 / 12 °C | 7 / 12 °C |
+| Q201's highest junction rise | 49 / 77 °C | 48 / 52 °C | 42 / 46 °C |
+| Highest VDS of Q201 (limit 40 V) | avalanche | avalanche | 27 / 30 V |
+| Lowest VGS of Q202 (limit −20 V) | −32 / −29 V | −32 / −33 V | −12 / −12 V |
+| Q104's rise, in its body diode | 35 / 36 °C | 36 / 46 °C | 37 / 46 °C |
 
-(With 1 µF the worst part limits the current itself, so VDD sags no further.)
-Q202 loses less than it looks: the short runs from its source to its drain, so
-its body diode carries what the channel does not.
+Q202 needs its gate less than it looks: the short runs from its source to its
+drain, so its body diode carries what the channel does not.
 
-The 10 µF part must keep about 1.5 µF at 12 V bias to hold Q201 on for 1.45 ms.
-I have no maker's bias curve, so the model takes 2 µF at worst, and the value
-must be checked on the bench. TI states no maximum for the VDD capacitor. The
-longer time constant costs:
+What the model says about the limits, with the fitted parts:
+
+- **Up to 3 µH at 165 A** VDS stays under 40 V, 35 V with gate capacitances 25 %
+  low. At 5 µH it reaches 36 to 39 V, and avalanches with the low capacitances.
+- **A stiffer pack**, 25 mΩ and about 285 A, keeps VDS at 37 V with 3 µH, but
+  Q201 heats by 125 °C, over its 150 °C limit in warm air. At 1 µH it heats by
+  74 °C, and Q104 by 98 °C.
+- **The cell taps** still move against U201's VSS, because of the drop and the
+  kick in the negative lead: to −3 V or more during the short and 8 to 10 V at
+  turn-off (15 V before), behind R204's 100 Ω. VC0's limits are −0.3 and 3.6 V.
+
+Nothing of this is measured. C205 must keep about 1.5 µF of its 10 µF at 12 V
+bias to hold Q201 on for 1.45 ms. I have no maker's bias curve, so the model
+takes 2 µF at worst, and the bench must check it. 10 µF is outside TI's 1 µF
+recommendation; TI states no maximum. The longer time constant costs:
 
 - Power-up: VDD reaches the 4 V POR level in a few ms, then U201 holds both
   drivers off for 5 ms, by when VDD is 7 V or more.
@@ -179,16 +209,6 @@ longer time constant costs:
 - Customer test mode needs VDD 8.5 V above VC5 for 50 ms, far longer than the
   capacitor holds VDD up.
 - Plugging in the pack puts 13 mA through R205, falling away in some 10 ms.
-
-What the capacitor does not fix is the turn-off:
-
-- With 3 µH Q201 avalanches at its 40 V, at about 160 A and 44 mJ. TI rates it
-  for 205 mJ, but at 64 A. With 1 µH VDS peaks at 23 to 25 V.
-- PACK− jumps with it while U201 holds Q202's gate low: VGS of Q202 reaches
-  about −32 V (−16 V with 1 µH), and its limit is ±20 V.
-- The drop and the kick in the negative lead move the cell taps against U201's
-  VSS, to −3 V or more during the short and up to +15 V at turn-off, behind
-  R204's 100 Ω. VC0's limits are −0.3 and 3.6 V.
 
 F201 may open first and end this sooner, so its breaking capacity (#8) counts
 with the protector fitted too. A current-stepped bench test must settle it.
@@ -225,6 +245,7 @@ Q201, then 2.2 mm between F201 and Q104.
 - F201's breaking capacity at 12.6 V DC against the pack's fault current (#8).
 - The bench tests in the [README](../README.md#bench-tests), first of all the
   temperatures and the hard short (#7).
-- Turn-off of a hard short: slower gates, or a clamp from VBAT to BAT −.
-- Next layout: a bleed for the load-detect pin, above.
+- Capacitance of C205 at 12 V bias.
+- Next layout: a bleed for the load-detect pin, and a clamp from VBAT to BAT −
+  for the cell taps and longer leads.
 - Stock of every part before an order: JLC had 51 of U201 on 2026-12-23.

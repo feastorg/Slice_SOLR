@@ -2833,6 +2833,17 @@
 		)
 		(uuid "4366b4b2-5f49-47fe-836e-db8114c754a8")
 	)
+	(text "R209, R211 10k slow the turn-off of a hard short: hardware/sim/hard_short.py."
+		(exclude_from_sim no)
+		(at 213.36 205.74 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "6c16e893-49ff-434b-b000-18a419299587")
+	)
 	(text "Low-side FETs, common drain"
 		(exclude_from_sim no)
 		(at 213.36 166.37 0)
@@ -5849,7 +5860,7 @@
 				)
 			)
 		)
-		(property "Value" "4.53k"
+		(property "Value" "10k"
 			(at 216.081 185.42 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5892,7 +5903,7 @@
 				)
 			)
 		)
-		(property "MPN" "RS-03K4531FT"
+		(property "MPN" "0603WAF1002T5E"
 			(at 218.44 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -5903,7 +5914,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C321916"
+		(property "LCSC" "C25804"
 			(at 218.44 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -6135,7 +6146,7 @@
 				)
 			)
 		)
-		(property "Value" "1k"
+		(property "Value" "10k"
 			(at 335.28 185.42 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6178,7 +6189,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF1001T5E"
+		(property "MPN" "0603WAF1002T5E"
 			(at 335.28 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -6189,7 +6200,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C21190"
+		(property "LCSC" "C25804"
 			(at 335.28 185.42 0)
 			(hide yes)
 			(show_name no)
