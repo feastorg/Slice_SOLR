@@ -6222,7 +6222,7 @@
 		(descr "JST XH series connector, B4B-XH-A (http://www.jst-mfg.com/product/pdf/eng/eXH.pdf)")
 		(tags "connector JST XH vertical")
 		(property "Reference" "J202"
-			(at 3.75 -3.55 90)
+			(at 9.6 -5 0)
 			(layer "F.SilkS")
 			(uuid "e1227d0a-758f-41d7-a151-97ca30bee905")
 			(effects
@@ -28029,17 +28029,6 @@
 			)
 		)
 	)
-	(gr_text "BAT"
-		(at 181.05 79.4 90)
-		(layer "F.SilkS")
-		(uuid "1a70b6bc-41c4-4a41-8849-c71208d0bc91")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.15)
-			)
-		)
-	)
 	(gr_text "+"
 		(at 180.5 58.55 0)
 		(layer "F.SilkS")
@@ -28063,31 +28052,9 @@
 		)
 	)
 	(gr_text "-"
-		(at 180.5 81.8 0)
-		(layer "F.SilkS")
-		(uuid "1518dc0b-1354-41b7-a88b-449e5a0ccbdb")
-		(effects
-			(font
-				(size 1.2 1.2)
-				(thickness 0.2)
-			)
-		)
-	)
-	(gr_text "-"
 		(at 180.6 64.1 0)
 		(layer "F.SilkS")
 		(uuid "e0ba2fa6-4fa3-4046-acf1-df99bf910ccf")
-		(effects
-			(font
-				(size 1.2 1.2)
-				(thickness 0.2)
-			)
-		)
-	)
-	(gr_text "+"
-		(at 180.95 76.72 0)
-		(layer "F.SilkS")
-		(uuid "f2290f87-8a2e-4b91-8716-adecca2f1f50")
 		(effects
 			(font
 				(size 1.2 1.2)
@@ -33621,6 +33588,83 @@
 		(layer "B.Cu")
 		(net "Net-(U1-BST)")
 		(uuid "deb04fa0-be7e-4bee-bce8-8a8b549b8a2a")
+	)
+	(gr_text "CELLS"
+		(at 181.3 95.6 90)
+		(layer "F.SilkS")
+		(uuid "193ac55c-be58-49ee-9fe2-05a92f6c8aad")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "3+"
+		(at 183.2 92.3 0)
+		(layer "F.SilkS")
+		(uuid "a6564839-fff6-4802-8733-72bd424d5239")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "2+"
+		(at 183.2 94.8 0)
+		(layer "F.SilkS")
+		(uuid "f128407e-2595-4d68-a228-9e9014f69021")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "1+"
+		(at 183.2 97.3 0)
+		(layer "F.SilkS")
+		(uuid "bc08cf04-c60b-44a5-a551-d0d626b0eacf")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "B-"
+		(at 183.2 99 0)
+		(layer "F.SilkS")
+		(uuid "9836db4f-c943-4178-a131-df3ed5f4a8d9")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "BAT-"
+		(at 180.95 81.8 90)
+		(layer "F.SilkS")
+		(uuid "713d6a5d-67db-473f-ae1a-606d3b775868")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "BAT+"
+		(at 180.95 76.72 90)
+		(layer "F.SilkS")
+		(uuid "07df526d-09d2-4157-9f7b-e0240f3fb605")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
 	)
 	(zone
 		(net "/charger/VSYS")
