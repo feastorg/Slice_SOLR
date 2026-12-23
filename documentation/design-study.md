@@ -35,7 +35,7 @@ Values from the [EVM] BOM (p.10) and schematic (p.17):
 
 | Function | Parts | Value | Check |
 | --- | --- | --- | --- |
-| Charge voltage (VFB) | R10 + R13 / R15 | **30.1 k + 453 k, 1 % / 100 k, 0.1 %** (EVM 0 + 499 k / 100 k, 1 %) | 2.1 V × (1 + 4.831) = 12.25 V, 4.082 V/cell ([DS] p.12 eq. 1). Worst case (VFB 2.1 V +0.5 %, resistor tolerances, 100 nA VFB leakage, [DS] p.6): 12.47 V, 4.156 V/cell. With 100 ppm/°C on R10 and R13 and 25 ppm/°C on R15 over 60 K, all opposed: 4.18 V/cell, under the 4.20 V cell limit. The EVM values reach 4.30 V/cell. Checked in `hardware/sim/`. |
+| Charge voltage (VFB) | R10 + R13 / R15 | **30.1 k + 453 k, 1 % / 100 k, 0.1 %** (EVM 0 + 499 k / 100 k, 1 %) | 2.1 V × (1 + 4.831) = 12.25 V, 4.082 V/cell ([DS] p.12 eq. 1). Worst case (VFB 2.1 V +0.5 %, resistor tolerances, 100 nA VFB leakage, [DS] p.6): 12.47 V, 4.156 V/cell. With 100 ppm/°C on R10 and R13 and 25 ppm/°C on R15 over 60 K, all opposed: 4.18 V/cell, under the 4.20 V cell limit. Both figures are for 0 to 85 °C at U1; the reference is ±0.7 % outside that. The EVM values reach 4.30 V/cell. Checked in `hardware/sim/`. |
 | MPP voltage | R17 / R19 | 499 k / 36 k | 1.2 V × (1 + 13.86) = 17.83 V ([DS] p.14 eq. 2) |
 | Charge current | R6 | 20 mΩ, WSLP1206 | 40 mV / 20 mΩ = 2.0 A ([DS] p.14 eq. 3) |
 | Inductor | L1 | 10 µH, IHLP2525CZ: 7 A saturation, 3 A for a 40 °C rise | [EVM] p.10. Peak 2.9 A at 28 V in, 8 µH, 510 kHz and 2.08 A |
@@ -94,9 +94,10 @@ charge: with 1 % divider resistors the worst case reached 4.30 V per cell.
 The charge voltage is therefore 12.25 V (4.082 V per cell, 4.156 V worst
 case with VFB leakage), 94 mV under OV for balanced cells. A 493 k 0.1 %
 resistor in one piece gave 12.45 V, but its worst case with drift was 4.206 V
-per cell and no JLC part matches it; the lower voltage costs some capacity. That margin is per cell on average only: the BQ7791501 balances
-when cells differ by its 100 mV step ([PROT] Table 9-2, VSTART 3.8 V), so
-the highest of three cells can sit up to about 67 mV above the average,
+per cell and no JLC part matches it; the lower voltage costs some capacity.
+That margin is per cell on average only: the BQ7791501 balances when
+cells differ by its 100 mV step ([PROT] Table 9-2, VSTART 3.8 V), so the
+highest of three cells can sit up to about 67 mV above the average,
 about 4.22 V, and OV accuracy is −28/+26 mV from 0 to 60 °C ([PROT]
 electrical characteristics, ±10 mV only at 25 °C). A badly unbalanced pack
 can still trip OV near the end of charge. That stops charging, which is
@@ -118,14 +119,18 @@ and R206's 1 % and 110 ppm/°C over 60 K:
 | SCD | 18.9 A | 24 A | 29.3 A |
 
 OCC clears the 2.08 A maximum charge current. OCD1's least trip sets the
-rating: 5 A continuous, 10 % under it. Everything in the battery path must then
-carry 8.5 A, the most that OCD1 lets through.
+rating: 5 A continuous, 10 % under it. OCD1 and OCD2 act after 180 ms (155 to
+205 ms), SCD after 0.96 ms (0.53 to 1.45 ms) ([PROT] Table 6-1 and 8.5). The
+FETs, the shunt and the copper are sized for the 8.5 A that OCD1 may let
+through for good. F201 is not: see below.
 
 **FETs.** Q201 (discharge), Q202 (charge) and Q104 (battery to VSYS) are
 CSD18512Q5B, 40 V, one die each (TI SLPS624A). RDS(on) is 1.6 mΩ maximum at
 10 V and 2.3 mΩ at 4.5 V. The BQ77915 drives at least VDD − 1.5 V ([PROT]
 8.5), 6.9 V at the 8.4 V cut-off; I take 1.8 mΩ there. Junction temperature
-with the 125 °C/W minimum-pad maximum and Fig. 8 for the rise with temperature:
+with the 125 °C/W minimum-pad maximum and Fig. 8 for the rise with temperature
+(TI gives 125 °C/W on 2 oz copper; this board is 1 oz, with more area than the
+minimum pad, so it is a guide):
 
 | Air | 5 A | 8.5 A |
 | --- | --- | --- |
@@ -141,12 +146,44 @@ there would cut it to save a degree or two.
 rise and fall times are given for ([PROT] 8.5). Through R209 (4.53 kΩ) Q201's
 gate takes about 50 µs to fall to its plateau, then about 25 µs to turn off.
 
-**Hard short.** SCD waits 400 µs (610 µs at most) before that. A stiff pack
-can push about 200 A through this board and a metre of 1.5 mm² lead each way.
-At 200 A a FET heats by about 15 °C in the delay (0.17 × 0.9 °C/W, Fig. 1) and
-Q201 by about 55 °C more while it turns off, and 1 µH of lead adds about 22 V,
-which leaves VDS near 35 V of its 40 V. A longer lead or a larger pack takes
-that margin. It is a bench test, not a proven result.
+**Hard short: not shown to be safe.** I take 200 A, about what a stiff pack
+can push through this board and a metre of 1.5 mm² lead each way, for the
+0.96 ms nominal SCD delay and the 1.45 ms longest one.
+
+| | 0.96 ms | 1.45 ms |
+| --- | --- | --- |
+| Q201 and Q202 heating, if fully on | 19 to 25 °C | 23 to 30 °C |
+| Q104 heating, in its body diode | 45 to 54 °C | 54 to 65 °C |
+| U201's VDD, from 12.2 V | 6.6 V | 5.2 V |
+| VGS of Q202 | 3.4 to 4.9 V | 2.0 to 3.5 V |
+
+- *Gate drive.* The short pulls the VBAT node down to about 3 V, and U201 lives
+  on C205 through R205 (1 µF, 1 kΩ). Its gate drive falls with VDD, and the
+  drop over R206 and the FETs takes up to 1.7 V more from Q202. A FET needs
+  about 3.4 V to pass 200 A (Fig. 3, typical). Near the end of the delay Q202 or
+  Q201 can leave full conduction, drop volts at a high current and fail. C205
+  loses some capacitance under bias, which makes this worse.
+- *Q104.* VBAT falls under U102's 2.2 to 3.1 V anode threshold, so U102 turns
+  Q104 off and its body diode carries the short. The heating assumes 1.0 to
+  1.2 V, beyond the 100 A end of Fig. 9.
+- *Turn-off.* A metre of lead each way is about 3 µH. At the 20 A/µs or so that
+  R209 gives, that adds about 60 V, so Q201 avalanches. The energy is about
+  90 mJ, under its 205 mJ rating, but that rating is for 64 A, and Fig. 11 goes
+  no higher. TI's sheet does not cover a 200 A turn-off.
+
+F201 may open first and end this sooner, so its breaking capacity (#8) counts
+with the protector fitted too. A current-stepped bench test must settle it.
+
+**Load detection.** After a UV, OCD or SCD trip U201 waits for its LD pin to
+fall below 1.25 to 1.35 V. With both FETs off the board's own load pulls GND
+up towards VBAT: the two dividers (583 kΩ and 1.15 MΩ), U102 (80 µA) and U101
+(15 µA at most). Through R213 and the 200 kΩ inside U201 the dividers alone
+leave LD at 1.7 V (8.4 V pack, UV) to 2.3 V (12.6 V), and with the ICs 1.7 to
+3.0 V. So unplugging the load clears nothing. The charger does, because it
+brings GND back to BAT −. Dividers of ten times the value would not fix it,
+because U102 still draws. About 22 kΩ from GND to BAT −, across R217's pads,
+would bring LD to about 1.1 V, but the ICs would then go on drawing up to about
+0.2 mA from an empty pack after a UV trip. I leave that for the next layout.
 
 **Ideal diode.** Q104 and U102 (LM74700-Q1, SNOSD17G) replace the EVM's D3. A
 PDS1040 dissipates about 3 W at 8.5 A (Diodes DS30538, Fig. 1), which at its
@@ -158,8 +195,19 @@ rise at 50 to 95 °C/W. A panel cannot exceed its short-circuit current, so I
 rate the input at 4 A and nothing on the board cuts it.
 
 **F201** (10 A) covers a short ahead of the protector and is the only cut on
-the board when the protector is left off. It carries 10 A for good, and so
-does Q104.
+the board when the protector is left off. A fuse is not run at its rating for
+long: common practice is about 75 % of it, 7.5 A here, less when hot. At the
+5 A rating it has margin. Between about 7 and 8.5 A, where OCD1 may not trip,
+it may age or open, which fails safe. Its breaking capacity is open (#8).
+
+**VSYS OUT.** The panel through D101 (4 A) and the battery through Q104 (up to
+8.5 A) add up to 12.5 A at J102, and nothing cuts the sum. 5 A is the rating
+for the total.
+
+**Reversed connections.** A reversed panel puts its voltage plus VSYS across
+D101: 28 V and 12.6 V make 40.6 V, over its 40 V. A reversed pack is not proven
+safe: with the protector fitted the FETs' state and the currents through
+U201's and U101's pins are not worked out, and without it only F201 acts.
 
 The narrowest copper in the path is 1.6 mm, for about 1 mm between R206 and
 Q201, then 2.2 mm between F201 and Q104.
@@ -167,6 +215,8 @@ Q201, then 2.2 mm between F201 and Q104.
 ## Open
 
 - F201's breaking capacity at 12.6 V DC against the pack's fault current (#8).
-- Bench proof of the current limits: temperatures at 5 A and 8.5 A, and a
-  hard short (#7).
+- The bench tests in the [README](../README.md#bench-tests), first of all the
+  temperatures and the hard short (#7).
+- Next layout: a bleed for the load-detect pin and a stiffer supply for U201 in
+  a short, both above.
 - Stock of every part before an order: JLC had 51 of U201 on 2026-12-23.
