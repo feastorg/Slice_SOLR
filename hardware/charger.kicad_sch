@@ -10372,7 +10372,7 @@
 			)
 		)
 		(property "Value" "30.1k 1%"
-			(at 30.48 195.58 90)
+			(at 28.067 195.58 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
