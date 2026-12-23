@@ -35,10 +35,10 @@ Values from the [EVM] BOM (p.10) and schematic (p.17):
 
 | Function | Parts | Value | Check |
 | --- | --- | --- | --- |
-| Charge voltage (VFB) | R13 / R15 | **493 k / 100 k, 0.1 %** (EVM 499 k / 100 k, 1 %) | 2.1 V × (1 + 4.93) = 12.45 V, 4.151 V/cell ([DS] p.12 eq. 1). With the EVM values the worst case (VFB 2.1 V +0.5 %, 1 % resistors) is 12.86 V = 4.285 V/cell, above the BQ7791501 OV of 4.25 V. With these: 12.54 V worst case, 4.179 V/cell; 12.59 V, 4.195 V/cell with the 100 nA VFB leakage ([DS] p.6), 55 mV under OV. Checked in `hardware/sim/`. |
+| Charge voltage (VFB) | R13 / R15 | **493 k / 100 k, 0.1 %** (EVM 499 k / 100 k, 1 %) | 2.1 V × (1 + 4.93) = 12.45 V, 4.151 V/cell ([DS] p.12 eq. 1). With the EVM values the worst case (VFB 2.1 V +0.5 %, 1 % resistors) is 12.86 V = 4.285 V/cell, above the BQ7791501 OV of 4.25 V. With these: 12.54 V worst case, 4.179 V/cell; 12.59 V, 4.195 V/cell with the 100 nA VFB leakage ([DS] p.6), 55 mV under OV. 25 ppm/°C on both resistors over 60 K, opposed, brings it to 4.206 V. Checked in `hardware/sim/`. |
 | MPP voltage | R17 / R19 | 499 k / 36 k | 1.2 V × (1 + 13.86) = 17.83 V ([DS] p.14 eq. 2) |
 | Charge current | R6 | 20 mΩ, WSLP1206 | 40 mV / 20 mΩ = 2.0 A ([DS] p.14 eq. 3) |
-| Inductor | L1 | 10 µH, 7 A, IHLP2525CZ | [EVM] p.10 |
+| Inductor | L1 | 10 µH, IHLP2525CZ: 7 A saturation, 3 A for a 40 °C rise | [EVM] p.10. Peak 2.9 A at 28 V in, 8 µH, 510 kHz and 2.08 A |
 | Switches | Q1 | SI7288DP dual N-FET, 40 V | [EVM] p.10 |
 | Input block / system path | D1, D3 | PDS1040-13, 10 A 40 V | [EVM] p.10 |
 | Bootstrap | D2 | ZLLS350, REGN → BTST | [EVM] p.17, [REV-A] |
@@ -102,12 +102,39 @@ safe; balancing then narrows the spread.
 Sense resistor: OCC 20 mV must not trip at the 2 A charge current; 5 mΩ puts
 OCC at 4 A, OCD1 at 7 A, OCD2 at 12 A and SCD at 24 A, nominal.
 
+## Current limits
+
+The trip points over the ±20 % detection accuracy ([PROT] 8.5, −40 to 85 °C),
+and R206's 1 % and 110 ppm/°C over 60 K:
+
+| Trip | Least | Nominal | Most |
+| --- | --- | --- | --- |
+| OCC | 3.1 A | 4 A | 4.9 A |
+| OCD1 | 5.5 A | 7 A | 8.5 A |
+| OCD2 | 9.4 A | 12 A | 14.6 A |
+| SCD | 18.9 A | 24 A | 29.3 A |
+
+OCC clears the 2.08 A maximum charge current. OCD1 is above what the FETs can
+carry. Q201 has both 19 mΩ (maximum, 25 °C) FETs in series in one PowerPAK
+SO-8, 80 °C/W at steady state on 1 in² of copper (Vishay 65366, p.1, and the
+RDS(on) curve on p.3). Junction temperature, worst part:
+
+| Air | 2 A | 3 A | 4 A | 5 A |
+| --- | --- | --- | --- | --- |
+| 25 °C | 38 °C | 57 °C | 94 °C | over 150 °C |
+| 40 °C | 54 °C | 75 °C | 117 °C | over 150 °C |
+| 60 °C | 76 °C | 100 °C | 150 °C | over 150 °C |
+
+The board gives Q201's drains 22 mm² of copper, so the real figures are higher.
+D103 carries the same current: about 0.75 W at 3 A and 1.5 W at 5 A (Diodes
+DS30538, Fig. 1), at 50 to 95 °C/W. I rate the board at 3 A continuous, which
+leaves 84 % under OCD1's least trip. An overload from 3 to 8.5 A is not cut by
+the protector or by F201 (10 A), so the VSYS lead needs its own fuse. 5 A needs
+two single FETs of a few milliohms in place of Q201, with more copper.
+
 ## Open
 
-- Thermistors: the charger TS and the protector TS each bias their own 103AT
-  NTC. Decide the harness: two NTC leads, or one NTC plus a fixed bias when
-  the protector is left off.
-- Battery connector and cell-tap connector parts; the VSYS terminal part and
-  its current rating.
-- Stock and lifecycle of every part, cited at the distributor before the
-  schematic is final.
+- F201's breaking capacity at 12.6 V DC against the pack's fault current (#8).
+- The over-current trip and Q201, for more than 3 A (#7).
+- JLC numbers for U101, U201, Q101, Q201, D101-D103 and F201, and stock of
+  every part before an order.
