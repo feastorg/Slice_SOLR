@@ -235,6 +235,9 @@ Settings:
 The [design study](documentation/design-study.md) gives the requirements, the
 EVM values and every change from them, with datasheet citations.
 
-Firmware: none yet (`firmware/` holds a placeholder). It must read the e-stop
-(D2 on a Nano) with no internal pull-up, as [Slice firmware](https://github.com/feastorg/bread-infra/blob/main/spec/slice/firmware.md#e-stop-input)
-requires of a G3 board.
+Firmware: none yet (`firmware/` holds a placeholder).
+
+**D2 is the stack's e-stop.** Never make it an output and never switch its pull-up on: one
+Slice that drives it high keeps every Slice running. Do not run example sketches that use
+pins 2 to 5: D3, D4 and D5 are INT, SYNC and the status LED.
+([Slice firmware](https://github.com/feastorg/bread-infra/blob/main/spec/slice/firmware.md#e-stop-input))
