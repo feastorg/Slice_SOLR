@@ -25,13 +25,19 @@ worst case stays under the protector's 4.25 V over-voltage trip
 
 ## Connections
 
+**Never join the pack's − (BAT-) to the slice's or the Loaf's ground.** The
+protector switches the minus lead, so a joint bypasses it: no over-current,
+short, over-charge or over-discharge cut is left, only the fuses. BAT-
+is not GND. A meter, charger or load must not tie the two, nor may a second lead
+from the pack.
+
 Front (right) edge, top to bottom, then the top edge:
 
 | Ref | Label on the board | What it carries |
 | --- | --- | --- |
-| J101 | PV, + and − | 5.08 mm screw terminal. Pin 1 PV +, pin 2 PV − (GND). D101 blocks a reversed panel up to its 40 V: at 28 V with a full battery it sees over 40 V |
+| J101 | PV, + and − | 5.08 mm screw terminal. Pin 1 PV +, pin 2 PV − (GND). D101 blocks a reversed panel up to its 40 V: at 28 V with a full battery it sees over 40 V. If PV − and the Loaf's supply already share a negative, D101 does not help: swapped wires short the panel through the bus ground |
 | J102 | VSYS, + and − | 5.08 mm screw terminal. Pin 1 VSYS, pin 2 GND |
-| J201 | BAT+ and BAT- | 5.08 mm screw terminal. Pin 1 BAT −, **pin 2 BAT +: the reverse of J101 and J102. A reversed pack is not proven safe; check with a meter before tightening** |
+| J201 | BAT+ and BAT- | 5.08 mm screw terminal. Pin 1 BAT − (**not GND: never join them**), **pin 2 BAT +: the reverse of J101 and J102. A reversed pack is not proven safe; check with a meter before tightening** |
 | J202 | CELLS: B-, 1+, 2+, 3+ | JST XH, 4 pin: the 3S cell taps for the protector. Pin 1 is pack −, then the + of cells 1, 2 and 3 |
 | J203 | NTC | JST PH, 2 pin: the protector's 103AT NTC. Pin 1 (lower) NTC, pin 2 BAT − |
 | J103 | NTC | JST PH, 2 pin, on the top edge above JP101: the charger's 103AT NTC. Pin 1 NTC, pin 2 GND. The cable runs inside the case to the front wire slot |
@@ -148,7 +154,8 @@ these pass:
 1. **Check J201's polarity: BAT+ is pin 2, the screw nearer VSYS, the other
    way round from J101 and J102.** Connect the battery to J201 through a fuse
    at the pack, with short twisted leads, its cell taps to J202 and its NTCs to
-   J103 and J203.
+   J103 and J203. **Never join BAT- to GND or to the Loaf's supply negative: that
+   bypasses the protector.**
 2. Connect the panel to J101.
 3. Drive E_STOP (bus pin 6) HIGH to charge. LOW, or an open line, disables
    charging in hardware (Q103 and Q102 pull MPPSET low); VSYS stays live from
@@ -167,7 +174,9 @@ Settings:
   removes the protector's temperature limits.
 - **Pack with its own BMS:** leave the protection block (U201, Q201, Q202
   and their R and C parts) unpopulated and fit R217 (Vishay WSL251200000ZEA9, a
-  0 Ω copper jumper rated 200 A) to bridge it. Keep J201 and F201. J202 and
+  0 Ω copper jumper rated 200 A) to bridge it. Keep J201 and F201. A BMS
+  that switches the minus lead is bypassed the same way if the cells' own minus
+  (B-, ahead of the BMS) is joined to ground. J202 and
   J203 are then unused; J103 still needs its NTC, or JP101 at 2-3. Nothing on
   the board but F201 then limits the battery current.
 - **JP101** (TS): 1-2 uses the NTC on J103 (default); 2-3 puts R114
