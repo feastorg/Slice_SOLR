@@ -1,5 +1,5 @@
-# slice.yaml: BREAD Slice manifest, schema 2.2 (bread-infra spec/slice/slice-manifest-spec.md)
-schema_version: '2.2'
+# slice.yaml: BREAD Slice manifest, schema 2.3 (bread-infra spec/slice/slice-manifest-spec.md)
+schema_version: '2.3'
 id: slice-solr
 name: Field Solar Power
 summary: 'Field solar power slice: BQ24650 MPPT charger for a 3S Li-ion pack with optional BQ77915 protection; logic runs from the bus.'
@@ -17,6 +17,9 @@ hardware:
   mcu:
     form_factor: nano
   core: v1
+  heights:
+    Q101: 1.12 # PowerPAK SO-8 dual, at most (Vishay SI7288DP)
+    U101: 1.0 # RVA package, at most (TI BQ24650)
 interfaces:
   host:
     address_default: null
