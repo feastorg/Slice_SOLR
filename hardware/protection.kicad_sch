@@ -7536,7 +7536,7 @@
 				)
 			)
 		)
-		(property "Value" "10A fast 32V"
+		(property "Value" "10A fast, rating to confirm"
 			(at 251.7 35.56 90)
 			(show_name no)
 			(do_not_autoplace no)
