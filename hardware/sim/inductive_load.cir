@@ -1,0 +1,44 @@
+* VSYS under an inductive load when the battery path opens: 8.5 A in 5 mH
+* Run: ngspice -b hardware/sim/inductive_load.cir
+* S1 is Q201; its body diode and Q104's are DF, those of Q101 DB. VBAT is U101's SRN.
+Vpack bp bn 12.2
+Rpack bp vb1 50m
+Lpack vb1 vbat 1u
+S1 0 bn g 0 SW
+Vg g 0 PWL(0 5 30m 5 30.05m 0)
+.model SW SW(Ron=9m Roff=10Meg Vt=2.5 Vh=0.5)
+Dq201 bn 0 DF
+Dq104 vbat vsys DF
+Bq104 vbat vsys I=V(vbat,vsys)>0 ? V(vbat,vsys)/3m*(V(vbat)>3 ? 1:0) : 0
+C107 vbat 0 8u
+Rfb vbat 0 32k
+C101 vsys 0 14u
+Dlo 0 ph DB
+Dhi ph vsys DB
+L101 ph srp 10u
+R106 srp vbat 20m
+R103 vsys vcc 10
+C105 vcc 0 1u
+Lload vsys lx 5m
+Rload lx 0 1.38
+* The clamp. Comment out D104, or both, to see VCC, SRP and SRN without it.
+D103 0 vsys DS
+D104 0 vcc DV
+.model DF D(Is=2.5e-11 N=1.03 Rs=2m)
+.model DB D(Is=1e-9 N=1.2 Rs=12m)
+* PDS1040, typical at 25 C: 0.16 V at 1 mA, 0.45 V at 8 A, 0.47 V at 10 A
+.model DS D(Is=2.1e-6 N=1.0 Rs=11m)
+* 1N5819HW, maximum at 25 C: 0.32 V at 0.1 A, 0.45 V at 1 A
+.model DV D(Is=6.4e-7 N=1.03 Rs=65m)
+.options reltol=1e-4
+.control
+tran 2u 60m 0 2u
+meas tran i0 find i(Lload) at=29.9m
+meas tran vsys_min min v(vsys)
+meas tran vcc_min min v(vcc)
+meas tran srp_min min v(srp)
+meas tran srn_min min v(vbat)
+meas tran ph_min min v(ph)
+meas tran il101 max i(L101)
+.endc
+.end

@@ -53,6 +53,7 @@ capacitors. In my simulation, with 2 µH of lead, 28 V peaks at 48 V and 24 V at
 **VSYS is unregulated.** It follows the panel through D101 (up to the
 28 V input, less a diode drop), or the battery through Q104 when the panel
 is down. Q104 and U102 act as a diode and draw about 0.1 mA from the battery.
+D103 and D104 leak about 0.02 mA more at 25 °C and 0.3 mA at 60 °C (typical).
 VSYS never connects to the bus (J1). A load fed from VSYS, or a Loaf fed by
 cable, must accept that range: a 12 V Loaf's 10.0–15.0 V input window needs a
 regulator in between.
@@ -179,10 +180,19 @@ internal switch) onto the +12V bus, at about 4 V by calculation. Every Slice in
 the Loaf shares that bus, so one laptop port may try to power them all. Power
 the Loaf first, or take the Slice out.
 
-1. **Switch the load off first. Plug J202 in last and unplug it first; never
+1. Wire the load to J102 before the battery, switched off. **Connect J102's minus
+   first and remove it last.** Keep the load's minus off the Loaf's ground: the two
+   are joined on this board, so part of the load current would return through the bus
+   ground, about 1 to 2 A of 3 A by calculation, even with the wires right.
+   J102 is an output: a battery or supply wired to it backwards is shorted through D103,
+   and nothing on this board opens that, only its own fuse.
+   **Fit a flyback diode at every motor, relay or solenoid.** D103 and D104 are only
+   the backup for when the battery path opens under load.
+2. **Switch the load off first. Plug J202 in last and unplug it first; never
    loosen J201 while J202 is connected.** With J201 loose the board's current
    returns through the cell taps: about 0.12 A through R204 (100 Ω), which burns
-   it and destroys U201. If VSYS stays off after J202 goes in,
+   it and destroys U201. **Before plugging J202 in, measure its plug from pin 1:
+   about 4, 8 and 12 V on pins 2, 3 and 4.** If VSYS stays off after J202 goes in,
    [clear the trip](#clearing-a-trip).
 
    **Check J201's polarity: BAT+ is pin 2, the screw nearer VSYS, the other
@@ -190,9 +200,9 @@ the Loaf first, or take the Slice out.
    at the pack, with short twisted leads, its cell taps to J202 and its NTCs to
    J103 and J203. **With the protector fitted, never join BAT- to GND or to the
    Loaf's supply negative: that bypasses it.**
-2. Connect the panel to J101: 28 V open circuit and 4 A at most. A bench supply goes on
+3. Connect the panel to J101: 28 V open circuit and 4 A at most. A bench supply goes on
    switched off, and is then raised from 0.
-3. Drive E_STOP (bus pin 6) HIGH to charge. LOW, or an open line, disables
+4. Drive E_STOP (bus pin 6) HIGH to charge. LOW, or an open line, disables
    charging in hardware (Q103 and Q102 pull MPPSET low); VSYS stays live from
    the battery. The slice pulls the line to ground through R120 and R121
    (101 kΩ), so an open line reads LOW. A stack that also holds a G2 Slice
