@@ -111,7 +111,7 @@ above 3.2 V.
 
 | Pin | Net | Purpose |
 | --- | --- | --- |
-| D2 | ESTOP | E-stop input, LOW = stop, through R1 (1 kΩ) from bus pin 6 |
+| D2 | ESTOP | E-stop input, LOW = stop: bus pin 6, R1 (1 kΩ), R4 (100 kΩ) to GND, through the buffer U202 |
 | D3 | INT | bus INT, through JP3 |
 | D4 | SYNC | bus SYNC, through JP4 |
 | D5 | LED | WS2812B-4020 status LED (D1), side-emitting through the case's −A wall |
@@ -203,8 +203,9 @@ before you switch the Loaf off: other Slices may lack this protection.
    switched off, and is then raised from 0.
 4. Drive E_STOP (bus pin 6) HIGH to charge. LOW, or an open line, disables
    charging in hardware (Q103 and Q102 pull MPPSET low); VSYS stays live from
-   the battery. The slice pulls the line to ground through R120 and R121
-   (101 kΩ), so an open line reads LOW. A stack that also holds a G2 Slice
+   the battery. The slice pulls the line to ground twice, through R120 and
+   R121 at Q103 and through R1 and R4 at the buffer U202 (101 kΩ each, about 50 kΩ
+   together), so an open line reads LOW. A stack that also holds a G2 Slice
    whose firmware enables the pin's pull-up (Slice_DCMT, Slice_RLHT) holds an
    open line HIGH, and SOLR keeps charging
    ([bread-infra#20](https://github.com/feastorg/bread-infra/issues/20)).
@@ -236,7 +237,9 @@ EVM values and every change from them, with datasheet citations.
 
 Firmware: none yet (`firmware/` holds a placeholder).
 
-**D2 is the stack's e-stop.** Never make it an output and never switch its pull-up on: one
-Slice that drives it high keeps every Slice running. Do not run example sketches that use
-pins 2 to 5: D3, D4 and D5 are INT, SYNC and the status LED.
+**D2 is the stack's e-stop.** Never make it an output and never switch its pull-up on:
+U202 keeps such a sketch from holding the other Slices at run, but this Slice would no
+longer see a stop. Do not run example sketches that use pins 2 to 5: D3, D4 and D5 are
+INT, SYNC and the status LED. The charger has its own path from the line (Q103) and
+still stops.
 ([Slice firmware](https://github.com/feastorg/bread-infra/blob/main/spec/slice/firmware.md#e-stop-input))
