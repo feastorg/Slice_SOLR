@@ -284,6 +284,25 @@ it may age or open, which fails safe. Its breaking capacity is open (#8).
 8.5 A) add up to 12.5 A at J102, and nothing cuts the sum. 5 A is the rating
 for the total.
 
+**Output clamp.** When Q201 opens, or J201 is pulled, under an inductive load, the
+load pulls VSYS below ground. In [my model](../hardware/sim/inductive_load.cir), 5 A
+in 5 mH takes VSYS to −1.50 V, VCC to −1.48 V and SRP and SRN to −0.98 V, against
+−0.3 V for U101 (SLUSA75B, 7.1). At 8.5 A:
+
+| Fitted | VSYS | VCC | SRP, SRN |
+| --- | --- | --- | --- |
+| D103 | −0.48 V | −0.48 V | −0.11 V |
+| D103 and D104 | −0.48 V | −0.28 V | −0.11 V |
+
+D103 (PDS1040, across J102) carries the current. It is rated for 10 A, and 275 A for
+8.3 ms. It cannot hold VCC, which follows VSYS through R103 within about 10 µs.
+D104 (1N5819HW, at VCC) does, with about 20 mA through R103. The model uses the typical curve
+for D103 and the maximum for D104 at 25 °C. The margin on VCC is 0.02 V, and
+colder diodes drop more, so the load still needs its own diode.
+
+Both hang on the pack. At 12 V their typical curves give 8 and 11 µA at 25 °C, and
+about 0.17 and 0.16 mA at 60 °C, interpolated.
+
 **Reversed connections.** A reversed panel puts its voltage plus VSYS across
 D101: 28 V and 12.6 V make 40.6 V, over its 40 V. A reversed pack is not proven
 safe: with the protector fitted the FETs' state and the currents through
