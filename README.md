@@ -184,6 +184,8 @@ the Loaf first, or take the Slice out.
    first and remove it last.** Keep the load's minus off the Loaf's ground: the two
    are joined on this board, so part of the load current would return through the bus
    ground, about 1 to 2 A of 3 A by calculation, even with the wires right.
+   J102 is an output: a battery or supply wired to it backwards is shorted through D103,
+   and nothing on this board opens that, only its own fuse.
    **Fit a flyback diode at every motor, relay or solenoid.** D103 and D104 are only
    the backup for when the battery path opens under load.
 2. **Switch the load off first. Plug J202 in last and unplug it first; never
