@@ -11,6 +11,7 @@ is still open.
 | --- | --- |
 | [DS] | BQ24650 datasheet, SLUSA75B (rev. January 2020) |
 | [EVM] | BQ24650EVM user guide, SLUU444A (HPA639 A, rev. October 2010) |
+| [XAL] | Coilcraft XAL60xx datasheet, Document 887 (rev. February 2026) |
 | [PROT] | BQ77915 datasheet, SLUSCU0L (rev. August 2023) |
 | [SI1] | bread-infra `spec/slice/slice-interface-1.md` |
 | [SI2] | bread-infra `rfcs/0001-slice-interface-2/06-power.md` (draft) |
@@ -29,7 +30,7 @@ is still open.
 | Stop | E_STOP (J1 pin 6) LOW or open disables charging | [SI1] E-stop |
 | Format | S 70 × 100 mm, 2 layers | [SI1], fleet G3 |
 
-## Charger: the EVM, one value changed
+## Charger: the EVM, one value and one part changed
 
 Values from the [EVM] BOM (p.10) and schematic (p.17):
 
@@ -38,7 +39,7 @@ Values from the [EVM] BOM (p.10) and schematic (p.17):
 | Charge voltage (VFB) | R10 + R13 / R15 | **30.1 k + 453 k, 1 % / 100 k, 0.1 %** (EVM 0 + 499 k / 100 k, 1 %) | 2.1 V × (1 + 4.831) = 12.25 V, 4.082 V/cell ([DS] p.12 eq. 1). Worst case (VFB 2.1 V +0.5 %, resistor tolerances, 100 nA VFB leakage, [DS] p.6): 12.47 V, 4.156 V/cell. With 100 ppm/°C on R10 and R13 and 25 ppm/°C on R15 over 60 K, all opposed: 4.18 V/cell, under the 4.20 V cell limit. Both figures are for 0 to 85 °C at U1; the reference is ±0.7 % outside that. The EVM values reach 4.30 V/cell. Checked in `hardware/sim/`. |
 | MPP voltage | R17 / R19 | 499 k / 36 k | 1.2 V × (1 + 13.86) = 17.83 V ([DS] p.14 eq. 2) |
 | Charge current | R6 | 20 mΩ, WSLP1206 | 40 mV / 20 mΩ = 2.0 A ([DS] p.14 eq. 3) |
-| Inductor | L1 | 10 µH, IHLP2525CZ: 7 A saturation, 3 A for a 40 °C rise | [EVM] p.10. Peak 2.9 A at 28 V in, 8 µH, 510 kHz and 2.08 A |
+| Inductor | L1 | **10 µH, XAL6060-103: 7.6 A saturation, 5 A for a 20 °C rise** (EVM IHLP2525CZ, 7 A and 3 A) | [XAL]. Peak 2.9 A and 2.1 A RMS at 28 V in, 8 µH, 510 kHz and 2.08 A; see [Inductor](#inductor) |
 | Switches | Q1 | SI7288DP dual N-FET, 40 V | [EVM] p.10 |
 | Input block | D1 | PDS1040-13, 10 A 40 V; D3 is replaced, see below | [EVM] p.10 |
 | Bootstrap | D2 | ZLLS350, REGN → BTST | [EVM] p.17, [REV-A] |
@@ -50,10 +51,36 @@ Accuracy: charge voltage ±0.5 % ([DS] p.1), charge current ±3 %, MPPSET
 
 The [REV-A] findings are answered by the EVM values themselves: bootstrap
 diode REGN → BTST with the capacitor to PH, a 20 mΩ sense resistor for 2 A,
-a 7 A inductor, 10 A Schottkys, and copper sized for the charge current.
+a 7.6 A inductor, 10 A Schottkys, and copper sized for the charge current.
+
+### Inductor
+
+JLC had no stock of the EVM's IHLP2525CZER100MA1 on 2026-12-23. The replacement must
+survive the charger's cycle-by-cycle limit, not only the normal 2.9 A peak. That
+limit is 80 mV over R6, so 4 A; [DS] p.8 gives it as typical, with no maximum.
+At 28 V in and 8 µH the current still climbs by about 0.3 A if the switch turns
+off 150 ns late (my assumption).
+
+| Part | Saturation | Limit it covers | Copper loss at 2.1 A RMS | Height |
+| --- | --- | --- | --- | --- |
+| IHLP2525CZER100MA1 (EVM) | 7 A | 133 mV | 0.48 W | 3.0 mm |
+| **XAL6060-103MEC** | 7.6 A | 145 mV | 0.14 W | 6.1 mm |
+| MWSA0603S-100MT | 4.5 or 5.5 A | 83 or 103 mV | 0.31 W | 2.8 mm |
+
+I take the XAL6060. It covers 1.8 times the typical limit and loses the least.
+It has its own land, so L101's pads changed. At 6.1 mm it is well under the
+21.57 mm the case leaves above the board. The saturation
+currents are typical, for a 20 % drop in inductance at Vishay and 30 % at Coilcraft.
+The losses are at 25 °C, with the highest DC resistance (JLC's figure for the
+Sunlord), and without core loss, which I have not worked out.
+
+The Sunlord part is the second choice: JLC gives 4.5 and 5.5 A without saying which is
+the saturation current, and I have not read its datasheet.
 
 ### Changes from the EVM
 
+- **Inductor.** A Coilcraft XAL6060 replaces the Vishay IHLP-2525; same 10 µH, so the
+  output filter's resonance stays the same.
 - **Battery to VSYS.** The EVM's D3 becomes an ideal diode, Q104 and U102; see
   [Current limits](#current-limits).
 - **Load path.** The EVM's VSYS (VIN, or the battery) goes to the
@@ -273,4 +300,6 @@ Q201, then 2.2 mm between F201 and Q104.
 - Capacitance of C205 at 12 V bias.
 - Next layout: a bleed for the load-detect pin, and a clamp from VBAT to BAT −
   for the cell taps and longer leads.
-- Stock of every part before an order: JLC had 51 of U201 on 2026-12-23.
+- Stock of every part before an order. On 2026-12-23 JLC had 51 of U201
+  (BQ7791501, C2876947) and 100 of Q101 (SI7288DP, C126988): enough for a
+  small batch only.
