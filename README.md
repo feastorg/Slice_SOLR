@@ -38,12 +38,17 @@ Front (right) edge, top to bottom, then the top edge:
 
 | Ref | Label on the board | What it carries |
 | --- | --- | --- |
-| J101 | PV, + and − | 5.08 mm screw terminal. Pin 1 PV +, pin 2 PV − (GND). D101 blocks a reversed panel up to its 40 V: at 28 V with a full battery it sees over 40 V. If PV − and the Loaf's supply already share a negative, D101 does not help: swapped wires short the panel through the bus ground |
+| J101 | PV, + and −, 28V MAX | 5.08 mm screw terminal. Pin 1 PV +, pin 2 PV − (GND). **A panel may be connected live. Never plug in a live bench supply** (see below). D101 blocks a reversed panel up to its 40 V: at 28 V with a full battery it sees over 40 V. If PV − and the Loaf's supply already share a negative, D101 does not help: swapped wires short the panel through the bus ground |
 | J102 | VSYS, + and − | 5.08 mm screw terminal. Pin 1 VSYS, pin 2 GND |
 | J201 | BAT+ and BAT- | 5.08 mm screw terminal. Pin 1 BAT − (**not GND: never join them, unless R217 is fitted**), **pin 2 BAT +: the reverse of J101 and J102. A reversed pack is not proven safe; check with a meter before tightening** |
 | J202 | CELLS: B-, 1+, 2+, 3+ | JST XH, 4 pin: the 3S cell taps for the protector. Pin 1 is pack −, then the + of cells 1, 2 and 3 |
 | J203 | NTC | JST PH, 2 pin: the protector's 103AT NTC. Pin 1 (lower) NTC, pin 2 BAT − |
 | J103 | NTC | JST PH, 2 pin, on the top edge above JP101: the charger's 103AT NTC. Pin 1 NTC, pin 2 GND. The cable runs inside the case to the front wire slot |
+
+**From a bench supply on J101:** connect it switched off, then raise the voltage
+from 0. Never plug in a live supply, not even 24 V: its leads ring with the input
+capacitors. In my simulation, with 2 µH of lead, 28 V peaks at 48 V and 24 V at
+41 V, and U101 takes 33 V at most, Q101 40 V. A 4 A panel stays under 30 V.
 
 **VSYS is unregulated.** It follows the panel through D101 (up to the
 28 V input, less a diode drop), or the battery through Q104 when the panel
@@ -88,11 +93,17 @@ The arithmetic is in the [design study](documentation/design-study.md#current-li
 
 ## Clearing a trip
 
+**If the battery stays under 9 V after a morning of sun, take the pack out of
+use.** One shorted cell leaves about 8.2 V, under the 9.04 V where the full charge
+current starts. The charger then gives 0.2 A for 30 minutes, stops on a fault, and
+tries again each morning.
+
 Unplugging the load does not clear an under-voltage, over-current or short
 trip. The board's own dividers and ICs then hold the protector's load-detect
 pin near 1.7 to 3 V, above its 1.25 to 1.35 V threshold, so VSYS stays off.
-Run the charger from the panel (E_STOP HIGH), or disconnect the pack from J201
-and J202 for a few seconds. An under-voltage trip also needs the cells back
+Run the charger from the panel (E_STOP HIGH), or disconnect the pack for a few
+seconds: **load off first, then J202, then J201.** Connect it again as J201, then
+J202. An under-voltage trip also needs the cells back
 above 3.2 V.
 
 ## Nano pin map
@@ -140,6 +151,8 @@ over-voltage, sleep) or no battery is present.
 The board must not run unattended, or with a real pack at full current, before
 these pass:
 
+Raise every supply from 0: never plug in a live one.
+
 1. Bring-up with dummy cells (a resistor string) and a current-limited supply:
    rails, charge voltage, and each NTC unplugged.
 2. Each trip: OV, UV, OCC, OCD1, OCD2 and SCD, value and delay.
@@ -150,16 +163,29 @@ these pass:
    and VGS of Q201 and Q202 on a scope. Use differential probes: a scope's
    ground clip on Q201's source joins BAT- to ground.
 6. A reversed pack at J201, from a supply limited to a few hundred mA.
-7. The switching node (TP101) and charger stability at 18 V and 28 V input.
+7. The switching node (TP101) and charger stability at 18 V and 28 V input, each
+   raised from 0.
 8. One full charge and discharge, watched throughout, with a fuse at the pack.
 
 ## Use
+
+**Do not plug USB into a Slice that sits in an unpowered Loaf.** USB feeds the
+Nano's +5V. From there current runs back through the buck (L1, then U1's
+internal switch) onto the +12V bus, at about 4 V by calculation. Every Slice in
+the Loaf shares that bus, so one laptop port may try to power them all. Power
+the Loaf first, or take the Slice out.
 
 1. **Check J201's polarity: BAT+ is pin 2, the screw nearer VSYS, the other
    way round from J101 and J102.** Connect the battery to J201 through a fuse
    at the pack, with short twisted leads, its cell taps to J202 and its NTCs to
    J103 and J203. **With the protector fitted, never join BAT- to GND or to the
    Loaf's supply negative: that bypasses it.**
+
+   **Switch the load off first. Plug J202 in last and unplug it first; never
+   loosen J201 while J202 is connected.** With J201 loose the board's current
+   returns through the cell taps: about 0.12 A through R204 (100 Ω), which burns
+   it and destroys U201. If VSYS stays off after J202 goes in,
+   [clear the trip](#clearing-a-trip).
 2. Connect the panel to J101.
 3. Drive E_STOP (bus pin 6) HIGH to charge. LOW, or an open line, disables
    charging in hardware (Q103 and Q102 pull MPPSET low); VSYS stays live from
