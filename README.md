@@ -151,18 +151,22 @@ over-voltage, sleep) or no battery is present.
 The board must not run unattended, or with a real pack at full current, before
 these pass:
 
-Raise every supply from 0: never plug in a live one.
+Raise every supply from 0: never plug in a live one. With dummy cells too, J201 goes in
+before J202, and J202 comes out before J201.
 
 1. Bring-up with dummy cells (a resistor string) and a current-limited supply:
    rails, charge voltage, and each NTC unplugged.
 2. Each trip: OV, UV, OCC, OCD1, OCD2 and SCD, value and delay.
-3. Recovery from each trip, by the charger and by disconnecting the pack.
+3. Recovery from each trip, by the charger and by disconnecting the pack in the order
+   given in [Clearing a trip](#clearing-a-trip): load off, J202, J201.
 4. Temperatures of Q201, Q202, Q104, D101 and F201 at 5, 7 and 8.5 A on the
    battery path, and of D101 at 4 A from the panel side.
 5. A hard short with the current stepped up from a limited source, with VDS
    and VGS of Q201 and Q202 on a scope. Use differential probes: a scope's
    ground clip on Q201's source joins BAT- to ground.
-6. A reversed pack at J201, from a supply limited to a few hundred mA.
+6. Last, and only on a board you can lose: a reversed pack at J201, with J202 and the
+   panel unplugged, from a supply limited to 20 mA. It takes U201 outside its ratings.
+   With J202 plugged in, about 0.13 A destroys R204 and U201.
 7. The switching node (TP101) and charger stability at 18 V and 28 V input, each
    raised from 0.
 8. One full charge and discharge, watched throughout, with a fuse at the pack.
@@ -175,18 +179,19 @@ internal switch) onto the +12V bus, at about 4 V by calculation. Every Slice in
 the Loaf shares that bus, so one laptop port may try to power them all. Power
 the Loaf first, or take the Slice out.
 
-1. **Check J201's polarity: BAT+ is pin 2, the screw nearer VSYS, the other
-   way round from J101 and J102.** Connect the battery to J201 through a fuse
-   at the pack, with short twisted leads, its cell taps to J202 and its NTCs to
-   J103 and J203. **With the protector fitted, never join BAT- to GND or to the
-   Loaf's supply negative: that bypasses it.**
-
-   **Switch the load off first. Plug J202 in last and unplug it first; never
+1. **Switch the load off first. Plug J202 in last and unplug it first; never
    loosen J201 while J202 is connected.** With J201 loose the board's current
    returns through the cell taps: about 0.12 A through R204 (100 Ω), which burns
    it and destroys U201. If VSYS stays off after J202 goes in,
    [clear the trip](#clearing-a-trip).
-2. Connect the panel to J101.
+
+   **Check J201's polarity: BAT+ is pin 2, the screw nearer VSYS, the other
+   way round from J101 and J102.** Connect the battery to J201 through a fuse
+   at the pack, with short twisted leads, its cell taps to J202 and its NTCs to
+   J103 and J203. **With the protector fitted, never join BAT- to GND or to the
+   Loaf's supply negative: that bypasses it.**
+2. Connect the panel to J101: 28 V open circuit and 4 A at most. A bench supply goes on
+   switched off, and is then raised from 0.
 3. Drive E_STOP (bus pin 6) HIGH to charge. LOW, or an open line, disables
    charging in hardware (Q103 and Q102 pull MPPSET low); VSYS stays live from
    the battery. The slice pulls the line to ground through R120 and R121
