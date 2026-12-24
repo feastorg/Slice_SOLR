@@ -109,6 +109,9 @@ over-voltage, sleep) or no battery is present.
 - Built: not yet built. The silkscreen title reads G3 r1 11-2026.
 - Assembly: snap the JLC panel's rails off and sand the edge before soldering
   the hand parts; a break-off tab sits partly in front of D1.
+- Stock at JLC on 2026-12-23: 100 of Q101 (SI7288DP, C126988) and 51 of U201
+  (BQ7791501, C2876947), enough for a small batch only. Check both before an
+  order.
 - Hand parts (11): A1, J1, J101-J103, J201-J203, D1, R106 and R206.
 - Inspect the solder joints of Q201, Q202 and Q104 on the first boards: their
   footprint is close to TI's land, not the same.

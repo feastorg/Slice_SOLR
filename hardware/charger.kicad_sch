@@ -8633,7 +8633,7 @@
 				)
 			)
 		)
-		(property "Value" "10u 7A IHLP2525CZ"
+		(property "Value" "10u 7.6A XAL6060"
 			(at 258 101.6 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8643,7 +8643,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Inductor_SMD:L_Vishay_IHLP-2525"
+		(property "Footprint" "Inductor_SMD:L_Coilcraft_XAL6060-XXX"
 			(at 254.0 101.6 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8676,7 +8676,7 @@
 				)
 			)
 		)
-		(property "MPN" "IHLP2525CZER100MA1"
+		(property "MPN" "XAL6060-103MEC"
 			(at 254.0 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -8687,7 +8687,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C511066"
+		(property "LCSC" "C5329540"
 			(at 254.0 101.6 0)
 			(hide yes)
 			(show_name no)
