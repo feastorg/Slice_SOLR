@@ -201,7 +201,8 @@ before you switch the Loaf off: other Slices may lack this protection.
    Loaf's supply negative: that bypasses it.**
 3. Connect the panel to J101: 28 V open circuit and 4 A at most. A bench supply goes on
    switched off, and is then raised from 0.
-4. Drive E_STOP (bus pin 6) HIGH to charge. LOW, or an open line, disables
+4. Drive E_STOP (bus pin 6) HIGH to charge. **Charging starts again by itself when a
+   stop is released.** LOW, or an open line, disables
    charging in hardware (Q103 and Q102 pull MPPSET low); VSYS stays live from
    the battery. The slice pulls the line to ground twice, through R120 and
    R121 at Q103 and through R1 and R4 at the buffer U202 (101 kΩ each, about 50 kΩ

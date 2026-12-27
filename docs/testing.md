@@ -11,21 +11,23 @@ The simulation is in the [README](../README.md#status).
 
 - **You need** a Nano with a test sketch, as there is no firmware: once a second it prints D2, D6, D7, A0
   and A1 over USB. All pins are plain inputs, with no pull-up and no output, so D1 stays dark. Two bench
-  supplies whose minuses are separate: **PV** (0 to 20 V, 2 A) and **BAT** (0 to 13 V, 3 A). A meter; an
+  supplies whose minuses are separate: **PV** (0 to 28 V, 2 A) and **BAT** (0 to 13 V, 4 A). A meter; an
   oscilloscope; 1 kΩ on two clip leads, the **stop lead**; 10 kΩ on two clip leads, the **clear lead**;
-  three 47 Ω, 1 W, 1 %; 5 Ω, 50 W on an aluminium plate, and a switch for 5 A DC; two 10 kΩ, 1 % in 2-pin
-  JST PH plugs, which stand in for the NTCs at 25 °C; a 4-pin JST XH plug with leads; an infrared camera or
-  a thermocouple.
-- **What can hurt:** the 5 Ω and its plate burn fingers. A reversed supply can destroy the board. Take rings
-  and watches off. Wear safety glasses.
+  three 47 Ω, 1 W, 1 %; two of the Loaf page's 8.2 Ω, 50 W on a metal plate, side by side as **the 4.1 Ω**,
+  and a switch for 5 A DC; two 10 kΩ, 1 % in 2-pin JST PH plugs, which stand in for the NTCs at 25 °C; a
+  4-pin JST XH plug with leads; an infrared camera or a thermocouple.
+- **What can hurt:** the 4.1 Ω and its plate burn fingers. A reversed supply can destroy the board. Take
+  rings and watches off. Wear safety glasses.
 - **Two grounds.** **GND** is TP105, J101 −, J102 − and J1 pins 1, 5 and 10. **BAT-** is J201 pin 1, J202
   pin 1 and BAT's minus. Joined, they bypass the protector. The computer earths GND through USB, so check
-  first that BAT's minus reads open to its earth terminal. The oscilloscope's ground goes only to GND. Never
-  join the minuses of PV and BAT.
+  first, with the supplies plugged in and their outputs off, that BAT's minus reads open to its earth
+  terminal and to PV's minus. The oscilloscope's ground goes only to GND. Never join the minuses of PV and
+  BAT.
 - **"Switch off"** means: stop lead off, PV down to 0 V and off, the load's switch open, BAT off, USB out.
   J102 falls under 1 V.
 - **If something smokes or gets hot: BAT and PV first, at their output switches, then USB.** The e-stop only
-  stops charging. J102 stays live from the battery and from the panel.
+  stops charging, and charging starts again by itself when the stop is released. J102 stays live from the
+  battery and from the panel.
 - **Always raise PV from 0,** and connect it switched off: a live plug rings far above its voltage.
 
 ## Before power
@@ -85,12 +87,16 @@ touch it. All other connectors are empty.
 
 **The protector alone.** Solder the three 47 Ω in series and take the XH leads from their ends and joints:
 pin 1 ("B-") at the bottom, then "1+", "2+", "3+" at the top. BAT's plus goes to the top and to J201 **BAT+,
-the screw nearer VSYS**, its minus to the bottom and to BAT-. Plug the second 10 kΩ into J203, then the XH
-plug into J202. Limit 0.2 A.
+the screw nearer VSYS**, its minus to the bottom and to BAT-. Plug the second 10 kΩ into J203. Limit 0.2 A.
+First leave J202 unplugged: raise BAT to 11.4 V and measure the XH plug from pin 1: about 3.8, 7.6 and
+11.4 V on pins 2, 3 and 4. Lower BAT to 0 and switch it off. Then plug it in. With everything connected, USB
+in and BAT still off, GND to BAT- must read above 100 kΩ. If not, something joins the two grounds: find it
+first.
 
 7. Raise BAT from 0 to 11.4 V. Each 47 Ω has 3.7 to 3.9 V. J102 may stay near 0 V: the protector saw the low
-   voltage on the way up and waits. **Clear it:** hold the clear lead from GND to BAT- for 5 s. J102 then
-   reads within 0.1 V of BAT, and GND to BAT- reads under 0.01 V. Take the clear lead off again.
+   voltage on the way up and waits. **Clear it:** hold the clear lead from GND to BAT- for 5 s, and take it
+   off again, each time: it joins the two grounds. J102 then reads within 0.1 V of BAT, and GND to BAT-
+   reads under 0.01 V.
    - J102 stays off: check J203's plug, the taps' order, U201, Q201 and Q202.
 8. **Limits.** Lower BAT slowly: J102 goes off when the lowest 47 Ω has 2.75 to 2.85 V. Back at 11.4 V it
    stays off until you clear it. Then raise BAT, never above 13 V: when the highest 47 Ω has 4.22 to 4.28 V,
@@ -100,53 +106,59 @@ plug into J202. Limit 0.2 A.
 9. **Its NTC.** Pull the plug out of J203: J102 goes off after about 5 s. Plug it in: J102 comes back, or
    after clearing.
    - If J102 stays on: check R218, which must be empty, and R215.
-10. **A load.** Switch off. 5 Ω from J102 + through the open switch to J102 −. Limit 3 A, BAT to 11.4 V,
-    clear. Close the switch: about 2.3 A flows, and J102 is within 0.15 V of J201. Open it after a minute.
+10. **A load.** Switch off. The 4.1 Ω from J102 + through the open switch to J102 −. Limit 4 A, BAT to
+    11.4 V, clear, clear lead off. Close the switch: about 2.8 A flows, and J102 is within 0.15 V of J201.
+    Open it after a minute.
     - More drop: a bad joint at Q104, Q201, Q202, F201 or J201.
 
-**Both together.** Switch off. The 5 Ω now goes across BAT's own terminals, not to the board, because a
-bench supply cannot take the charge current. BAT to 11.4 V, limit 3 A: it shows about 2.4 A. Clear. The 5 Ω
-stays on whenever PV is on.
+**Both together.** Switch off. The 4.1 Ω now goes across BAT's own terminals, not to the board, because a
+bench supply cannot take the charge current. BAT to 11.4 V, limit 4 A: it shows about 2.9 A. Clear, clear
+lead off. The 4.1 Ω stays on whenever PV is on.
 
 11. PV on J101, limit 0.5 A, up to 20 V, stop lead on: D6 = 0, PV is pulled down to 17.4 to 18.8 V and holds
     there, and BAT's current falls by about 0.7 A (calculated). That is the panel regulation. Then limit
     2 A: PV is back at 20 V and gives about 1.3 A (calculated), and BAT shows 1.9 to 2.1 A less than before:
     the charge current.
     - PV falls far under 17 V: check R117 and R119. Other current: R106. BAT rises above 11.6 V: PV off, the
-      5 Ω is loose.
+      4.1 Ω is loose.
 12. **The end of the charge.** Raise BAT slowly: its current climbs back between 12.06 and 12.47 V at J201,
     and then D7 = 0 and D6 = 1. **Stop at 12.5 V.** Lower BAT to 11.4 V: D6 = 0 again.
     - Still charging at 12.5 V: PV off. Never connect a pack. Check R110, R113 and R115.
 13. **The charger's NTC.** Pull the plug out of J103: D6 = 1, and BAT's current goes back up. Plug it in: it
     charges again. Then PV down to 0 V: J102 falls from about 19.6 to 11.4 V and stays there.
     - Charging goes on without J103: check JP101. J102 at 0 V: check U102 and Q104.
+14. **The highest input.** Nothing on J102. Charging as in step 11, raise PV slowly to 28 V, **never
+    higher,** for one minute: it charges on, and J102 reads 27.4 to 27.8 V. The oscilloscope on TP101, its
+    ground on TP105: write the peak down. Then set PV back to 20 V.
+    - Peaks above 36 V, which is my limit (Q101 takes 40 V): PV down at once, and use no panel above 20 V.
 
 ## E-stop
 
-14. PV up, charging. Take the stop lead off J1: D2 = 0, D6 = 1, and BAT's current goes back up at once.
+15. PV up, charging. Take the stop lead off J1: D2 = 0, D6 = 1, and BAT's current goes back up at once.
     **J102 stays live.** Put it back: **charging starts again by itself.** That is how the board is made:
     the stop holds only while it is pressed.
     - Charging goes on: Q102, Q103 and R118. TP102 must be under 0.075 V in a stop.
-15. **On a Loaf** with its e-stop wired and no other Slice in it. Switch off and empty J101 to J203. Seat
+16. **On a Loaf** with its e-stop wired and no other Slice in it. Switch off and empty J101 to J203. Seat
     the Slice with the Loaf off. Loaf on, then USB: D2 = 0 with the stop pressed, 1 when released. USB out
     **first**, then the Loaf off.
 
 ## At its limits
 
-16. **Heat.** The setup of step 11, 2 A charging, for 30 minutes, or until nothing rises by more than 1 °C
+17. **Heat.** The setup of step 11, 2 A charging, for 30 minutes, or until nothing rises by more than 1 °C
     in 5 minutes. Stay beside it. Read D101, Q101, L101, R106 and U101. **PV off at 90 °C on any of them,**
     which is my limit. Use an infrared camera, or a thermocouple under insulating tape: Q101 and L101 carry
     the switching voltage.
-    - In both cases switch off, let the plate cool, and take the 5 Ω, the 47 Ω, the plugs and all leads off.
+    - In both cases switch off, let the plate cool, and take the 4.1 Ω, the 47 Ω, the plugs and all leads
+      off.
 
-**If you have an electronic load** for 40 W, it can replace the 5 Ω, in constant current. Connect it with
+**If you have an electronic load** for 40 W, it can replace the 4.1 Ω, in constant current. Connect it with
 everything off, plus to J102 + (step 10) or to BAT's plus (from step 11 on). In step 10 set 0 A before you
-clear and after every trip, then go up slowly to 2.3 A. Across BAT set 2.4 A before PV comes up. The
-readings stay the same.
+clear and after every trip, then go up slowly to 2.8 A. Across BAT set 2.8 A before PV comes up. The
+readings stay the same. From step 11 on its minus sits on BAT-: it must not be earthed.
 
-**A board that passes this page is still not ready for** a lithium pack, a panel, more than 3 A, 28 V input,
-a short, a reversed connection, or running unattended. The status LED and the I2C bus are not tested either.
-The [bench tests](../README.md#bench-tests) come first.
+**A board that passes this page is still not ready for** a lithium pack, a panel, more than 3 A, 28 V input
+for longer, a short, a reversed connection, or running unattended. The status LED and the I2C bus are not
+tested either. The [bench tests](../README.md#bench-tests) come first.
 
 ## Results
 
@@ -157,8 +169,9 @@ The [bench tests](../README.md#bench-tests) come first.
 | 4: peak on +5V | under 5.5 V | | |
 | 6: BAT+ without a battery, highest | under 12.6 V | | |
 | 8: cell voltage at under- and over-voltage | 2.75 to 2.85 V, 4.22 to 4.28 V | | |
-| 10: J201 to J102 at 2.3 A | under 0.15 V | | |
+| 10: J201 to J102 at 2.8 A | under 0.15 V | | |
 | 11: panel regulation, charge current | 17.4 to 18.8 V, 1.9 to 2.1 A | | |
 | 12: end of charge at J201 | 12.06 to 12.47 V | | |
-| 16: D101, Q101, L101, R106, U101 | under 90 °C | | |
-| 5, 7, 9, 13, 14 and 15: as written | yes | | |
+| 14: TP101's peak at 28 V | under 36 V | | |
+| 17: D101, Q101, L101, R106, U101 | under 90 °C | | |
+| 5, 7, 9, 13, 15 and 16: as written | yes | | |
