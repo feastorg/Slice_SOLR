@@ -8,13 +8,30 @@ description: "First power-up and results."
 The board is not built, so nothing has been measured. If a step fails, switch off, do what it says, and
 repeat it before you go on. **No lithium pack goes on during this page:** a bench supply stands in for it.
 
-- **You need** a Nano with a test sketch, as there is no firmware: once a second it prints D2, D6, D7, A0
-  and A1 over USB. All pins are plain inputs, with no pull-up and no output, so D1 stays dark. Two bench
-  supplies whose minuses are separate: **PV** (0 to 28 V, 2 A) and **BAT** (0 to 13 V, 4 A). A meter; an
-  oscilloscope; 1 kΩ on two clip leads, the **stop lead**; 10 kΩ on two clip leads, the **clear lead**;
-  three 47 Ω, 1 W, 1 %; two of the Loaf page's 8.2 Ω, 50 W on a metal plate, side by side as **the 4.1 Ω**,
-  and a switch for 5 A DC; two 10 kΩ, 1 % in 2-pin JST PH plugs, which stand in for the NTCs at 25 °C; a
-  4-pin JST XH plug with leads; an infrared camera or a thermocouple.
+- **Sketch:** steps 1 to 3 need none. From step 4 on use the one in [`firmware/`](../firmware/). It has not
+  run on a board yet. From the repo's root, `pio run -d firmware -t upload` builds it and loads it. Then
+  `pio device monitor -d firmware` shows what it prints, at 115200 baud. Opening the monitor usually resets
+  the Nano, which changes nothing on the board: the Nano switches nothing here, and the sketch takes no
+  commands.
+  - It prints one line a second:
+
+    ```text
+    D2=1 D6=0 D7=1 A0=568 A1=324
+    ```
+
+    D2 is 0 in a stop. D6 is 0 while it charges, D7 when the charge is complete. A0 is the panel, A1 the
+    battery, both in ADC counts, 1023 at the Nano's +5V. The counts in the steps are for USB alone, 4.3 to
+    4.9 V.
+  - On the desk, with the Nano alone, every input is open, so any values are right: only the line has to
+    come. In the board, on USB alone and with nothing connected, it shows D2=0, D6=1, D7=1, and A0 and A1
+    near 0.
+  - The LED is blue for the first second, then red while D2 is 0, else green. Without the stop lead red is
+    right. It shows the stop line, not the charger.
+- **You need** a Nano; two bench supplies whose minuses are separate: **PV** (0 to 28 V, 2 A) and **BAT** (0
+  to 13 V, 4 A). A meter; an oscilloscope; 1 kΩ on two clip leads, the **stop lead**; 10 kΩ on two clip
+  leads, the **clear lead**; three 47 Ω, 1 W, 1 %; two of the Loaf page's 8.2 Ω, 50 W on a metal plate, side
+  by side as **the 4.1 Ω**, and a switch for 5 A DC; two 10 kΩ, 1 % in 2-pin JST PH plugs, which stand in
+  for the NTCs at 25 °C; a 4-pin JST XH plug with leads; an infrared camera or a thermocouple.
 - **What can hurt:** the 4.1 Ω and its plate burn fingers. A reversed supply can destroy the board. Take
   rings and watches off. Wear safety glasses.
 - **Two grounds.** **GND** is TP105, J101 −, J102 − and J1 pins 1, 5 and 10. **BAT-** is J201 pin 1, J202
@@ -63,9 +80,10 @@ touch it. All other connectors are empty.
 4. Switch off and put the Nano in, its USB socket over the word "USB". USB in, 12 V off: +5V reads 4.3 to
    4.9 V (calculated). Oscilloscope on +5V, single shot, trigger at 5.3 V. Set 12 V and switch it on: the
    peak stays under 5.5 V. Switch it off, wait 10 s, and repeat with the trigger halfway between the two
-   readings of +5V: it must fire, or the first result proves nothing. The sketch prints D2 = 0, as the stop
-   line is open.
-   - Above 5.5 V: check R2 and R3. D2 = 1: check U202 and R4. Nothing goes on until that is found.
+   readings of +5V: it must fire, or the first result proves nothing. Load the sketch: it prints D2 = 0, and
+   the LED is red, as the stop line is open.
+   - Above 5.5 V: check R2 and R3. D2 = 1: check U202 and R4. Nothing goes on until that is found. LED dark:
+     check D1.
    - In both cases switch off and take the wires off J1. From here on USB feeds the Nano.
 
 ## Functions
@@ -74,13 +92,13 @@ touch it. All other connectors are empty.
 
 5. PV to J101: plus to "+", minus to "−", limit 0.2 A. Raise it from 0 to 20 V, stop lead not connected.
    Against GND: J102 + reads 19.4 to 19.8 V, JP102's pad at the arrow 3.27 to 3.33 V, TP103 1.91 to 1.98 V,
-   A0 2.5 to 2.7 V, and TP102 under 0.075 V.
+   A0 2.5 to 2.7 V, and TP102 under 0.075 V. The sketch prints A0 = 520 to 645.
    - J102 at 0 V: PV reversed, or D101. TP103 off: J103's plug, R109, R112. TP102 higher: Q102, Q103; the
      stop does not work.
 6. Clip the stop lead from the Nano's 5V pin through its 1 kΩ to J1 pin 6 ("ESTOP"), and check that it
-   touches no other pin. D2 = 1, and TP102 reads 1.32 to 1.37 V. The charger looks for a battery: J201 BAT+
-   against GND swings between about 9 and 12 V, every second or two. **It never passes 12.6 V** on the
-   oscilloscope.
+   touches no other pin. D2 = 1, the LED is green, and TP102 reads 1.32 to 1.37 V. The charger looks for a
+   battery: J201 BAT+ against GND swings between about 9 and 12 V, every second or two. **It never passes
+   12.6 V** on the oscilloscope.
    - Above 12.6 V: never connect a pack. Check R110, R113 and R115. No swing: U101, Q101, L101 and R106.
    - Then switch off, PV off J101.
 
@@ -120,7 +138,7 @@ Stop lead on. Only then PV, from 0.
 11. PV on J101, limit 0.5 A, up to 20 V, stop lead on: D6 = 0, PV is pulled down to 17.4 to 18.8 V and holds
     there, and BAT's current falls by about 0.7 A (calculated). That is the panel regulation. Then limit 2
     A: PV is back at 20 V and gives about 1.3 A (calculated), and BAT shows 1.9 to 2.1 A less than before:
-    the charge current.
+    the charge current. A1 = 300 to 365 (calculated, for 11.4 V).
     - PV falls far under 17 V: check R117 and R119. Other current: R106. BAT rises above 11.6 V: PV off, the
       4.1 Ω is loose.
 12. **The end of the charge.** Raise BAT slowly: its current climbs back between 12.06 and 12.47 V at J201,
@@ -139,13 +157,13 @@ Stop lead on. Only then PV, from 0.
 
 ## E-stop
 
-15. **Start again as in step 11, PV at 20 V, charging.** Take the stop lead off J1: D2 = 0, D6 = 1, and
-    BAT's current goes back up at once. **J102 stays live.** Put it back: **charging starts again by
-    itself.**
+15. **Start again as in step 11, PV at 20 V, charging.** Take the stop lead off J1: D2 = 0, the LED is red,
+    D6 = 1, and BAT's current goes back up at once. **J102 stays live.** Put it back: green, and **charging
+    starts again by itself.** That is the hardware: no sketch can hold it off.
     - Charging goes on: Q102, Q103 and R118. TP102 must be under 0.075 V in a stop.
 16. **On a Loaf** with its e-stop wired and no other Slice in it. Switch off and empty J101 to J203, **J202
-    before J201**. Seat the Slice with the Loaf off. Loaf on, then USB: D2 = 0 with the stop pressed, 1 when
-    released. USB out **first**, then the Loaf off.
+    before J201**. Seat the Slice with the Loaf off. Loaf on, then USB: D2 = 0 and red with the stop
+    pressed, 1 and green when released. USB out **first**, then the Loaf off.
 
 ## At its limits
 
@@ -165,8 +183,8 @@ clear and after every trip, then go up slowly to 2.8 A. Across BAT set 2.8 A bef
 board seems to work. With a new fuse, repeat the last row of step 2 and steps 7 and 8 before a pack goes on.
 
 **A board that passes this page is still not ready for** a lithium pack, a panel, more than 3 A, 28 V input
-for longer, a short, a reversed connection, or running unattended. The status LED and the I2C bus are not
-tested either. The [bench tests](../README.md#bench-tests) come first.
+for longer, a short, a reversed connection, or running unattended. The I2C bus is not tested either. The
+[bench tests](../README.md#bench-tests) come first.
 
 ## Results
 

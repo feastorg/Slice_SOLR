@@ -257,11 +257,15 @@ Settings:
 The [design study](documentation/design-study.md) gives the requirements, the
 EVM values and every change from them, with datasheet citations.
 
-Firmware: none yet (`firmware/` holds a placeholder).
+Firmware: `firmware/` holds a sketch for the bench, not a product. Once a second it
+prints the stop line, the charge status and the panel and battery readings, for
+[Testing](docs/testing.md). It has not run on hardware. The Nano switches nothing on
+this board: it cannot stop the charger, nor keep it off after a stop.
 
-**D2 is the stack's e-stop.** Never make it an output and never switch its pull-up on:
-U202 keeps such a sketch from holding the other Slices at run, but this Slice would no
-longer see a stop. Do not run example sketches that use pins 2 to 5: D3, D4 and D5 are
-INT, SYNC and the status LED. The charger has its own path from the line (Q103) and
-still stops.
+**D2 is the stack's e-stop.** Never make it an output and never switch its pull-up
+on: U202 keeps such a sketch from holding the other Slices at run, but this Slice
+would no longer see a stop. Do not run example sketches that use pins 2 to 7: D3, D4
+and D5 are INT, SYNC and the status LED, and D6 and D7 are the charger's status
+outputs. Driven HIGH, they can damage it. The charger has its own path from the line
+(Q103) and still stops.
 ([Slice firmware](https://github.com/feastorg/bread-infra/blob/main/spec/slice/firmware.md#e-stop-input))
