@@ -146,10 +146,10 @@ Stop lead on. Only then PV, from 0.
 
 ## At its limits
 
-17. **Heat.** Back on the bench: J201 before J202, the 10 kΩ plugs in J103 and J203, the rest as in step
-    11. 2 A charging, for 30 minutes, or until nothing rises by more than 1 °C in 5 minutes. Stay beside it.
-        Read D101, Q101, L101, R106 and U101. **PV off at 90 °C on any of them,** which is my limit. A
-        thermocouple goes under insulating tape.
+17. **Heat.** Back on the bench, everything off: J201 before J202, the 10 kΩ plugs in J103 and J203. Start
+    as in step 11 and charge with 2 A for 30 minutes, or until nothing rises by more than 1 °C in 5 minutes.
+    Stay beside it. Read D101, Q101, L101, R106 and U101. **PV off at 90 °C on any of them,** which is my
+    limit. A thermocouple goes under insulating tape.
     - In both cases switch off, let the plate cool, and take the 4.1 Ω, the 47 Ω, the plugs and all leads
       off.
 
