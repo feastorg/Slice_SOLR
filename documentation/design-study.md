@@ -13,6 +13,8 @@ is still open.
 | [EVM] | BQ24650EVM user guide, SLUU444A (HPA639 A, rev. October 2010) |
 | [XAL] | Coilcraft XAL60xx datasheet, Document 887 (rev. February 2026) |
 | [PROT] | BQ77915 datasheet, SLUSCU0L (rev. August 2023) |
+| [FUSE] | Littelfuse MINI 32 V blade fuse datasheet, 297 series (rev. 2024-09-27) |
+| [HOLD] | Keystone 3568 drawing (rev. E, 2023-05-17) |
 | [SI1] | bread-infra `spec/slice/slice-interface-1.md` |
 | [SI2] | bread-infra `rfcs/0001-slice-interface-2/06-power.md` (draft) |
 | [REV-A] | `documentation/reviews/2025-03-29-motakabbir/README.md` |
@@ -97,7 +99,8 @@ the saturation current, and I have not read its datasheet.
 - **Status.** The EVM's STAT LEDs (D4/D5, R20/R21) become 10 kΩ pull-ups to
   5 V, read by the Nano on D6/D7.
 - **Battery fuse.** F201 in series with battery + at J201, for a reversed or
-  shorted pack when the protector is left off.
+  shorted pack when the protector is left off. A 10 A MINI blade fuse in a holder, so
+  that it can be changed without soldering.
 - **Mechanics.** The EVM's terminal blocks, jumpers and 3 × 3 in, 4-layer
   board become the slice format. Test points stay only where they would be
   probed. From the [EVM] layout guideline (p.9) the board keeps thermal pad
@@ -250,8 +253,8 @@ recommendation; TI states no maximum. The longer time constant costs:
   capacitor holds VDD up.
 - Plugging in the pack puts 13 mA through R205, falling away in some 10 ms.
 
-F201 may open first and end this sooner, so its breaking capacity (#8) counts
-with the protector fitted too. A current-stepped bench test must settle it.
+These runs leave F201 closed. Two more in the same file let it melt: see F201 below. A
+current-stepped bench test must settle it.
 
 **Load detection.** After a UV, OCD or SCD trip U201 waits for its LD pin to
 fall below 1.25 to 1.35 V. With both FETs off the board's own load pulls GND
@@ -274,11 +277,73 @@ reverse current within 0.75 µs and draws 80 µA (130 µA at most).
 rise at 50 to 95 °C/W. A panel cannot exceed its short-circuit current, so I
 rate the input at 4 A and nothing on the board cuts it.
 
-**F201** (10 A) covers a short ahead of the protector and is the only cut on
-the board when the protector is left off. A fuse is not run at its rating for
-long: common practice is about 75 % of it, 7.5 A here, less when hot. At the
-5 A rating it has margin. Between about 7 and 8.5 A, where OCD1 may not trip,
-it may age or open, which fails safe. Its breaking capacity is open (#8).
+**F201** covers a short ahead of the protector and is the only cut on the board when the
+protector is left off. It is a 10 A MINI blade fuse (Littelfuse 0297010, red) in a
+Keystone 3568 holder. It may carry 8.6 A at 40 °C and 8.0 A at 60 °C, from typical
+derating curves with a 20 % margin ([FUSE] p.3). At the 5 A rating it has margin. A long
+overload near 8.5 A, where OCD1 may not trip, may age or open it in warm air, which fails
+safe. [HOLD] gives no current rating and no contact resistance, so the bench must show
+that the holder stays cool.
+
+*What F201 can break.* 1000 A at 32 V DC ([FUSE] p.1). A lower voltage is easier to break,
+so that holds at 12.6 V. The NANO2 451 I had drawn before breaks 400 A at 32 V DC. The
+fault current depends on the pack, its leads and where the short is:
+
+| Pack, leads and F201 | Short at VSYS OUT, through the board (model, 12.2 V) | Short right behind F201 (12.6 V, nothing else in the path) |
+| --- | --- | --- |
+| 55 mΩ | about 165 A | 229 A |
+| 25 mΩ | 276 A at turn-off | 504 A |
+| 12.6 mΩ | not modelled | 1000 A, the rating |
+
+F201 itself is 7.42 mΩ cold ([FUSE] p.2), so the rating holds while the pack and its leads
+have about 5 mΩ or more. I do not know the pack, so the 55 and 25 mΩ are assumptions. The
+fuse at the pack stays required: it also covers the leads.
+
+*Which opens first.* F201's typical melting I²t is 122 A²s ([FUSE] p.2). U201's short trip
+acts after 0.53 to 1.45 ms:
+
+| Current | F201 melts after | First to open |
+| --- | --- | --- |
+| 165 A | 4.5 ms | U201 |
+| 276 A | 1.6 ms | U201, with little to spare |
+| 290 to 480 A | 1.45 to 0.53 ms | either |
+| over 480 A | under 0.53 ms | F201 |
+
+The sheet gives no tolerance for the I²t, so the limits are not sharp. It takes the I²t
+from the breaking test, at high current. Its time table (600 % in 0.03 to 0.1 s, p.3)
+gives 108 to 360 A²s at 60 A. At a few hundred amperes F201 may be slower than that, so
+Q201 may have to cut more.
+
+*What that means for the FETs.* The NANO2's 26.5 A²s melted earlier. `hard_short.py`, runs
+`fuse` and `vbat`, compares the two with 3 µH, the fitted parts at their worst, and U201
+at 0.53 / 0.96 / 1.45 ms. Junction rise of Q201, over the case:
+
+| Short, pack with leads and fuse | NANO2 451, 10 A | MINI, 10 A |
+| --- | --- | --- |
+| VSYS OUT, 55 mΩ | 41 / 43 / 9 °C | 41 / 43 / 46 °C |
+| VSYS OUT, 25 mΩ | 12 / 12 / 12 °C | **110 / 117 / 125 °C** |
+| VSYS OUT, 25 mΩ, 1 µH | – | 57 / 66 / 74 °C |
+| right behind F201, 55 mΩ | 52 / 9 / 9 °C | 52 / 56 / 59 °C |
+| right behind F201, 25 mΩ | 13 / 13 / 13 °C | **155 / 164 / 44 °C** |
+
+The 25 mΩ include both fuses, so only a strong pack on short leads comes near it, and then
+the inductance is low too. The 1 µH row is the run `fuse` with `ltot` set to 1 µH.
+
+So **with a stiff pack Q201 is worse off with the MINI**: the NANO2 melted after 0.35 to
+0.45 ms and Q201 never had to cut the current. With the MINI it does, at 38 V with a short
+at VSYS OUT, and right behind F201 at 40 V, in avalanche, and about ten times over TI's
+100 µs curve. From a warm case both pass its 150 °C limit. Q202 only conducts, and heats
+by up to 46 °C at VSYS OUT and 65 °C right behind F201, against 12 to 14 °C. In return
+F201 can break the current of nearly any pack: if Q201 fails shorted, F201 is left to
+open. I have not shown that nothing else is damaged by then.
+
+*The holder.* The blades are 7.5 mm long and the holder is 7.37 mm high ([FUSE] p.2,
+[HOLD]), so their tips can touch the board. Under the holder the top copper therefore
+carries only VBAT on one side and BAT+ on the other, with 3 mm bare between them, and no
+via and no other track. A tip can land up to 1.3 mm off if the fuse leans by 10°; from a
+straight blade it is at least 2.7 mm to copper of any other net. Two rule areas and a
+design rule keep it so: DRC fails if another pour comes back under the holder. With the
+fuse in, it stands 16.3 mm off the board.
 
 **VSYS OUT.** The panel through D101 (4 A) and the battery through Q104 (up to
 8.5 A) add up to 12.5 A at J102, and nothing cuts the sum. 5 A is the rating
@@ -308,12 +373,17 @@ D101: 28 V and 12.6 V make 40.6 V, over its 40 V. A reversed pack is not proven
 safe: with the protector fitted the FETs' state and the currents through
 U201's and U101's pins are not worked out, and without it only F201 acts.
 
-The narrowest copper in the path is 1.6 mm, for about 1 mm between R206 and
-Q201, then 2.2 mm between F201 and Q104.
+The narrowest copper in the battery path is about 3 mm, between R206 and Q201; it was
+1.6 mm there, and 2.2 mm between F201 and Q104. I solved the current's spread in each pour
+on a 0.05 mm grid. Where it crowds most, off the pads, it is as dense as in an even strip
+of 2.4 mm. By Onderdonk's formula such a strip of 1 oz copper melts at about 570 A²s
+(before: 1.5 mm and 220 A²s). F201's 122 A²s heat it by about 110 °C.
 
 ## Open
 
-- F201's breaking capacity at 12.6 V DC against the pack's fault current (#8).
+- The pack itself: its resistance and its short-circuit current are not known. A stiff
+  one can cost Q201 in a hard short, as F201 shows above.
+
 - The bench tests in the [README](../README.md#bench-tests), first of all the
   temperatures and the hard short (#7).
 - Capacitance of C205 at 12 V bias.

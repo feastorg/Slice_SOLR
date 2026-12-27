@@ -17,7 +17,7 @@ and the panel and battery voltages over the BREAD bus, and runs from the bus
 | Battery | 3S Li-ion, charge to 12.25 V (4.08 V/cell; 4.18 V at most, for 0 to 85 °C at the charger IC), 2.0 A |
 | Temperature (103AT NTC on J103) | starts a charge from 0.5 to 40.7 °C; continues up to 44.2 °C |
 | Protection (BQ7791501) | OV 4.25 V, UV 2.8 V per cell; charge over-current 4 A; discharge 7 A after 180 ms, 12 A after 180 ms, 24 A (short) after 0.96 ms. [Clearing a trip](#clearing-a-trip) takes the charger |
-| Power paths | 5 A continuous on battery, 5 A in total at VSYS OUT, 4 A on PV IN, at 40 °C air; calculated, not measured. Battery fused (F201, 10 A). See [Load limit](#load-limit) |
+| Power paths | 5 A continuous on battery, 5 A in total at VSYS OUT, 4 A on PV IN, at 40 °C air; calculated, not measured. Battery fused (F201, a 10 A MINI blade fuse). See [Load limit](#load-limit) |
 
 The charge voltage is 12.25 V rather than the EVM's 12.58 V so the charger's
 worst case stays under the protector's 4.25 V over-voltage trip
@@ -63,9 +63,9 @@ regulator in between.
 At 40 °C air, calculated and not yet measured:
 
 - **Battery: 5 A continuous.** The protector cuts an overload somewhere from
-  5.5 to 8.5 A. The FETs and copper carry 8.5 A, but F201 is a 10 A fuse, and
-  a fuse is not run at its rating for long: about 75 % of it is the usual
-  practice. Between about 7 and 8.5 A it may age or open, which fails safe.
+  5.5 to 8.5 A. The FETs and copper carry 8.5 A. F201 may carry 8.6 A at 40 °C and
+  8.0 A at 60 °C by its maker's typical curve, so a long overload near 8.5 A in warm
+  air may age or open it, which fails safe.
 - **VSYS OUT: 5 A in total.** The panel (4 A) and the battery (up to 8.5 A)
   together could reach 12.5 A there, and nothing cuts that.
 - **PV IN: 4 A.** D101, a Schottky diode, sets this limit. Use a panel whose
@@ -73,18 +73,37 @@ At 40 °C air, calculated and not yet measured:
 - **A pack with its own BMS** (U201 not fitted) has only F201 on this board.
   Its BMS must cut at 8.5 A or less.
 
-F201's breaking capacity is not confirmed yet
-([#8](https://github.com/feastorg/Slice_SOLR/issues/8)). In a hard short it may
-open before the protector does, so this matters with the protector fitted too.
+**F201 is a 10 A MINI blade fuse, red, in a holder.** Buy Littelfuse 0297010.L (box of
+50) or 0297010.H (100); the holder is Keystone 3568. It has no polarity. **Any MINI up
+to 30 A fits the holder: put in nothing but 10 A.** Change it with the load off and the
+pack unplugged, J202 first, then J201, and find out first why it opened.
 
-**A fuse rated for the pack's short-circuit current is required at the pack.**
+**After F201 has opened, Q201 may be shorted, and the protector then no longer cuts a
+discharge,** although the board seems to work. Before a pack goes on again, repeat step 2
+(GND to BAT-, both ways) and steps 7 and 8 of the [first
+power-up](docs/testing.md#before-power) with a bench supply. If J102 does not go off at
+the under-voltage, replace Q201 and Q202.
+
+It breaks up to 1000 A at 32 V DC (Littelfuse 297 data sheet, revised 2024-09-27,
+page 1), so also at the pack's 12.6 V. A pack passes that only if it has less than about
+5 mΩ together with its leads. In a hard short below about 290 A the protector opens
+before F201 does, by the fuse's typical figure, and above about 480 A F201 opens first.
+At a few hundred amperes F201 may be slower than that, so Q201 may have to cut more.
+
+**A fuse rated for the pack's short-circuit current is required at the pack,** whatever
+F201 can break: an in-line car-fuse holder close to the pack's plus. It covers the leads
+too, which F201 does not.
+
 The board is not shown to survive a hard short, and nothing about one has been
 measured. In my model, at about 165 A with up to 3 µH of battery lead, the FETs'
 VDS and VGS stay inside their limits, but Q201's turn-off passes TI's 100 µs
 safe-area curve for about 20 µs. The model also assumes that C205 keeps 2 µF of
-its 10 µF at 12 V. A stiffer pack or longer leads go past the limits.
+its 10 µF at 12 V. A stiffer pack or longer leads go past the limits: at 276 A
+and 3 µH Q201 heats by up to 125 °C as it cuts the current, and F201 is too slow to spare
+it. At 1 µH it is up to 74 °C.
 
-**Keep the battery leads short and twist them together:** a metre or less.
+**Keep the battery leads short and twist them together: half a metre or less,** and with
+a strong RC pack as short as you can.
 Two loose leads of a metre each come to about 3 µH.
 
 Keep capacitance added on VSYS under about 2000 µF. Charging more can look like
@@ -133,7 +152,8 @@ over-voltage, sleep) or no battery is present.
 - Stock at JLC on 2026-12-23: 100 of Q101 (SI7288DP, C126988) and 51 of U201
   (BQ7791501, C2876947), enough for a small batch only. Check both before an
   order.
-- Hand parts (11): A1, J1, J101-J103, J201-J203, D1, R106 and R206.
+- Hand parts (12): A1, J1, J101-J103, J201-J203, D1, R106, R206 and F201, the holder,
+  with its fuse.
 - Inspect the solder joints of Q201, Q202 and Q104 on the first boards: their
   footprint is close to TI's land, not the same.
 - Tested: no bench records yet; see [Bench tests](#bench-tests). A SPICE
@@ -143,9 +163,8 @@ over-voltage, sleep) or no battery is present.
   window, the sense scaling, the trip currents and the E_STOP chain; it does
   not cover switching, loop stability or timers. `hardware/sim/hard_short.py`
   is a separate estimate of a hard short, from my own model.
-- Known issues: [open issues](https://github.com/feastorg/Slice_SOLR/issues),
-  including [#8](https://github.com/feastorg/Slice_SOLR/issues/8) (F201's
-  breaking capacity).
+- Known issues: [open issues](https://github.com/feastorg/Slice_SOLR/issues). The board
+  is not shown to survive a hard short; see [Load limit](#load-limit).
 
 ## Bench tests
 
@@ -161,10 +180,12 @@ before J202, and J202 comes out before J201.
 3. Recovery from each trip, by the charger and by disconnecting the pack in the order
    given in [Clearing a trip](#clearing-a-trip): load off, J202, J201.
 4. Temperatures of Q201, Q202, Q104, D101 and F201 at 5, 7 and 8.5 A on the
-   battery path, and of D101 at 4 A from the panel side.
+   battery path, and of D101 at 4 A from the panel side. F201 is the fuse and its
+   holder's pins: the holder's drawing gives no current rating.
 5. A hard short with the current stepped up from a limited source, with VDS
    and VGS of Q201 and Q202 on a scope. Use differential probes: a scope's
-   ground clip on Q201's source joins BAT- to ground.
+   ground clip on Q201's source joins BAT- to ground. Note whether F201 opened, and
+   fit a new one after each short, open or not.
 6. Last, and only on a board you can lose: a reversed pack at J201, with J202 and the
    panel unplugged, from a supply limited to 20 mA. It takes U201 outside its ratings.
    With J202 plugged in, about 0.13 A destroys R204 and U201.
@@ -196,9 +217,9 @@ before you switch the Loaf off: other Slices may lack this protection.
 
    **Check J201's polarity: BAT+ is pin 2, the screw nearer VSYS, the other
    way round from J101 and J102.** Connect the battery to J201 through a fuse
-   at the pack, with short twisted leads, its cell taps to J202 and its NTCs to
-   J103 and J203. **With the protector fitted, never join BAT- to GND or to the
-   Loaf's supply negative: that bypasses it.**
+   at the pack, in an in-line car-fuse holder, with short twisted leads, its cell
+   taps to J202 and its NTCs to J103 and J203. **With the protector fitted, never join BAT- to GND
+   or to the Loaf's supply negative: that bypasses it.**
 3. Connect the panel to J101: 28 V open circuit and 4 A at most. A bench supply goes on
    switched off, and is then raised from 0.
 4. Drive E_STOP (bus pin 6) HIGH to charge. **Charging starts again by itself when a

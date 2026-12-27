@@ -18,6 +18,7 @@ hardware:
     form_factor: nano
   core: v1
   heights:
+    F201: 16.3 # with the fuse in, the model shows the empty holder (Keystone 3568, Littelfuse 297)
     Q101: 1.12 # PowerPAK SO-8 dual, at most (Vishay SI7288DP)
     U101: 1.0 # RVA package, at most (TI BQ24650)
 interfaces:

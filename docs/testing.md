@@ -32,8 +32,8 @@ repeat it before you go on. **No lithium pack goes on during this page:** a benc
 ## Before power
 
 1. **Look.** Lay the board on something that does not conduct, Nano out. R217 is empty. JP101 and JP102 are
-   bridged at 1-2. The bands of D101 to D104 are as on the silkscreen. Q104, Q201 and Q202: solder on every
-   pin, no bridges.
+   bridged at 1-2. F201 holds a **red 10 A** MINI fuse, pushed home; any other fits too, and is wrong. The
+   bands of D101 to D104 are as on the silkscreen. Q104, Q201 and Q202: solder on every pin, no bridges.
 2. **Measure,** meter on ohms. A climbing reading can take a minute.
 
    | Red lead | Black lead | Good | If not |
@@ -43,7 +43,9 @@ repeat it before you go on. **No lithium pack goes on during this page:** a benc
    | U1 pin 1 (back, at `*`), on the pin itself | +5V | under 1 Ω | open: solder it. Without it +5V follows the 12 V |
    | J101 + | GND | climbs above 10 kΩ | near 0: a short |
    | J102 + | GND | climbs above 10 kΩ | near 0: a short, or D103 or D104 reversed |
-   | J201 BAT+ | BAT- | climbs above 10 kΩ | near 0: a short at C205 or U201 |
+   | J201 BAT+ | each of the two test points on top of the fuse F201 | under 1 Ω | open: the fuse, or its holder's pins |
+   | either test point of F201 | GND | climbs above 10 kΩ | near 0: pull the fuse. If that clears it, a blade touches the board |
+   | either test point of F201 | BAT- | climbs above 10 kΩ | near 0: the same, or a short at C205 or U201 |
    | GND, then again with the leads swapped | BAT- | climbs above 10 kΩ both ways | near 0: R217 is bridged, or Q201 or Q202 is shorted. The protector would do nothing |
 
 ## First power
@@ -107,7 +109,8 @@ conduct through the 47 Ω: that reads low and is no fault.
 10. **A load.** Switch off. The 4.1 Ω from J102 + through the open switch to J102 −. Limit 4 A, BAT to 11.4
     V, clear, clear lead off. Close the switch: about 2.8 A flows, and J102 is within 0.15 V of J201. Open
     it after a minute.
-    - More drop: a bad joint at Q104, Q201, Q202, F201 or J201.
+    - More drop: read across the two test points of F201. Above 0.05 V it is the fuse. Otherwise a bad joint
+      at Q104, Q201, Q202, F201's holder or J201.
 
 **Both together.** Switch off. The 4.1 Ω now goes straight across BAT's own terminals, without the switch
 and not to the board, because a bench supply cannot take the charge current. It stays on whenever PV is on.
@@ -157,6 +160,9 @@ Stop lead on. Only then PV, from 0.
 everything off, plus to J102 + (step 10) or to BAT's plus (from step 11 on). In step 10 set 0 A before you
 clear and after every trip, then go up slowly to 2.8 A. Across BAT set 2.8 A before PV comes up. From step
 11 on its minus sits on BAT-: it must not be earthed.
+
+**If F201 ever opens,** Q201 may be shorted: the protector then no longer cuts a discharge, although the
+board seems to work. With a new fuse, repeat the last row of step 2 and steps 7 and 8 before a pack goes on.
 
 **A board that passes this page is still not ready for** a lithium pack, a panel, more than 3 A, 28 V input
 for longer, a short, a reversed connection, or running unattended. The status LED and the I2C bus are not
