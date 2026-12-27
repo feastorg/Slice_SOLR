@@ -3,7 +3,8 @@
 
 My own model, for comparing parts, not a proof: it is not TI's, and nothing here has been measured.
 
-- Pack 12.2 V behind 55 mohm of cells, leads and fuse, and 1 to 5 uH of lead, half in each lead. F201 never opens.
+- Pack 12.2 V behind 55 mohm of cells, leads and fuse, and 1 to 5 uH of lead, half in each lead. F201 never
+  opens, except in the runs fuse and vbat.
 - FET fitted to TI's CSD18512Q5B sheet (SLPS624A): Figs. 3 and 7 (channel), 5 (capacitances), 9 (body diode),
   1 (ZthJC, 0.9 C/W), BVDSS at its 40 V minimum. Junction rises are over the case.
 - U201 from SLUSCU0L: gate output VDD less 0.75 V (typ) or 1.5 V (worst, VFETON), DSG 18 ohm on and 16 ohm off,
@@ -18,6 +19,11 @@ My own model, for comparing parts, not a proof: it is not TI's, and nothing here
 
 Four runs: short (above), turnon (into VSYS capacitance and a 5 A load), trip (OCD1 to SCD currents), panel (28 V
 behind a shorted Q101, 4.9 A, Q202 opening; "over 10 ms" is Q202's time above TI's 10 ms curve).
+
+Two more ask who opens first, F201 or U201: fuse (the short at VSYS OUT) and vbat (the same short right behind F201).
+F201 is an I2t counter that starts with the short: it melts at the maker's typical value, 122 A2s for the 10 A MINI
+(Littelfuse 297 series, revised 2024-09-27) and 26.46 A2s for the 10 A NANO2 451 the board had before. After that it
+holds 30 V of arc until the current is gone. The arc voltage is my assumption, and no tolerance is given for the I2t.
 
 Usage: python3 hardware/sim/hard_short.py            (needs ngspice on PATH)
        python3 hardware/sim/hard_short.py --deck     (write build/hard_short_*.cir and stop)
@@ -135,6 +141,16 @@ def short(case: dict) -> tuple[list[str], list[tuple[str, str]]]:
     ]
 
 
+def fuse(case: dict) -> tuple[list[str], list[tuple[str, str]]]:
+    analysis, measures = short(case)
+    end = TF + case["tscd"] + 0.28e-3
+    keep = ("VDSmax", "dT Q201", "dT Q104", "times SOA")
+    return analysis, [
+        ("I max", "max i(L1)"), ("F201 whole ms", f"integ v(whole) from={TF:.7g} to={end:.7g}"), ("I2t", "max v(i2)"),
+        *[m for m in measures if m[0] in keep], ("dT Q202", "max v(tj2)"),
+    ]
+
+
 def turnon(case: dict) -> tuple[list[str], list[tuple[str, str]]]:
     return ["tran 0.5u 3m 0 1u", *Q201], [
         ("I max", "max i(L1)"), ("over 18.9 A", f"integ v(trip) from={TF:.7g} to=2.9m"), ("dT Q201", "max v(tj1)"),
@@ -160,8 +176,21 @@ def gates(corner: dict, **extra) -> list[tuple[str, dict]]:
     return [(name, BASE | {"r209": a, "r211": b} | corner | extra) for name, a, b in RESISTORS]
 
 
+FUSES = [
+    (f"{name} {2e3 * r:.0f} mohm {t:g} ms", {"c205": 2e-6, "r209": 10000, "r211": 10000, "ltot": 3e-6, "kc": 1, "rsrc": r, "drop": 1.5, "dvt": 0.6, "tscd": t * 1e-3, "melt": melt})
+    for r in (0.0275, 0.0125) for t in (0.53, 0.96, 1.45) for name, melt in (("NANO2", 26.46), ("MINI", 122))
+]
+FUSE = [
+    ("R1 pp a1 {rsrc}", "R1 pp a0 {rsrc}\n* F201: I2t in A2s, 1 V each, reset by the start of the short; whole = 1 ms/ms until it melts\n"
+     "Bi2 0 i2 I = time>{tf} ? i(L1)*i(L1) : 0\nCi2 i2 0 1\nRi2 i2 0 1e9\n"
+     "Bf a0 a1 V = 30*min(max(V(i2)/{melt}-1,0)*50,1)*tanh(i(L1))\nBw whole 0 V = V(i2)<{melt} ? 1000 : 0\n.save v(i2) v(whole)"),
+    (".param ", ".param melt=122 "),
+]
+
 RUNS = {  # name: (cases, analysis, edits to the model)
     "short": (SHORT, short, []),
+    "fuse": (FUSES, fuse, FUSE),
+    "vbat": (FUSES, fuse, [*FUSE, (SHORT_LOAD, SHORT_LOAD.replace("f1", "vbat"))]),
     "turnon": (
         [(f"{n} +{c * 1e6:.0f} uF {'5 A' if r < 10 else 'no load'}", k)
          for c, r in ((1e-9, 1e6), (1e-9, 2.4), (1000e-6, 2.4), (2200e-6, 2.4), (4700e-6, 2.4))

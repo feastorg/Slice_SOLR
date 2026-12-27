@@ -2690,9 +2690,9 @@
 		)
 		(uuid "62208086-19c6-470c-93be-dfc22b1d5fb1")
 	)
-	(text "J201 carries charge and load current;\nJ202 (3S balance plug) and J203 only sense."
+	(text "J201 carries charge and load current;\nJ202 (3S balance plug) and J203 only sense.\nF201: 10 A only. The holder takes any MINI."
 		(exclude_from_sim no)
-		(at 25.4 33.02 0)
+		(at 25.4 34.29 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -7536,7 +7536,7 @@
 				)
 			)
 		)
-		(property "Value" "10A fast, rating to confirm"
+		(property "Value" "10A 32V MINI"
 			(at 251.7 35.56 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7546,7 +7546,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Fuse:Fuse_Littelfuse-NANO2-451_453"
+		(property "Footprint" "Fuse:Fuseholder_Blade_Mini_Keystone_3568"
 			(at 253.492 35.56 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7568,7 +7568,7 @@
 				)
 			)
 		)
-		(property "Description" "Fuse"
+		(property "Description" "Mini blade fuse in a PCB holder: holder Keystone 3568; fuse Littelfuse 0297010.L (10 A 32 V, red), hand list"
 			(at 255.27 35.56 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7579,7 +7579,7 @@
 				)
 			)
 		)
-		(property "MPN" "0451010.MRL"
+		(property "MPN" "3568"
 			(at 255.27 35.56 0)
 			(hide yes)
 			(show_name no)
@@ -7590,7 +7590,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C44479"
+		(property "LCSC" "hand"
 			(at 255.27 35.56 0)
 			(hide yes)
 			(show_name no)
