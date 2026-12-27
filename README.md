@@ -155,8 +155,8 @@ these pass:
 Raise every supply from 0: never plug in a live one. With dummy cells too, J201 goes in
 before J202, and J202 comes out before J201.
 
-1. Bring-up with dummy cells (a resistor string) and a current-limited supply:
-   rails, charge voltage, and each NTC unplugged.
+1. The [first power-up](docs/testing.md), with resistors and bench supplies in place of the cells and the
+   panel: rails, charge voltage, under- and over-voltage, and each NTC unplugged.
 2. Each trip: OV, UV, OCC, OCD1, OCD2 and SCD, value and delay.
 3. Recovery from each trip, by the charger and by disconnecting the pack in the order
    given in [Clearing a trip](#clearing-a-trip): load off, J202, J201.
