@@ -7,7 +7,6 @@ description: "First power-up and results."
 
 The board is not built, so nothing has been measured. If a step fails, switch off, do what it says, and
 repeat it before you go on. **No lithium pack goes on during this page:** a bench supply stands in for it.
-The simulation is in the [README](../README.md#status).
 
 - **You need** a Nano with a test sketch, as there is no firmware: once a second it prints D2, D6, D7, A0
   and A1 over USB. All pins are plain inputs, with no pull-up and no output, so D1 stays dark. Two bench
@@ -45,8 +44,7 @@ The simulation is in the [README](../README.md#status).
    | J101 + | GND | climbs above 10 kΩ | near 0: a short |
    | J102 + | GND | climbs above 10 kΩ | near 0: a short, or D103 or D104 reversed |
    | J201 BAT+ | BAT- | climbs above 10 kΩ | near 0: a short at C205 or U201 |
-   | GND, then again with the leads swapped | BAT- | above 100 kΩ both ways | near 0: R217 is bridged, or Q201 or Q202 is shorted. The protector would do nothing |
-   | One end of F201 | its other end | under 1 Ω | open: F201 |
+   | GND, then again with the leads swapped | BAT- | climbs above 10 kΩ both ways | near 0: R217 is bridged, or Q201 or Q202 is shorted. The protector would do nothing |
 
 ## First power
 
@@ -56,8 +54,7 @@ touch it. All other connectors are empty.
 
 3. Nano out. Set 6 V and switch on: +5V stays near 0 V. Raise it slowly to 12 V: +5V comes at 7.1 to 8.1 V
    and reads 4.95 to 5.10 V, and under 0.05 A flows. Lower it: +5V goes at 6.1 to 7.4 V.
-   - +5V above 5.2 V: off at once, then check U1's pin 1. +5V missing, or at other voltages: R2, R3, U1 and
-     L1.
+   - +5V above 5.2 V: off at once, then check U1's pin 1. Other values: R2, R3, U1 and L1.
 
 ## USB and 12 V together
 
@@ -88,10 +85,11 @@ touch it. All other connectors are empty.
 **The protector alone.** Solder the three 47 Ω in series and take the XH leads from their ends and joints:
 pin 1 ("B-") at the bottom, then "1+", "2+", "3+" at the top. BAT's plus goes to the top and to J201 **BAT+,
 the screw nearer VSYS**, its minus to the bottom and to BAT-. Plug the second 10 kΩ into J203. Limit 0.2 A.
-First leave J202 unplugged: raise BAT to 11.4 V and measure the XH plug from pin 1: about 3.8, 7.6 and
-11.4 V on pins 2, 3 and 4. Lower BAT to 0 and switch it off. Then plug it in. With everything connected, USB
-in and BAT still off, GND to BAT- must read above 100 kΩ. If not, something joins the two grounds: find it
-first.
+First leave J202 unplugged: raise BAT to 11.4 V and measure the XH plug from pin 1: about 3.8, 7.6 and 11.4
+V on pins 2, 3 and 4. Lower BAT to 0 and switch it off. Then plug it in. With everything connected, USB in
+and BAT still off, measure with the **red lead on BAT-** and the black on GND: above 10 kΩ. Near 0:
+something joins the two grounds; find it first. With the leads the other way round the charger's diodes
+conduct through the 47 Ω: that reads low and is no fault.
 
 7. Raise BAT from 0 to 11.4 V. Each 47 Ω has 3.7 to 3.9 V. J102 may stay near 0 V: the protector saw the low
    voltage on the way up and waits. **Clear it:** hold the clear lead from GND to BAT- for 5 s, and take it
@@ -106,18 +104,19 @@ first.
 9. **Its NTC.** Pull the plug out of J203: J102 goes off after about 5 s. Plug it in: J102 comes back, or
    after clearing.
    - If J102 stays on: check R218, which must be empty, and R215.
-10. **A load.** Switch off. The 4.1 Ω from J102 + through the open switch to J102 −. Limit 4 A, BAT to
-    11.4 V, clear, clear lead off. Close the switch: about 2.8 A flows, and J102 is within 0.15 V of J201.
-    Open it after a minute.
+10. **A load.** Switch off. The 4.1 Ω from J102 + through the open switch to J102 −. Limit 4 A, BAT to 11.4
+    V, clear, clear lead off. Close the switch: about 2.8 A flows, and J102 is within 0.15 V of J201. Open
+    it after a minute.
     - More drop: a bad joint at Q104, Q201, Q202, F201 or J201.
 
-**Both together.** Switch off. The 4.1 Ω now goes across BAT's own terminals, not to the board, because a
-bench supply cannot take the charge current. BAT to 11.4 V, limit 4 A: it shows about 2.9 A. Clear, clear
-lead off. The 4.1 Ω stays on whenever PV is on.
+**Both together.** Switch off. The 4.1 Ω now goes straight across BAT's own terminals, without the switch
+and not to the board, because a bench supply cannot take the charge current. It stays on whenever PV is on.
+**Every start from here on:** USB in, BAT to 11.4 V, limit 4 A: it shows about 2.8 A. Clear, clear lead off.
+Stop lead on. Only then PV, from 0.
 
 11. PV on J101, limit 0.5 A, up to 20 V, stop lead on: D6 = 0, PV is pulled down to 17.4 to 18.8 V and holds
-    there, and BAT's current falls by about 0.7 A (calculated). That is the panel regulation. Then limit
-    2 A: PV is back at 20 V and gives about 1.3 A (calculated), and BAT shows 1.9 to 2.1 A less than before:
+    there, and BAT's current falls by about 0.7 A (calculated). That is the panel regulation. Then limit 2
+    A: PV is back at 20 V and gives about 1.3 A (calculated), and BAT shows 1.9 to 2.1 A less than before:
     the charge current.
     - PV falls far under 17 V: check R117 and R119. Other current: R106. BAT rises above 11.6 V: PV off, the
       4.1 Ω is loose.
@@ -127,34 +126,37 @@ lead off. The 4.1 Ω stays on whenever PV is on.
 13. **The charger's NTC.** Pull the plug out of J103: D6 = 1, and BAT's current goes back up. Plug it in: it
     charges again. Then PV down to 0 V: J102 falls from about 19.6 to 11.4 V and stays there.
     - Charging goes on without J103: check JP101. J102 at 0 V: check U102 and Q104.
-14. **The highest input.** Nothing on J102. Charging as in step 11, raise PV slowly to 28 V, **never
-    higher,** for one minute: it charges on, and J102 reads 27.4 to 27.8 V. The oscilloscope on TP101, its
-    ground on TP105: write the peak down. Then set PV back to 20 V.
-    - Peaks above 36 V, which is my limit (Q101 takes 40 V): PV down at once, and use no panel above 20 V.
+14. **The highest input.** Switch off. Nothing on J102. Clip the oscilloscope to TP101, its ground to TP105
+    with the shortest lead you have: a long one shows peaks that are not there. Start again as in step 11,
+    stop lead on, limit 2 A, PV at 20 V: write the peak down. Then raise PV slowly to 28 V, **never
+    higher,** and watch the peak on the way. One minute at 28 V: it charges on, and J102 reads 27.4 to 27.8
+    V. Then switch off and take the oscilloscope off.
+    - Peak at 36 V or more: PV down at once. That is the absolute limit of U101 at this point. Use no panel
+      above the voltage where the peak was still under 33 V, my own limit.
 
 ## E-stop
 
-15. PV up, charging. Take the stop lead off J1: D2 = 0, D6 = 1, and BAT's current goes back up at once.
-    **J102 stays live.** Put it back: **charging starts again by itself.** That is how the board is made:
-    the stop holds only while it is pressed.
+15. **Start again as in step 11, PV at 20 V, charging.** Take the stop lead off J1: D2 = 0, D6 = 1, and
+    BAT's current goes back up at once. **J102 stays live.** Put it back: **charging starts again by
+    itself.**
     - Charging goes on: Q102, Q103 and R118. TP102 must be under 0.075 V in a stop.
-16. **On a Loaf** with its e-stop wired and no other Slice in it. Switch off and empty J101 to J203. Seat
-    the Slice with the Loaf off. Loaf on, then USB: D2 = 0 with the stop pressed, 1 when released. USB out
-    **first**, then the Loaf off.
+16. **On a Loaf** with its e-stop wired and no other Slice in it. Switch off and empty J101 to J203, **J202
+    before J201**. Seat the Slice with the Loaf off. Loaf on, then USB: D2 = 0 with the stop pressed, 1 when
+    released. USB out **first**, then the Loaf off.
 
 ## At its limits
 
-17. **Heat.** The setup of step 11, 2 A charging, for 30 minutes, or until nothing rises by more than 1 °C
-    in 5 minutes. Stay beside it. Read D101, Q101, L101, R106 and U101. **PV off at 90 °C on any of them,**
-    which is my limit. Use an infrared camera, or a thermocouple under insulating tape: Q101 and L101 carry
-    the switching voltage.
+17. **Heat.** Back on the bench: J201 before J202, the 10 kΩ plugs in J103 and J203, the rest as in step
+    11. 2 A charging, for 30 minutes, or until nothing rises by more than 1 °C in 5 minutes. Stay beside it.
+        Read D101, Q101, L101, R106 and U101. **PV off at 90 °C on any of them,** which is my limit. A
+        thermocouple goes under insulating tape.
     - In both cases switch off, let the plate cool, and take the 4.1 Ω, the 47 Ω, the plugs and all leads
       off.
 
 **If you have an electronic load** for 40 W, it can replace the 4.1 Ω, in constant current. Connect it with
 everything off, plus to J102 + (step 10) or to BAT's plus (from step 11 on). In step 10 set 0 A before you
-clear and after every trip, then go up slowly to 2.8 A. Across BAT set 2.8 A before PV comes up. The
-readings stay the same. From step 11 on its minus sits on BAT-: it must not be earthed.
+clear and after every trip, then go up slowly to 2.8 A. Across BAT set 2.8 A before PV comes up. From step
+11 on its minus sits on BAT-: it must not be earthed.
 
 **A board that passes this page is still not ready for** a lithium pack, a panel, more than 3 A, 28 V input
 for longer, a short, a reversed connection, or running unattended. The status LED and the I2C bus are not
@@ -172,6 +174,6 @@ tested either. The [bench tests](../README.md#bench-tests) come first.
 | 10: J201 to J102 at 2.8 A | under 0.15 V | | |
 | 11: panel regulation, charge current | 17.4 to 18.8 V, 1.9 to 2.1 A | | |
 | 12: end of charge at J201 | 12.06 to 12.47 V | | |
-| 14: TP101's peak at 28 V | under 36 V | | |
+| 14: TP101's peak at 20 V / 28 V | under 36 V, better under 33 V | | |
 | 17: D101, Q101, L101, R106, U101 | under 90 °C | | |
 | 5, 7, 9, 13, 15 and 16: as written | yes | | |
